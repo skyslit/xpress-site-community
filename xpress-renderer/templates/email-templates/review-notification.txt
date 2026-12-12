@@ -1,0 +1,13 @@
+Dear M/s <%= businessName %>,
+
+You have received a product review for product "<%= productName %>".
+
+Customer name: <%= customerName %>
+Customer email: <%= customerEmail %>
+Customer rating: <%= rating %>
+Review title: <%= reviewTitle %>
+Comment: <%= reviewComment %>
+
+<% if (nextActionTxt) { %><%= nextActionTxt %>
+
+<% } %>Thank you.

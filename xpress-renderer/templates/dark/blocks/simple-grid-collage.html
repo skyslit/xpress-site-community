@@ -1,0 +1,254 @@
+<!-- Simple Grid Collage (Dark) -->
+<%
+    const title = block.data.title || 'Shop Favorite Collections';
+    const subtitle = block.data.subtitle || '';
+    const items = Array.isArray(block.data.items) ? block.data.items : [];
+    const titleFontFamily = getTemplatedValue(block.data.title_fontFamily);
+    const titleFontColor = getTemplatedValue(block.data.title_fontColor);
+    let titleDropShadow = getTemplatedValue(block.data.title_dropShadow);
+    const subtitleFontFamily = getTemplatedValue(block.data.subtitle_fontFamily);
+    const subtitleFontColor = getTemplatedValue(block.data.subtitle_fontColor);
+    let subtitleDropShadow = getTemplatedValue(block.data.subtitle_dropShadow);
+
+    if (titleDropShadow === 'on') {
+        titleDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+    }
+    if (subtitleDropShadow === 'on') {
+        subtitleDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+    }
+
+    const titleStyle = {};
+    const subtitleStyle = {};
+
+    if (titleFontFamily) titleStyle.fontFamily = titleFontFamily;
+    if (titleFontColor) titleStyle.color = titleFontColor;
+    if (titleDropShadow) titleStyle['text-shadow'] = titleDropShadow;
+    if (subtitleFontFamily) subtitleStyle.fontFamily = subtitleFontFamily;
+    if (subtitleFontColor) subtitleStyle.color = subtitleFontColor;
+    if (subtitleDropShadow) subtitleStyle['text-shadow'] = subtitleDropShadow;
+
+    const titleStyleString = Object.entries(titleStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+    const subtitleStyleString = Object.entries(subtitleStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+
+    const titleTitle = (typeof title === 'string' ? title.replace(/"/g, '&quot;') : title);
+    const subtitleTitle = (typeof subtitle === 'string' ? subtitle.replace(/"/g, '&quot;') : subtitle);
+    const showButton = block.data.showButton !== false;
+%>
+<style>
+    @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+        .simple-grid-collage-panel:has(.simple-grid-collage-btn) .simple-grid-collage-btn-wrap {
+            margin-top: 0;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity 0.3s ease, transform 0.3s ease, max-height 0.3s ease, margin 0.3s ease;
+        }
+        .simple-grid-collage-panel:has(.simple-grid-collage-btn):hover .simple-grid-collage-btn-wrap {
+            margin-top: 1.25rem;
+            max-height: 4rem;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+    }
+    .simple-grid-collage-btn:hover {
+        opacity: 0.72;
+    }
+    .simple-grid-collage-btn:hover .simple-grid-collage-btn-chevron {
+        transform: translateX(2px);
+    }
+    .simple-grid-collage-stack,
+    .simple-grid-collage-content,
+    .simple-grid-collage-btn-wrap {
+        min-width: 0;
+        width: 100%;
+    }
+    .simple-grid-collage-headline,
+    .simple-grid-collage-subheading {
+        min-width: 0;
+        width: 100%;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .simple-grid-collage-headline {
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+    .simple-grid-collage-subheading {
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+    .simple-grid-collage-section-title,
+    .simple-grid-collage-section-subtitle {
+        min-width: 0;
+        width: 100%;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .simple-grid-collage-section-title {
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+    .simple-grid-collage-section-subtitle {
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+    .simple-grid-collage-btn {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        justify-content: center;
+        transition: opacity 0.3s ease-out;
+    }
+    .simple-grid-collage-btn-label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        min-width: 0;
+        max-width: calc(100% - 1rem);
+    }
+</style>
+<section class="bg-background">
+    <div class="mx-auto max-w-[1600px] px-[8px] pt-[50px] pb-[70px] md:px-8 md:pt-[90px] md:pb-[100px] lg:px-12 lg:pt-[100px] lg:pb-[115px]">
+            <div class="mx-auto mb-6 w-full min-w-0 max-w-3xl pb-[12px] text-center md:px-[12px] md:mb-[16px] md:pb-[16px] lg:mb-12 lg:pb-4">
+            <h2
+                class="simple-grid-collage-section-title m-0 mx-auto mb-2 line-clamp-3 w-full min-w-0 max-w-xs sm:max-w-sm md:max-w-xl lg:max-w-2xl font-urbanist text-[28px] sm:text-[32px] md:text-[36px] lg:text-[40px] font-medium leading-tight text-foreground"
+                title="<%= titleTitle %>"
+                <% if (titleStyleString) { %>style="<%= titleStyleString %>"<% } %>
+            >
+                <%= title %>
+            </h2>
+            <% if (subtitle) { %>
+                <p
+                    class="simple-grid-collage-section-subtitle m-0 mx-auto mb-3 mt-3 line-clamp-3 w-full min-w-0 max-w-xs sm:max-w-sm md:max-w-lg text-[14px] font-ibm-plex-sans font-normal leading-relaxed text-muted-foreground md:text-[17px]"
+                    title="<%= subtitleTitle %>"
+                    <% if (subtitleStyleString) { %>style="<%= subtitleStyleString %>"<% } %>
+                >
+                    <%= subtitle %>
+                </p>
+            <% } %>
+        </div>
+
+        <% if (items.length > 0) { %>
+            <div class="grid grid-cols-1 gap-y-2 md:gap-y-5 lg:grid-cols-2 lg:gap-x-2 lg:gap-y-2">
+                <% items.forEach((item, index) => { %>
+                    <%
+                        const videoRender = item.videoRender || null;
+                        const imageSrcs = item.imageSrcs || null;
+                        const headline = item.headline || '';
+                        const subheading = item.subheading || '';
+                        const buttonText = item.buttonText || '';
+                        const buttonHref = resolveButtonHref(item.buttonAction);
+                        const hasButtonLink = item.buttonAction && item.buttonAction.type && item.buttonAction.type !== 'no-link' && buttonHref && buttonHref !== '#';
+                        const openInNewTab = hasButtonLink && (item.buttonAction.type === 'external' || item.buttonAction.type === 'link') && item.buttonAction.openInNewTab !== false;
+                        const isItemClickable = hasButtonLink;
+                        const headlineTitle = (typeof headline === 'string' ? headline.replace(/"/g, '&quot;') : headline);
+                        const subheadingTitle = (typeof subheading === 'string' ? subheading.replace(/"/g, '&quot;') : subheading);
+                        const buttonTextTitle = (typeof buttonText === 'string' ? buttonText.replace(/"/g, '&quot;') : buttonText);
+
+                        const headlineFontFamily = getTemplatedValue(item.headline_fontFamily);
+                        const headlineFontColor = getTemplatedValue(item.headline_fontColor);
+                        let headlineDropShadow = getTemplatedValue(item.headline_dropShadow);
+                        const subheadingFontFamily = getTemplatedValue(item.subheading_fontFamily);
+                        const subheadingFontColor = getTemplatedValue(item.subheading_fontColor);
+                        let subheadingDropShadow = getTemplatedValue(item.subheading_dropShadow);
+
+                        if (headlineDropShadow === 'on') {
+                            headlineDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+                        }
+                        if (subheadingDropShadow === 'on') {
+                            subheadingDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+                        }
+
+                        const headlineStyle = {};
+                        const subheadingStyle = {};
+                        if (headlineFontFamily) headlineStyle.fontFamily = headlineFontFamily;
+                        if (headlineFontColor) headlineStyle.color = headlineFontColor;
+                        if (headlineDropShadow) headlineStyle['text-shadow'] = headlineDropShadow;
+                        if (subheadingFontFamily) subheadingStyle.fontFamily = subheadingFontFamily;
+                        if (subheadingFontColor) subheadingStyle.color = subheadingFontColor;
+                        if (subheadingDropShadow) subheadingStyle['text-shadow'] = subheadingDropShadow;
+
+                        const headlineStyleString = Object.entries(headlineStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+                        const subheadingStyleString = Object.entries(subheadingStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+
+                        const isLoneRowOnLg = items.length % 2 === 1 && index === items.length - 1;
+                        const cardClass = 'simple-grid-collage-panel group relative overflow-hidden border border-border bg-surface min-h-[450px] md:min-h-[460px] lg:min-h-[540px]' + (isLoneRowOnLg ? ' lg:col-span-2' : '');
+                    %>
+                    <% if (isItemClickable) { %>
+                    <a
+                        href="<%= buttonHref %>"
+                        class="<%= cardClass %> block no-underline cursor-pointer text-inherit"
+                        aria-label="<%= headline %><% if (buttonText) { %> — <%= buttonText %><% } %>"
+                        <% if (openInNewTab) { %>target="_blank" rel="noopener noreferrer"<% } %>
+                    >
+                    <% } else { %>
+                    <article class="<%= cardClass %>">
+                    <% } %>
+                        <% if (videoRender) { %>
+                            <%- renderMutedSiteVideo({
+                                video: videoRender,
+                                className: 'absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105'
+                            }) %>
+                        <% } else if (imageSrcs && (imageSrcs.lg || imageSrcs.md || imageSrcs.sm)) { %>
+                            <%- renderResponsiveImage({
+                                srcs: imageSrcs,
+                                alt: headline,
+                                className: 'absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105'
+                            }) %>
+                        <% } else { %>
+                            <div
+                                class="absolute inset-0 flex items-center justify-center bg-[linear-gradient(160deg,#1a2332_0%,#0d1117_45%,#1f2937_100%)]"
+                                aria-hidden="true"
+                            >
+                                <i class="fas fa-image text-5xl text-muted"></i>
+                            </div>
+                        <% } %>
+
+                        <div
+                            class="pointer-events-none absolute inset-0"
+                            style="background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.42) 52%, transparent 100%);"
+                            aria-hidden="true"
+                        ></div>
+                        <div
+                            class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 ease-out group-hover:opacity-65"
+                            style="background: linear-gradient(to top, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.54) 42%, rgba(0, 0, 0, 0.28) 74%, transparent 100%);"
+                            aria-hidden="true"
+                        ></div>
+
+                        <div class="relative z-10 flex h-full min-h-[inherit] flex-col items-center justify-end px-6 py-10 text-center md:px-8 md:py-14 lg:py-20">
+                            <div class="simple-grid-collage-stack flex w-full max-w-full flex-col items-center text-center">
+                                <div class="simple-grid-collage-content flex flex-col items-center text-center">
+                                    <h3 class="simple-grid-collage-headline mx-auto mb-2 line-clamp-2 max-w-sm font-ibm-plex-sans text-[22px] font-semibold text-white md:mb-3 md:max-w-md md:text-[28px] lg:max-w-lg lg:text-[30px]" title="<%= headlineTitle %>"<% if (headlineStyleString) { %> style="<%= headlineStyleString %>"<% } %>>
+                                        <%= headline %>
+                                    </h3>
+                                    <% if (subheading) { %>
+                                        <p class="simple-grid-collage-subheading mx-auto line-clamp-3 max-w-[16rem] font-ibm-plex-sans text-[13px] font-normal leading-relaxed text-white/90 sm:max-w-[17rem] md:max-w-md md:text-[15px]" title="<%= subheadingTitle %>"<% if (subheadingStyleString) { %> style="<%= subheadingStyleString %>"<% } %>>
+                                            <%= subheading %>
+                                        </p>
+                                    <% } %>
+                                </div>
+                                <% if (showButton && buttonText && hasButtonLink) { %>
+                                    <div class="simple-grid-collage-btn-wrap mt-5 flex w-full max-w-full justify-center px-2 pb-1 box-border">
+                                        <span class="simple-grid-collage-btn pointer-events-auto inline-flex min-w-0 max-w-full items-center justify-center gap-1 font-ibm-plex-sans text-[14px] md:text-[17px] font-medium leading-snug text-white no-underline">
+                                            <span class="simple-grid-collage-btn-label min-w-0 shrink truncate border-b border-solid border-white pb-0.5" title="<%= buttonTextTitle %>"><%= buttonText %></span>
+                                            <i class="simple-grid-collage-btn-chevron fas fa-chevron-right mb-px shrink-0 text-[10px] leading-none transition-transform duration-300 ease-out" aria-hidden="true"></i>
+                                        </span>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                    <% if (isItemClickable) { %>
+                    </a>
+                    <% } else { %>
+                    </article>
+                    <% } %>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+</section>

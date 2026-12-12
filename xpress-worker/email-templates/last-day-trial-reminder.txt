@@ -1,0 +1,16 @@
+Xpress Site – Warning: Your Trial Ends Today
+
+Don't miss out.
+Upgrade to Xpress Site for just ₹99/mo: {{upgradeUrl}}
+
+Just a quick reminder, your free trial ends today. To keep your site live and accessible to customers, you'll need to upgrade your plan.
+
+Upgrading means:
+- Your site stays live 24/7 without interruption
+- Add more products and make your store ready to sell
+- Continue to receive orders without interruption
+
+Keep your site live. Upgrade: {{upgradeUrl}}
+
+Happy selling!
+– Team Xpress

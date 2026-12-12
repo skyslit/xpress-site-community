@@ -1,0 +1,30 @@
+# Source (only ship dist)
+src/
+
+# Tests
+**/*.test.ts
+**/*.spec.ts
+__tests__/
+coverage/
+
+# Config files
+tsconfig.json
+tsconfig.*.json
+jest.config.*
+eslint.config.*
+.eslintrc*
+.prettierrc*
+
+# Dev files
+*.log
+.env
+.env.*
+node_modules/
+
+# Editor
+.vscode/
+.idea/
+
+# CI
+.github/
+.npmrc

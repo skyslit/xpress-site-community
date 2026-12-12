@@ -1,0 +1,570 @@
+<% 
+    // Extract page data directly
+    const category = page?.category || null;
+    const keyword = page?.keyword || null;
+    const collection = page?.collection || null;
+    
+    // Resolve siteId (prefer provided siteId, fallback to category/collection siteId)
+    const resolvedSiteId = (typeof siteId !== 'undefined' && siteId) 
+        ? siteId 
+        : (category?.siteId || collection?.siteId || '');
+    
+    // Hide banner when there's no category and no collection (regardless of keyword/search)
+    const shouldHideBanner = !category && !collection;
+    
+    // Determine if we should show banner (only for category or collection pages, not for search results or all products)
+    // bannerImageUrl is now enriched at fetch time by repository
+    const bannerImageUrl = collection?.bannerImageUrl || category?.bannerImageUrl || null;
+    const showBanner = (category || collection) && !keyword && !!bannerImageUrl;
+    
+    // Get title and subtitle (collection takes precedence)
+    const pageTitle = collection?.title || category?.title || null;
+    const pageSubtitle = collection?.subtitle || category?.subtitle || null;
+
+    // Tooltip-safe versions for HTML attributes (escape double quotes)
+    const pageTitleTitle = (typeof pageTitle === 'string' ? pageTitle.replace(/"/g, '&quot;') : pageTitle);
+    const pageSubtitleTitle = (typeof pageSubtitle === 'string' ? pageSubtitle.replace(/"/g, '&quot;') : pageSubtitle);
+    const keywordTitle = (typeof keyword === 'string' ? keyword.replace(/"/g, '&quot;') : keyword);
+%>
+
+<!-- Products Listing Page -->
+<div class="bg-background" data-products-listing>
+    <!-- Page Header -->
+    <% if (!shouldHideBanner) { %>
+    <div class="bg-surface border-b border-border" data-page-header>
+        <div class="flex flex-col lg:flex-row">
+            <!-- Left Section: Text Content -->
+            <div class="w-full  bg-surface flex justify-center items-center px-6 lg:px-12 pt-10 sm:pt-12 md:pt-12 lg:pt-16 pb-8 lg:pb-12 order-2 lg:order-1">
+                <div class="text-center  flex flex-col pl-0 lg:pl-6 text-left">
+                    <% if (pageTitle) { %>
+                        <h1 class="text-[24px] lg:text-[43px] xl:text-[50px] font-semibold text-foreground mb-4 lg:mb-6 font-urbanist line-clamp-2 md:max-w-[400px] lg:max-w-[680px] mx-auto" data-page-title title="<%= pageTitleTitle %>"><%= pageTitle %></h1>
+                        <% if (pageSubtitle) { %>
+                            <p class="text-[12px] sm:text-[14px] lg:text-[20px] text-foreground font-ibm-plex-sans font-normal leading-relaxed md:max-w-[500px] lg:max-w-[680px] line-clamp-3 mx-auto" data-page-subtitle title="<%= pageSubtitleTitle %>"><%= pageSubtitle %></p>
+                        <% } %>
+                    <% } else if (keyword) { %>
+                        <h1 class="text-[20px] sm:text-4xl lg:text-5xl font-urbanist font-semibold text-foreground mt-4 sm:my-8 tracking-tight line-clamp-2 md:max-w-[400px] lg:max-w-[680px] mx-auto lg:mx-0" data-page-title title="Search results for &quot;<%= keywordTitle %>&quot;">Search results for "<%= keyword %>"</h1>
+                    <% } else { %>
+                        <h1 class="text-4xl lg:text-5xl font-urbanist font-semibold text-foreground mb-4 tracking-tight line-clamp-2 md:max-w-[400px] lg:max-w-[680px] mx-auto" data-page-title title="All Products">All Products</h1>
+                        <p class="text-muted text-sm sm:text-base lg:text-lg font-ibm-plex-sans font-normal leading-relaxed md:max-w-[500px] lg:max-w-[680px] line-clamp-3 mx-auto" data-page-subtitle title="Discover our complete collection of products.">Discover our complete collection of products.</p>
+                    <% } %>
+                    <p class="text-sm text-muted font-ibm-plex-sans font-normal mt-4" data-results-count></p>
+                </div>
+            </div>
+            
+            <!-- Right Section: Cover Image -->
+            <!-- <div class="w-full lg:w-3/5 relative h-80 lg:h-[28rem] xl:h-[30rem] flex-shrink-0 order-1 lg:order-2">
+                <% if (showBanner && bannerImageUrl) { %>
+                    <div
+                        class="w-full h-full bg-cover bg-top bg-no-repeat"
+                        style="background-image: url('<%= bannerImageUrl %>');"
+                        aria-label="<%= pageTitle || 'Collection' %>"
+                    ></div>
+                <% } else { %>
+                    <div class="w-full h-full bg-surface-hover flex items-center justify-center">
+                        <i class="fas fa-image text-6xl text-muted"></i>
+                    </div>
+                <% } %>
+            </div> -->
+        </div>
+    </div>
+    <% } else { %>
+    <!-- Simple header for All Products page or search results (no banner) -->
+    <div class="bg-surface border-b border-border" data-page-header>
+        <div class="max-w-[1600px] mx-auto px-6 lg:px-12 py-6 sm:py-8">
+            <div class="text-center lg:text-left">
+                <% if (keyword) { %>
+                    <h1 class="text-[20px] sm:text-4xl lg:text-5xl font-urbanist font-semibold text-foreground mt-4 sm:my-8 tracking-tight line-clamp-2 md:max-w-[400px] lg:max-w-[680px] mx-auto lg:mx-0" data-page-title title="Search results for &quot;<%= keywordTitle %>&quot;">Search results for "<%= keyword %>"</h1>
+                <% } else { %>
+                    <h1 class="text-[20px] sm:text-4xl lg:text-5xl font-urbanist font-semibold text-foreground mt-4 sm:my-8 tracking-tight line-clamp-2 md:max-w-[400px] lg:max-w-[680px] mx-auto lg:mx-0" data-page-title title="All Products">All Products</h1>
+                    <p class="text-muted text-sm sm:text-base lg:text-lg font-ibm-plex-sans font-normal leading-relaxed md:max-w-[500px] lg:max-w-[680px] line-clamp-3 mx-auto lg:mx-0" data-page-subtitle title="Discover our complete collection of products.">Discover our complete collection of products.</p>
+                <% } %>
+                <p class="text-sm text-muted font-ibm-plex-sans font-normal mt-4" data-results-count></p>
+            </div>
+        </div>
+    </div>
+    <% } %>
+
+    <div class="max-w-[1600px] mx-auto  lg:px-8 py-6">
+        <div class="flex flex-col lg:flex-row gap-6">
+            <!-- Filters Sidebar -->
+            <div class="lg:w-72 hidden lg:block " data-filters-sidebar>
+                <div class="bg-testimonials-bg border border-border p-6">
+                    <div class="flex items-center justify-between gap-2 mb-6">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-sliders-h text-base text-foreground"></i>
+                            <h3 class="text-[15px] font-ibm-plex-sans font-medium text-foreground">Filter</h3>
+                        </div>
+                        <button class="text-primary hover:text-primary/80 hover:underline transition font-ibm-plex-sans font-normal text-sm lg:text-[13px] cursor-pointer" data-clear-filters>
+                            Clear Filters
+                        </button>
+                    </div>
+
+                    <!-- Availability -->
+                    <div class="mb-6">
+                        <h4 class="font-ibm-plex-sans font-medium text-foreground mb-3 text-[14px]">Availability</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center cursor-pointer hover:opacity-80">
+                                <input
+                                    type="checkbox"
+                                    data-filter-in-stock
+                                    class="filter-checkbox rounded border-border text-primary focus:ring-primary w-4 h-4 cursor-pointer accent-primary"
+                                />
+                                <span class="ml-2 text-[14px] font-ibm-plex-sans font-normal text-foreground cursor-pointer">In Stock</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer hover:opacity-80">
+                                <input
+                                    type="checkbox"
+                                    data-filter-new
+                                    class="filter-checkbox rounded border-border text-primary focus:ring-primary w-4 h-4 cursor-pointer accent-primary"
+                                />
+                                <span class="ml-2 text-[14px] font-ibm-plex-sans font-normal text-foreground cursor-pointer">New Arrivals</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Brands (hidden until load; shown only when API returns brand facets) -->
+                    <div class="mb-6 hidden" data-brands-filter-section>
+                        <h4 class="font-ibm-plex-sans font-medium text-foreground mb-3 text-[14px]">Brands</h4>
+                        <div class="space-y-2 max-h-40 overflow-y-auto scrollbar-thin" data-brands-list>
+                            <!-- Brands will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+ 
+                    <!-- TODO: Add Apply Filters and Clear Filters buttons -->
+                    <!-- <div class="space-y-2">
+                        <button class="w-full btn-primary" data-apply-filters>
+                            Apply Filters
+                        </button>
+                        <button class="w-full btn-secondary" data-clear-filters>
+                            Clear Filters
+                        </button>
+                    </div> -->
+                </div>
+            </div>
+
+            <!-- Mobile Filters Overlay -->
+            <div class="fixed inset-0 z-[10000] bg-testimonials-bg hidden lg:hidden flex flex-col" data-mobile-filters>
+                <!-- Close button positioned at top right -->
+                <button class="absolute top-2 right-4 z-10 text-muted hover:text-foreground transition p-2" data-close-filters>
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+                <!-- Scrollable content area -->
+                <div class="flex-1 min-h-0 overflow-y-auto p-6">
+                    <div class="flex items-center gap-2 mb-6">
+                        <i class="fas fa-sliders-h text-base text-foreground"></i>
+                        <h3 class="text-[15px] font-ibm-plex-sans font-medium text-foreground">Filter</h3>
+                    </div>
+                    
+                    <!-- Availability -->
+                    <div class="mb-6">
+                        <h4 class="font-ibm-plex-sans font-medium text-foreground mb-3 text-[14px]">Availability</h4>
+                        <div class="space-y-4">
+                            <label class="flex items-center cursor-pointer hover:opacity-80">
+                                <input
+                                    type="checkbox"
+                                    data-filter-in-stock-mobile
+                                    class="filter-checkbox rounded border-border text-primary focus:ring-primary w-4 h-4 cursor-pointer accent-primary"
+                                />
+                                <span class="ml-2 text-[14px] font-ibm-plex-sans font-normal text-foreground cursor-pointer">In Stock</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer hover:opacity-80">
+                                <input
+                                    type="checkbox"
+                                    data-filter-new-mobile
+                                    class="filter-checkbox rounded border-border text-primary focus:ring-primary w-4 h-4 cursor-pointer accent-primary"
+                                />
+                                <span class="ml-2 text-[14px] font-ibm-plex-sans font-normal text-foreground cursor-pointer">New Arrivals</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Brands (hidden until load; shown only when API returns brand facets) -->
+                    <div class="mb-6 hidden" data-brands-filter-section>
+                        <h4 class="font-ibm-plex-sans font-medium text-foreground mb-3 text-[14px]">Brands</h4>
+                        <div class="space-y-4 max-h-40 overflow-y-auto scrollbar-thin" data-brands-list-mobile>
+                            <!-- Brands will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fixed buttons at bottom -->
+                <div class="flex-shrink-0 border-t border-border bg-testimonials-bg p-4 space-y-2 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                    <button class="w-full btn-primary" data-apply-filters-mobile>
+                        Apply Filters
+                    </button>
+                    <button class="w-full btn-secondary" data-clear-filters-mobile>
+                        Clear Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="flex-1">
+                <!-- Toolbar -->
+                <div class="mb-4 lg:mb-6">
+                    <!-- Mobile Toolbar (visible on small screens) -->
+                    <div class="flex items-center justify-between gap-2 lg:hidden mb-6 px-6">
+                        <button
+                            class="inline-flex items-center gap-2 shrink-0 text-foreground font-ibm-plex-sans text-[13px] font-normal cursor-pointer"
+                            data-toggle-filters
+                        >
+                            <i class="fas fa-sliders-h text-base"></i>
+                            <span>Filter</span>
+                        </button>
+                        <span class="text-[12px] text-foreground font-ibm-plex-sans font-normal hidden max-md:hidden min-w-0 max-w-[9rem] md:max-w-[18rem] truncate text-center" data-products-count></span>
+                        <div class="relative shrink-0 max-w-[10rem]">
+                            <select
+                                data-sort-select
+                                class="appearance-none w-full bg-surface border border-border rounded-[7px] pl-2.5 pr-7 py-2 text-foreground font-ibm-plex-sans font-normal focus:outline-none focus:ring-0 cursor-pointer transition-colors hover:bg-surface-hover"
+                                style="font-size: 13px !important;"
+                            >
+                                <option value="createdAt-desc" selected>Newest First</option>
+                                <option value="createdAt-asc">Oldest First</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="name-asc">Name: A to Z</option>
+                                <option value="name-desc">Name: Z to A</option>
+                                <option value="rating-desc">Highest Rated</option>
+                            </select>
+                            <i class="fas fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-muted text-xs pointer-events-none"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Desktop Toolbar (hidden on small screens) -->
+                    <div class="hidden lg:flex items-center justify-between gap-4">
+                        <span class="text-[15px] text-foreground font-ibm-plex-sans font-normal hidden max-md:hidden min-w-0 max-w-md truncate" data-products-count></span>
+                        <div class="relative ml-auto">
+                            <select
+                                data-sort-select
+                                class="appearance-none bg-surface border border-border rounded-[7px] px-4 py-2.5 pr-7 text-foreground font-ibm-plex-sans font-normal focus:outline-none focus:ring-0 cursor-pointer transition-colors hover:bg-surface-hover"
+                                style="font-size: 15px !important;"
+                            >
+                                <option value="createdAt-desc" selected>Newest First</option>
+                                <option value="createdAt-asc">Oldest First</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="name-asc">Name: A to Z</option>
+                                <option value="name-desc">Name: Z to A</option>
+                                <option value="rating-desc">Highest Rated</option>
+                            </select>
+                            <i class="fas fa-chevron-down absolute right-2.5 top-1/2 -translate-y-1/2 text-muted text-xs pointer-events-none mr-1"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div class="flex items-center justify-center py-12 min-h-[400px] hidden" data-loading-state>
+                    <div class="text-center">
+                        <i class="fas fa-spinner fa-spin text-4xl text-primary mb-4"></i>
+                        <p class="text-muted font-ibm-plex-sans font-normal">Loading products...</p>
+                    </div>
+                </div>
+
+                <!-- Error State -->
+                <div class="flex items-center justify-center py-12 min-h-[400px] hidden" data-error-state>
+                    <div class="text-center">
+                        <p class="text-red-600 font-ibm-plex-sans mb-4" data-error-message>Failed to load products</p>
+                        <button class="btn-primary font-ibm-plex-sans" data-retry-loading>
+                            Try Again
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div class="flex items-center justify-center py-12 min-h-[400px] hidden" data-empty-state>
+                    <div class="text-center">
+                        <div class="w-20 h-20 bg-surface rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-shopping-bag text-4xl text-muted"></i>
+                        </div>
+                        <h3 class="text-lg font-ibm-plex-sans font-semibold text-foreground mb-2">No products found</h3>
+                        <p class="text-muted mb-4 font-ibm-plex-sans font-normal" data-empty-message>No products available</p>
+                    </div>
+                </div>
+
+                <!-- Products Grid/List -->
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-10 px-2 lg:px-0" data-products-grid>
+                    <!-- Products will be rendered here by JavaScript -->
+                </div>
+
+                <!-- Infinite Scroll Loading -->
+                <div class="flex items-center justify-center py-8 hidden" data-load-more>
+                    <div class="flex items-center space-x-2" data-load-more-loading>
+                        <i class="fas fa-spinner fa-spin text-primary"></i>
+                        <span class="text-muted text-sm font-ibm-plex-sans font-normal">Loading more products...</span>
+                    </div>
+                    <div class="text-muted text-sm font-ibm-plex-sans font-normal hidden" data-load-more-hint>
+                        Scroll down to load more products
+                    </div>
+                </div>
+
+                <!-- End of Results -->
+                <div class="hidden px-2 lg:px-0 mt-10 lg:mt-12" data-end-of-results>
+                    <div class="border-t border-dashed border-[#c0c0c0] pt-6 pb-8 flex items-center justify-center">
+                        <div class="text-center">
+                            <p class="text-muted text-[13px] md:text-sm font-ibm-plex-sans font-normal">You've reached the end of the results</p>
+                            <p class="text-muted text-[12px] font-ibm-plex-sans font-normal mt-1 max-w-sm mx-auto truncate" data-total-products-text>
+                                Showing all products
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Product Card Template -->
+<template id="productCardTemplate">
+    <a href="#" data-product-link data-analytics-event="product_click" data-analytics-from="list" class="bg-surface block product-card">
+        <div class="relative overflow-hidden" data-product-image-container>
+            <div class="relative w-full aspect-[3/4] overflow-hidden product-image-container">
+                <!-- Images will be dynamically added here by JavaScript -->
+            </div>
+            <div class="w-full aspect-[3/4] bg-surface-hover flex items-center justify-center absolute inset-0" data-product-image-placeholder>
+                <i class="fas fa-box text-6xl text-muted"></i>
+            </div>
+            <!-- Badges container - all badges together with flex-wrap -->
+            <div class="absolute top-2 left-2 flex flex-wrap gap-1.5 max-w-[calc(100%-1rem)] font-ibm-plex-sans font-semibold" data-product-badges>
+                <!-- Badges will be added here -->
+            </div>
+            <div class="absolute bottom-2 left-2 hidden items-center gap-1 rounded px-1.5 py-0.5 bg-black/65 text-white text-[10px] lg:text-[11px] font-ibm-plex-sans font-medium" data-product-rating>
+                <span data-product-rating-value></span>
+                <i class="fas fa-star text-[9px] lg:text-[10px] text-[#DEAA1B]"></i>
+                (<span data-product-rating-count></span> reviews)
+            </div>
+        </div>
+            <div class="pt-2 pl-2 pb-3 pr-3 lg:pt-4 lg:pl-2 lg:pb-[13px] lg:pr-[25px] flex flex-col">
+            <h3 class="font-ibm-plex-sans font-medium text-foreground text-sm lg:text-[14px] mb-1 leading-tight line-clamp-1" data-product-name></h3>
+            <p class="text-[12.5px] text-muted font-ibm-plex-sans font-normal mb-2 line-clamp-1 h-[1.25rem] shrink-0" data-product-brand></p>
+            <div class="mt-auto min-h-[1.25rem] flex items-end" data-product-status-row>
+                <div class="flex items-end space-x-2" data-product-price-row>
+                    <span class="product-price-current font-inter font-normal text-[12.5px] text-black"><%= currencySymbol %><span data-product-price></span></span>
+                    <span class="product-price-original text-[12.5px] line-through font-urbanist font-normal hidden" style="color: #6E6E6E;" data-product-original-price></span>
+                </div>
+                <div class="flex items-end" data-product-out-of-stock>
+                    <span class="font-ibm-plex-sans font-medium text-[12.5px] leading-[1.25rem] uppercase" style="color: #C31616;">OUT OF STOCK</span>
+                </div>
+            </div>
+        </div>
+    </a>
+</template>
+
+<style>
+    [data-product-out-of-stock] {
+        display: none;
+    }
+
+    .product-card[data-out-of-stock="true"] [data-product-price-row] {
+        display: none;
+    }
+
+    .product-card[data-out-of-stock="true"] [data-product-out-of-stock] {
+        display: flex;
+    }
+
+    .product-card [data-product-brand].hidden {
+        display: block !important;
+        visibility: hidden;
+    }
+
+    /* Myntra-style product card hover shadow on listing grid */
+    [data-products-grid] .product-card {
+        transition: box-shadow 0.2s ease;
+    }
+
+    [data-products-grid] .product-card:hover {
+        box-shadow: 0 2px 16px 4px rgba(40, 44, 63, 0.07);
+        transform: none;
+    }
+
+    [data-products-grid] .product-card:hover img {
+        transform: none;
+    }
+
+    [data-product-badges] span {
+        font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-weight: 600 !important;
+    }
+
+    .product-price-current,
+    .product-price-current [data-product-price] {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-weight: 400 !important;
+        font-size: 12.5px !important;
+        line-height: 1.25rem !important;
+    }
+
+    .product-price-original,
+    .product-price-original::before {
+        font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-weight: 400 !important;
+        font-size: 12.5px !important;
+    }
+
+    .product-price-original::before {
+        content: '<%= currencySymbol %>';
+    }
+
+    [data-products-listing] .filter-checkbox {
+        transition: border-color 0.15s ease;
+    }
+
+    [data-products-listing] .filter-checkbox:hover {
+        border-color: #9ca3af !important;
+    }
+    
+    /* Mobile filters overlay animation - slide from left */
+    [data-mobile-filters] {
+        display: flex !important;
+        flex-direction: column;
+        transform: translateX(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, visibility 0s 0.3s;
+    }
+    
+    [data-mobile-filters]:not(.hidden) {
+        visibility: visible;
+        transform: translateX(0);
+        opacity: 1;
+        transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, visibility 0s 0s;
+    }
+    
+    [data-mobile-filters].hidden {
+        visibility: hidden;
+        transform: translateX(-100%);
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, visibility 0s 0.3s;
+    }
+
+    @media (min-width: 1024px) {
+        [data-mobile-filters] {
+            display: none !important;
+        }
+    }
+
+    /* Hide Made With Xpress.Site badge while mobile filters are open */
+    body:has([data-mobile-filters]:not(.hidden)) #xpress-brand-badge {
+        display: none !important;
+    }
+</style>
+
+<!-- Product List Item Template -->
+<template id="productListItemTemplate">
+    <a href="#" data-product-link data-analytics-event="product_click" data-analytics-from="list" class="bg-surface shadow-sm border border-border overflow-hidden transition-shadow duration-200 block flex product-card">
+        <div class="relative w-48 h-48 flex-shrink-0 overflow-hidden" data-product-image-container>
+            <div class="relative w-full h-full overflow-hidden product-image-container">
+                <!-- Images will be dynamically added here by JavaScript -->
+            </div>
+            <div class="w-full h-full bg-surface-hover flex items-center justify-center absolute inset-0" data-product-image-placeholder>
+                <i class="fas fa-box text-6xl text-muted"></i>
+            </div>
+            <div class="absolute top-3 left-3 flex flex-col gap-2 font-ibm-plex-sans font-semibold" data-product-badges>
+                <!-- Badges will be added here -->
+            </div>
+            <div class="absolute bottom-2 left-2 hidden items-center gap-1 rounded px-1.5 py-0.5 bg-black/65 text-white text-[10px] lg:text-[11px] font-ibm-plex-sans font-medium" data-product-rating>
+                <span data-product-rating-value></span>
+                <i class="fas fa-star text-[9px] lg:text-[10px] text-[#DEAA1B]"></i>
+                (<span data-product-rating-count></span> reviews)
+            </div>
+        </div>
+        <div class="p-4 flex-1">
+            <div class="flex items-start justify-between mb-2 border-t border-border pb-2">
+                <div class="flex-1">
+                    <h3 class="font-ibm-plex-sans font-semibold text-foreground text-base mb-1" data-product-name></h3>
+                    <p class="text-sm text-muted font-ibm-plex-sans font-normal h-[1.25rem] shrink-0" data-product-brand></p>
+                </div>
+            </div>
+            <div class="flex items-end min-h-[1.25rem]" data-product-status-row>
+                <div class="flex items-end space-x-2" data-product-price-row>
+                    <span class="product-price-current font-inter font-normal text-[12.5px] text-black"><%= currencySymbol %><span data-product-price></span></span>
+                    <span class="product-price-original text-[12.5px] line-through font-urbanist font-normal hidden" style="color: #6E6E6E;" data-product-original-price></span>
+                </div>
+                <div class="flex items-end" data-product-out-of-stock>
+                    <span class="font-ibm-plex-sans font-medium text-[12.5px] leading-[1.25rem] uppercase" style="color: #C31616;">OUT OF STOCK</span>
+                </div>
+            </div>
+        </div>
+    </a>
+</template>
+
+<!-- Brand Checkbox Template -->
+<template id="brandCheckboxTemplate">
+    <label class="flex items-center cursor-pointer hover:opacity-80">
+        <input
+            type="checkbox"
+            data-brand-checkbox
+            value=""
+            class="filter-checkbox rounded border-border text-primary focus:ring-primary w-4 h-4 cursor-pointer accent-primary"
+        />
+        <span class="ml-2 text-[14px] text-foreground font-ibm-plex-sans font-normal cursor-pointer" data-brand-name></span>
+    </label>
+</template>
+
+<script>
+(function() {
+    // Only enable image swipe on screens larger than sm (640px)
+    const isLargeScreen = () => window.innerWidth > 640;
+    
+    // Product image hover behavior - single swipe to 2nd image (max 2 images, matching featured-products)
+    function initProductImageHover() {
+        const productCards = document.querySelectorAll('.product-card:not([data-image-hover-init])');
+        
+        productCards.forEach(card => {
+            const imageContainer = card.querySelector('.product-image-container');
+            if (!imageContainer) return;
+            
+            const images = Array.from(imageContainer.querySelectorAll('.product-image')).slice(0, 2);
+            if (images.length <= 1) return;
+            
+            card.setAttribute('data-image-hover-init', 'true');
+            
+            let currentIndex = 0;
+            
+            const showImage = (index) => {
+                images.forEach((img, i) => {
+                    if (i === index) {
+                        img.style.transform = 'translateX(0)';
+                    } else if (i < index) {
+                        img.style.transform = 'translateX(-100%)';
+                    } else {
+                        img.style.transform = 'translateX(100%)';
+                    }
+                });
+            };
+            
+            const onHoverStart = () => {
+                if (!isLargeScreen()) return;
+                if (currentIndex !== 0) return;
+                currentIndex = 1;
+                showImage(1);
+            };
+            
+            const onHoverEnd = () => {
+                currentIndex = 0;
+                showImage(0);
+            };
+            
+            card.addEventListener('mouseenter', onHoverStart);
+            card.addEventListener('mouseleave', onHoverEnd);
+        });
+    }
+    
+    // Initialize on page load
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initProductImageHover);
+    } else {
+        initProductImageHover();
+    }
+    
+    // Re-initialize when products are loaded (for dynamic content)
+    const productsGrid = document.querySelector('[data-products-grid]');
+    if (productsGrid) {
+        const observer = new MutationObserver(function(mutations) {
+            initProductImageHover();
+        });
+        observer.observe(productsGrid, { childList: true, subtree: true });
+    }
+})();
+</script>

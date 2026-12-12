@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Changed</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #407BFF 0%, #2560E5 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+        .content {
+            padding: 40px 30px;
+        }
+        .message {
+            font-size: 16px;
+            color: #495057;
+            margin-bottom: 20px;
+        }
+        .email-box {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 24px 0;
+        }
+        .email-row {
+            font-size: 15px;
+            color: #495057;
+            margin: 8px 0;
+        }
+        .email-row strong {
+            color: #111827;
+        }
+        .footer {
+            padding: 20px 30px;
+            background-color: #f8f9fa;
+            text-align: center;
+            font-size: 13px;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Your Xpress email changed</h1>
+        </div>
+        <div class="content">
+            <p class="message">Your Xpress email was changed successfully.</p>
+            <div class="email-box">
+                <p class="email-row">From: <strong><%= oldEmail %></strong></p>
+                <p class="email-row">To: <strong><%= newEmail %></strong></p>
+            </div>
+            <p class="message">If you did not make this change, please contact support immediately.</p>
+        </div>
+        <div class="footer">
+            This email was sent by Xpress Sites<br />
+            WhatsApp: +91 97786 32596<br />
+            For support, contact us at support@xpresssites.com
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!-- Simple Title Description -->
+<%
+    const title = block.data.title || 'Established in 1932';
+    const description = block.data.description || '';
+
+    const titleFontFamily = getTemplatedValue(block.data.title_fontFamily);
+    const titleFontColor = getTemplatedValue(block.data.title_fontColor);
+    let titleDropShadow = getTemplatedValue(block.data.title_dropShadow);
+    const descriptionFontFamily = getTemplatedValue(block.data.description_fontFamily);
+    const descriptionFontColor = getTemplatedValue(block.data.description_fontColor);
+    let descriptionDropShadow = getTemplatedValue(block.data.description_dropShadow);
+
+    if (titleDropShadow === 'on') {
+        titleDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+    }
+    if (descriptionDropShadow === 'on') {
+        descriptionDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+    }
+
+    const titleStyle = {};
+    const descriptionStyle = {};
+
+    if (titleFontFamily) titleStyle.fontFamily = titleFontFamily;
+    if (titleFontColor) titleStyle.color = titleFontColor;
+    if (titleDropShadow) titleStyle['text-shadow'] = titleDropShadow;
+    if (descriptionFontFamily) descriptionStyle.fontFamily = descriptionFontFamily;
+    if (descriptionFontColor) descriptionStyle.color = descriptionFontColor;
+    if (descriptionDropShadow) descriptionStyle['text-shadow'] = descriptionDropShadow;
+
+    const titleStyleString = Object.entries(titleStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+    const descriptionStyleString = Object.entries(descriptionStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+%>
+<section class="bg-background py-14 md:py-16 lg:py-20">
+    <div class="mx-auto max-w-[1600px] px-[26px] md:px-8 lg:px-12">
+        <div class="mx-auto max-w-3xl md:max-w-xl lg:max-w-3xl text-center">
+            <h2
+                class="font-urbanist text-[32px] md:text-[40px] lg:text-[48px] font-semibold leading-tight text-foreground"
+                <% if (titleStyleString) { %>style="<%= titleStyleString %>"<% } %>
+            >
+                <%= title %>
+            </h2>
+            <% if (description) { %>
+                <p
+                    class="mt-5 md:mt-6 font-ibm-plex-sans text-[15px] sm:text-[18px] font-normal leading-relaxed text-muted-foreground"
+                    <% if (descriptionStyleString) { %>style="<%= descriptionStyleString %>"<% } %>
+                >
+                    <%= description %>
+                </p>
+            <% } %>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,331 @@
+/* 
+ * Global Theme CSS Variables
+ * Similar to xpress-web-app/src/app/globals.css
+ * Primary color is set dynamically via inline style on HTML element
+ */
+
+:root {
+  --surface: #0b0b0b;
+  --surface-hover: #111111;
+  --border: #262626;
+  --border-strong: #2f2f2f;
+  --muted: #a3a3a3;
+  --subtle: #9ca3af;
+  --primary: #2BA26F;
+  --primary-foreground: #06221f;
+  --success: #16a34a;
+  --font-ibm-plex-sans-base: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  --testimonials-bg: #1f1e1e;
+  --header-hover: #111111;
+  --hero-bg: #111111;
+  --hero-bg-hover: #171717;
+  --read-more-border: #262626;
+  --post-border: #262626;
+  --learn-more-bg: #161717;
+  --learn-more-border: #262626;
+  --testimonials-headlinetext: #FFFFFF;
+  --image-bg: #1C1C1C;
+  --input-bg: #111214;
+  --modal-bg: #1F1F1F;
+  --btn-bg: #2F2F2F;
+  --description-color: #8b8b8b;
+  --get-direction-bg: #1E1E20;
+  --get-direction-btn-hover: #232222;
+  --get-direction-btn-border: #1E1E20;
+  --tab-hover-color: #E0E0E0;
+  --dark-ai-input-border: #353333;
+  --dark-ai-input-hover: #312e2e;
+  --ai-input-bg: #E5E5E5;
+  --ai-input-hover: #fafafa;
+  --ai-input-border: transparent;
+  --input-placeholder-text-color: #595A5F;
+  --gallery-body-color: #8b8b8b;
+  --ai-human-bg: #303030;
+  --ai-thinking-bg: #5F5F5F;
+  --markdown-body-background-color: #1F1F1F;
+  --dropdown-hover-bg: #2F2F2F;
+  --learn-more-bg-hover: #2F2F2F;
+  --learn-more-bg-color: #1f1e1e;
+  --close-icon-bg: #535358;
+  --products-bg: #1F1F1F;
+  --checkout-border: #262626;
+  --cart-divider: #1a1a1a;
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --card: #0b0b0b;
+  --card-foreground: #ededed;
+  --popover: #0b0b0b;
+  --popover-foreground: #ededed;
+  --secondary: #111111;
+  --secondary-foreground: #ededed;
+  --muted-foreground: #a3a3a3;
+  --accent: #111111;
+  --accent-foreground: #ededed;
+  --destructive: #ef4444;
+  --input: #262626;
+  --ring: #2f2f2f;
+}
+
+
+body {
+  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'IBM-Plex-Sans', 'Segoe UI', sans-serif;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+/* Custom checkbox styling - primary background with white checkmark */
+input[type="checkbox"].accent-primary {
+  accent-color: var(--primary);
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 1rem !important;
+  height: 1rem !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 0.25rem !important;
+  background-color: transparent !important;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+  outline: none !important;
+}
+
+input[type="checkbox"].accent-primary:checked {
+  background-color: var(--primary) !important;
+  border: 1px solid var(--primary) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+input[type="checkbox"].accent-primary:checked::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -60%) rotate(45deg);
+  pointer-events: none;
+}
+
+input[type="checkbox"].accent-primary:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+input[type="checkbox"].accent-primary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------
+   Compatibility layer for existing Tailwind CDN templates
+   Many templates still use hardcoded "black" utility classes
+   for primary actions. Map them to var(--primary).
+------------------------------------------------------------ */
+
+.bg-black {
+  background-color: var(--primary) !important;
+}
+
+.border-black {
+  border-color: var(--primary) !important;
+}
+
+.hover\:border-black:hover {
+  border-color: var(--primary) !important;
+}
+
+.hover\:text-black:hover {
+  color: var(--primary) !important;
+}
+
+/* Tailwind ring utilities use --tw-ring-color */
+.ring-black {
+  --tw-ring-color: var(--primary) !important;
+}
+
+.focus\:ring-black:focus {
+  --tw-ring-color: var(--primary) !important;
+}
+
+.focus\:border-black:focus {
+  border-color: var(--primary) !important;
+}
+
+/* ------------------------------------------------------------
+   Primary utility classes (Tailwind-like)
+   Renderer uses Tailwind CDN, so these need to exist in CSS.
+   They read from:
+   - --primary (hex)
+   - --primary-rgb (space-separated "r g b") injected on <html>
+------------------------------------------------------------ */
+
+.bg-primary {
+  background-color: var(--primary) !important;
+}
+
+/* Override bg-primary for disabled buttons to allow disabled: utilities to work
+   This rule has higher specificity than .bg-primary alone */
+button.bg-primary:disabled,
+button[disabled].bg-primary,
+button.bg-primary[disabled] {
+  /* Keep primary color in dark mode; just visually disable */
+  background-color: var(--primary) !important;
+  opacity: 0.6;
+  cursor: not-allowed;
+  color: var(--foreground) !important;
+}
+
+.text-primary {
+  color: var(--primary) !important;
+}
+
+.border-primary {
+  border-color: var(--primary) !important;
+}
+
+.ring-primary {
+  --tw-ring-color: rgb(var(--primary-rgb, 43 162 111) / 0.5) !important;
+}
+
+.focus\:ring-primary:focus {
+  --tw-ring-color: rgb(var(--primary-rgb, 43 162 111) / 0.5) !important;
+}
+
+.focus\:border-primary:focus {
+  border-color: var(--primary) !important;
+}
+
+/* Opacity variants used in templates: bg-primary/10, bg-primary/20, etc */
+.bg-primary\/10 {
+  background-color: rgb(var(--primary-rgb, 43 162 111) / 0.1) !important;
+}
+
+.bg-primary\/20 {
+  background-color: rgb(var(--primary-rgb, 43 162 111) / 0.2) !important;
+}
+
+.bg-primary\/50 {
+  background-color: rgb(var(--primary-rgb, 43 162 111) / 0.5) !important;
+}
+
+.bg-primary\/80 {
+  background-color: rgb(var(--primary-rgb, 43 162 111) / 0.8) !important;
+}
+
+.bg-primary\/90 {
+  background-color: rgb(var(--primary-rgb, 43 162 111) / 0.9) !important;
+}
+
+.hover\:bg-primary\/10:hover {
+  background-color: rgb(var(--primary-rgb, 43 162 111) / 0.1) !important;
+}
+
+.hover\:bg-primary\/80:hover {
+  background-color: rgb(var(--primary-rgb, 43 162 111) / 0.8) !important;
+}
+
+.hover\:bg-primary\/20:hover {
+  background-color: rgb(var(--primary-rgb, 43 162 111) / 0.2) !important;
+}
+
+.hover\:bg-primary\/90:hover {
+  background-color: rgb(var(--primary-rgb, 43 162 111) / 0.9) !important;
+}
+
+.border-primary\/20 {
+  border-color: rgb(var(--primary-rgb, 43 162 111) / 0.2) !important;
+}
+
+.border-primary\/50 {
+  border-color: rgb(var(--primary-rgb, 43 162 111) / 0.5) !important;
+}
+
+.group:hover .group-hover\:border-primary\/50 {
+  border-color: rgb(var(--primary-rgb, 43 162 111) / 0.5) !important;
+}
+
+.text-primary\/80 {
+  color: rgb(var(--primary-rgb, 43 162 111) / 0.8) !important;
+}
+
+.hover\:text-primary\/80:hover {
+  color: rgb(var(--primary-rgb, 43 162 111) / 0.8) !important;
+}
+
+/* ------------------------------------------------------------
+   Theme utility classes (driven by CSS variables above)
+   Use these in templates instead of hardcoded Tailwind colors
+   so colors can be controlled via globals.css.
+------------------------------------------------------------ */
+
+.bg-background { background-color: var(--background) !important; }
+.bg-surface { background-color: var(--surface) !important; }
+.bg-surface-hover { background-color: var(--surface-hover) !important; }
+.bg-products-bg { background-color: var(--products-bg) !important; }
+.bg-modal-bg { background-color: var(--modal-bg) !important; }
+.bg-input-bg { background-color: var(--input-bg) !important; }
+.bg-ai-input-bg { background-color: var(--ai-input-bg) !important; }
+.bg-btn-bg { background-color: var(--btn-bg) !important; }
+.bg-testimonials-bg { background-color: var(--testimonials-bg) !important; }
+
+.text-foreground { color: var(--foreground) !important; }
+.text-muted { color: var(--muted) !important; }
+.text-subtle { color: var(--subtle) !important; }
+.text-description { color: var(--description-color) !important; }
+.text-description-color { color: var(--description-color) !important; }
+.text-primary-foreground { color: var(--primary-foreground) !important; }
+
+.border-border { border-color: var(--border) !important; }
+.border-border-strong { border-color: var(--border-strong) !important; }
+
+/* Cart: softer borders/dividers in dark mode (avoid harsh white lines) */
+[data-cart-page] .border-border { border-color: var(--cart-divider) !important; }
+[data-cart-page] [data-cart-items-container] > * + * { border-top-color: var(--cart-divider) !important; }
+[data-cart-page] .divide-border > * + * { border-top-color: var(--cart-divider) !important; }
+.border-checkout-border { border-color: var(--checkout-border) !important; }
+.border-checkout-border-strong { border-color: var(--checkout-border) !important; }
+.border-get-direction-btn-border { border-color: var(--get-direction-btn-border) !important; }
+
+.placeholder-muted::placeholder { color: var(--muted) !important; opacity: 1; }
+
+/* Helpful defaults for common elements */
+body { background: var(--background); color: var(--foreground); }
+
+/* Hover helpers (Tailwind-like naming) */
+.hover\:bg-surface-hover:hover { background-color: var(--surface-hover) !important; }
+.hover\:bg-surface:hover { background-color: var(--surface) !important; }
+.hover\:bg-get-direction-btn-hover:hover { background-color: var(--get-direction-btn-hover) !important; }
+.hover\:text-foreground:hover { color: var(--foreground) !important; }
+.hover\:text-muted:hover { color: var(--muted) !important; }
+
+/* Quantity controls: surface hover only when not disabled */
+.enabled\:hover\:bg-surface-hover:enabled:hover { background-color: var(--surface-hover) !important; }
+.disabled\:opacity-50:disabled { opacity: 0.5 !important; }
+.disabled\:cursor-not-allowed:disabled { cursor: not-allowed !important; }
+.enabled\:cursor-pointer:enabled { cursor: pointer !important; }
+
+/* Override for Tailwind disabled: utility classes - these have higher specificity
+   and will override the general disabled rule above */
+button.bg-primary.disabled\:bg-gray-400:disabled,
+button[disabled].bg-primary.disabled\:bg-gray-400 {
+  background-color: #9CA3AF !important;
+}
+
+button.bg-primary.disabled\:bg-gray-300:disabled,
+button[disabled].bg-primary.disabled\:bg-gray-300 {
+  background-color: #D1D5DB !important;
+}
+
+button.bg-primary.disabled\:bg-\[#E5E7EB\]:disabled,
+button[disabled].bg-primary.disabled\:bg-\[#E5E7EB\] {
+  background-color: #E5E7EB !important;
+}
+
+/* Footer icon lightening for dark mode */
+.footer-icon-light {
+  filter: brightness(0) invert(1);
+}
+

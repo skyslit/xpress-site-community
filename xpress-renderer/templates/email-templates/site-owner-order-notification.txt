@@ -1,0 +1,50 @@
+NEW ORDER RECEIVED - {{companyName}}
+===============================================
+
+⚠️ ACTION REQUIRED: A new order has been placed and requires your attention.
+
+ORDER INFORMATION
+-----------------
+Order Number: {{orderNumber}}
+Order Date: {{orderDate}}
+Status: {{status}}
+Payment Method: {{paymentMethod}}
+Payment Status: {{paymentStatus}}
+
+CUSTOMER INFORMATION
+--------------------
+Name: {{customerName}}
+Email: {{customerEmail}}
+Phone: {{customerPhone}}{{customerSecondaryPhoneRowText}}
+
+ORDER ITEMS
+-----------
+{{itemsText}}
+
+ORDER SUMMARY
+-------------
+Subtotal: {{currencySymbol}}{{subtotal}}
+Shipping: {{currencySymbol}}{{shipping}}
+Tax (GST): {{currencySymbol}}{{tax}}
+Total: {{currencySymbol}}{{total}}
+
+DELIVERY INFORMATION
+--------------------
+Name: {{deliveryName}}
+Phone: {{deliveryPhone}}{{deliverySecondaryPhoneRowText}}
+Address: {{deliveryAddress}}
+City: {{deliveryCity}}
+State: {{deliveryState}}
+PIN Code: {{deliveryPinCode}}
+
+MANAGE ORDER
+-----------
+Admin Panel: {{adminOrderUrl}}
+
+===============================================
+This is an automated notification for new orders.
+Please log into your admin panel to manage this order.
+
+{{companyName}}
+{{businessAddress}}
+

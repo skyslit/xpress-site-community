@@ -1,0 +1,3077 @@
+<% 
+    // Extract product data
+    const product = page.product;
+    if (!product) {
+        // Product not found - could redirect or show error
+        return;
+    }
+    
+    // Product ID
+    const productId = product._id;
+    
+    // Values that need transformation or are used in calculations
+    const price = parseFloat(String(product?.price || 0)) || 0;
+    const originalPrice = product?.originalPrice ? parseFloat(String(product.originalPrice)) : null;
+    const hideProductPrice = product.hideProductPrice;
+    const _rawMedia = Array.isArray(product?.mediaItems) ? product.mediaItems : [];
+    const _productMedia = _rawMedia.map((item) => {
+        if (item && (item.kind === 'video' || item.kind === 'youtube')) return item;
+        return {
+            kind: 'image',
+            url: item?.url || null,
+            fitMode: item?.fitMode === 'fit' ? 'fit' : 'cover',
+        };
+    }).filter((item) => item && (item.kind === 'video' || item.kind === 'youtube' || item.url));
+    const _mainImage = _productMedia.length > 0 ? _productMedia[0] : null;
+    const mainImageUrl = _mainImage
+        ? (_mainImage.kind === 'image' ? _mainImage.url : _mainImage.thumbnailUrl)
+        : null;
+    const mainImageFitClass = _mainImage && _mainImage.fitMode === 'fit'
+        ? 'object-contain'
+        : 'object-cover';
+    const mainVideoFitClass = _mainImage && _mainImage.fitMode === 'fit'
+        ? 'product-video-fit-contain'
+        : 'product-video-fit-cover';
+    const mainIsVideo = _mainImage && (_mainImage.kind === 'video' || _mainImage.kind === 'youtube');
+    const mainIsYoutube = _mainImage && _mainImage.kind === 'youtube';
+    const _hasZoomableImages = _productMedia.some((item) => item?.kind === 'image' && item?.url);
+    const hasProductOptions = product?.hasProductOptions === true;
+    const hasProductVariants = !!(page.productVariants && page.productVariants.length > 0);
+    const hasProductOptionsList = hasProductOptions && (product?.productOptions || []).length > 0;
+    const hasOptionsOrVariantsPanel = hasProductVariants || hasProductOptionsList;
+    const isDigitalProduct = product?.isDigital === true;
+    const showStockOnStore =
+        !isDigitalProduct &&
+        page?.storeSettings?.productSettings?.showStockOnStore !== false;
+    const showPaymentBadges = page?.storeSettings?.showPaymentBadges === true;
+    
+    // Logic-based calculations
+    // discountPercentage is now enriched at fetch time by repository
+    const discountPercentage = product.discountPercentage ?? 0;
+    // Tax-inclusive pricing: check store settings first, then fall back to product field
+    const taxInclusivePricing = page?.storeSettings?.taxSettings?.taxInclusive === true 
+        ? true 
+        : (typeof product?.priceIncludesTax === 'boolean' ? product.priceIncludesTax : false);
+    const gstEnabled = page?.storeSettings?.taxSettings?.gstEnabled === true;
+    // Use enriched stock fields (computed at fetch time by repository)
+    const stockInfo = {
+        inStock: product?.inStock ?? false,
+        displayStockCount: product?.displayStockCount ?? 0,
+        initialSelectedOption: product?.initialSelectedOption || null
+    };
+    const minPurchaseQty = product?.minPurchaseQty || 1;
+    const showStockDisplay = showStockOnStore && stockInfo.inStock && stockInfo.displayStockCount > 0 && stockInfo.displayStockCount <= 5;
+    const expectedDelivery = isDigitalProduct ? null : (page.expectedDelivery || null);
+    const checkoutSettings = page?.checkoutSettings || {};
+    const cartDisabled = checkoutSettings.cartDisabled === true;
+    const highlights = page.productHighlights || {};
+    
+    // Product badges (inline)
+    const isNew = product?.isNew === true;
+    const isOnSale = product?.isOnSale === true;
+    const isCustomisable = !isDigitalProduct && product?.isCustomisable === true;
+    const unavailableLabel = isDigitalProduct ? 'Product unavailable' : 'Out of Stock';
+    const hasProductBadges = isNew || isOnSale || isCustomisable || isDigitalProduct;
+    const customisationRequired = product?.customisationRequired === true;
+    const customisationLabel = product?.customisationLabel || 'Customization Details';
+    const colors = product?.colors || [];
+    
+    // Computed values
+    const hasDescription = (product?.description || '').trim().length > 0;
+    const hasDescriptionTab = hasDescription || (product?.features || []).length > 0;
+    const hasSpecificationsTab = Object.keys(product?.specifications || {}).length > 0;
+    const defaultActiveTab = hasDescriptionTab ? 'description' : (hasSpecificationsTab ? 'specifications' : null);
+
+    // Tooltip-safe values for HTML attributes (escape double quotes)
+    const productNameTitle = (typeof product?.name === 'string' ? product.name.replace(/"/g, '&quot;') : (product?.name || 'Product'));
+    const productDescriptionTitle = (typeof product?.description === 'string' ? product.description.replace(/"/g, '&quot;') : (product?.description || ''));
+
+    const reviewAvg = product?.reviewAvg || {};
+%>
+
+<!-- Product Details Section -->
+<section class="pb-12 pt-4 md:pt-8 lg:pt-6 bg-background" data-product-details>
+    <style>
+        [data-product-details] [data-product-price-main] [data-price-currency] {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-weight: 400;
+            font-size: 24px;
+        }
+        [data-product-details] [data-product-price-main] [data-price-amount] {
+            font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-weight: 600;
+            font-size: 24px;
+        }
+        [data-product-warranty] {
+            overflow: visible;
+        }
+        [data-product-warranty] [data-warranty-note-tooltip].is-open {
+            display: block;
+        }
+        [data-product-warranty] [data-warranty-note-tooltip].is-open::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 100%;
+            height: 12px;
+        }
+        [data-product-details] .product-title-rating-star {
+            width: 18px;
+            height: 18px;
+            fill: #DEAA1B;
+            flex-shrink: 0;
+        }
+        [data-product-details] .product-title-rating-star--empty {
+            fill: #d4d4d4;
+        }
+        /* Buy Now / Add to Cart — slide-up lighter hover */
+        [data-product-details] [data-buy-now]:not(:disabled),
+        [data-product-details] [data-sticky-add-to-cart]:not(:disabled),
+        [data-product-details] [data-add-to-cart]:not(:disabled):not([data-stock-disabled="true"]) {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        [data-product-details] [data-buy-now]:not(:disabled) > *,
+        [data-product-details] [data-sticky-add-to-cart]:not(:disabled) > *,
+        [data-product-details] [data-add-to-cart]:not(:disabled):not([data-stock-disabled="true"]) > * {
+            position: relative;
+            z-index: 1;
+        }
+        [data-product-details] [data-buy-now]:not(:disabled)::before,
+        [data-product-details] [data-sticky-add-to-cart]:not(:disabled)::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: color-mix(in srgb, var(--primary, #2BA26F) 72%, white);
+            transform: translateY(101%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 0;
+        }
+        [data-product-details] [data-add-to-cart]:not(:disabled):not([data-stock-disabled="true"])::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: color-mix(in srgb, var(--background, #1a1a1a) 88%, white);
+            transform: translateY(101%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 0;
+        }
+        [data-product-details] [data-buy-now]:not(:disabled):hover::before,
+        [data-product-details] [data-sticky-add-to-cart]:not(:disabled):hover::before,
+        [data-product-details] [data-add-to-cart]:not(:disabled):not([data-stock-disabled="true"]):hover::before {
+            transform: translateY(0);
+        }
+        /* WhatsApp enquiry — same slide-up hover as Add to Cart */
+        [data-product-details] [data-whatsapp-enquiry] {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        [data-product-details] [data-whatsapp-enquiry] > * {
+            position: relative;
+            z-index: 1;
+        }
+        [data-product-details] [data-whatsapp-enquiry]::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: color-mix(in srgb, var(--background, #1a1a1a) 88%, white);
+            transform: translateY(101%);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 0;
+        }
+        [data-product-details] [data-whatsapp-enquiry]:hover::before {
+            transform: translateY(0);
+        }
+        [data-product-details] [data-combo-offer-summary] {
+            position: relative;
+            overflow: visible;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            width: fit-content;
+            max-width: 100%;
+            min-width: 8.5rem;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+            padding: 1.125rem 0.625rem 0.375rem;
+            border-radius: 0.5rem;
+            background: color-mix(in srgb, var(--primary, #2BA26F) 12%, var(--products-bg, #1F1F1F));
+            border: 1px dashed color-mix(in srgb, var(--primary, #2BA26F) 40%, transparent);
+        }
+        [data-product-details] [data-combo-offer-summary] > p {
+            margin: 0;
+            line-height: 1;
+        }
+        [data-product-details] [data-combo-offer-summary] [data-combo-offer-summary-view] {
+            margin-top: 0;
+            line-height: 1.1;
+        }
+        [data-product-details] [data-combo-offer-summary] [data-combo-offer-ribbon] {
+            position: absolute;
+            top: -9px;
+            left: 3px;
+            z-index: 2;
+            display: block;
+            width: 96px;
+            height: 18px;
+            pointer-events: none;
+        }
+        [data-product-details] [data-combo-offer-summary] [data-combo-offer-ribbon] svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        [data-product-details] [data-combo-offer-summary] [data-combo-offer-ribbon-label] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 86px;
+            height: 18px;
+            padding: 2px;
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            text-align: center;
+            white-space: nowrap;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer] {
+            position: relative;
+            overflow: visible;
+            margin-top: 1.25rem;
+            background: color-mix(in srgb, var(--primary, #2BA26F) 12%, var(--products-bg, #1F1F1F));
+            border: 1px dashed color-mix(in srgb, var(--primary, #2BA26F) 40%, transparent);
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-ribbon] {
+            position: absolute;
+            top: -9px;
+            left: 3px;
+            z-index: 2;
+            display: block;
+            width: 96px;
+            height: 18px;
+            pointer-events: none;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-ribbon] svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-ribbon-label] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 86px;
+            height: 18px;
+            padding: 2px;
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            text-align: center;
+            white-space: nowrap;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-products-box] {
+            position: relative;
+            background: color-mix(in srgb, var(--background, #0a0a0a) 88%, white);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 0.375rem;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-products] {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-products]::-webkit-scrollbar {
+            display: none;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-products] .swiper-wrapper {
+            display: flex;
+            align-items: flex-start;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-products] .swiper-slide {
+            width: auto;
+            height: auto;
+            flex-shrink: 0;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-products-prev],
+        [data-product-details] [data-combo-offers] [data-combo-offer-products-next] {
+            display: none;
+            position: absolute;
+            top: 50%;
+            z-index: 2;
+            width: 2.5rem;
+            height: 2.5rem;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+            background: var(--surface, #111111);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.35), 0 4px 6px -4px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            color: var(--foreground, #ffffff);
+            transition: background-color 0.2s ease, opacity 0.2s ease;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-products-prev]:hover,
+        [data-product-details] [data-combo-offers] [data-combo-offer-products-next]:hover {
+            background: color-mix(in srgb, var(--surface, #111111) 85%, white);
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-products-prev] {
+            left: 0;
+            transform: translate(-50%, -50%);
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-products-next] {
+            right: 0;
+            transform: translate(50%, -50%);
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-products-prev].swiper-button-disabled,
+        [data-product-details] [data-combo-offers] [data-combo-offer-products-next].swiper-button-disabled {
+            opacity: 0.35;
+            cursor: default;
+            pointer-events: none;
+        }
+        @media (min-width: 1024px) {
+            [data-product-details] [data-combo-offers] [data-combo-offer-products].swiper-initialized {
+                overflow: hidden;
+            }
+            [data-product-details] [data-combo-offers] [data-combo-offer-products-prev],
+            [data-product-details] [data-combo-offers] [data-combo-offer-products-next] {
+                display: flex;
+            }
+            [data-product-details] [data-combo-offers] [data-combo-offer-products-prev].swiper-button-lock,
+            [data-product-details] [data-combo-offers] [data-combo-offer-products-next].swiper-button-lock {
+                display: none;
+            }
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-products] a img,
+        [data-product-details] [data-combo-offers] [data-combo-offer-products] a svg {
+            transition: transform 0.2s ease;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-products] a:hover img,
+        [data-product-details] [data-combo-offers] [data-combo-offer-products] a:hover svg {
+            transform: scale(1.06);
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-save] {
+            color: var(--primary, #2BA26F);
+            background: transparent;
+            padding: 0;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-price] {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            line-height: 1;
+            border-color: #e5e7eb !important;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-price]:hover {
+            background-color: color-mix(in srgb, var(--foreground, #fff) 8%, transparent);
+            border-color: #9CA3AF !important;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-price-mobile] {
+            display: none;
+        }
+        @media (max-width: 639px) {
+            [data-product-details] [data-combo-offers] [data-combo-offer-price-desktop] {
+                display: none;
+            }
+            [data-product-details] [data-combo-offers] [data-combo-offer-price-mobile] {
+                display: inline-flex;
+                width: 100%;
+                margin-top: 0.75rem;
+            }
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-plus] {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 12px;
+            height: 12px;
+            flex-shrink: 0;
+            color: var(--primary, #2BA26F);
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-plus] svg {
+            display: block;
+            width: 12px;
+            height: 12px;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-countdown] {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            height: 22px;
+            padding: 0 6px;
+            border-radius: 6px;
+            background: var(--primary, #2BA26F);
+            color: #ffffff;
+            font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-countdown] svg {
+            display: block;
+            width: 12px;
+            height: 12px;
+            flex-shrink: 0;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-countdown] .countdown-timer {
+            box-shadow: 0 1px 0 0 #ffffff;
+            color: #ffffff;
+            font-size: inherit;
+            gap: 0;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-countdown] .countdown-timer .countdown-timer__label {
+            display: none;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-countdown] .countdown-timer .countdown-timer__value,
+        [data-product-details] [data-combo-offers] [data-combo-offer-countdown] .countdown-timer .countdown-timer__sep {
+            color: #ffffff !important;
+            font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-countdown]:has(countdown-timer[aria-hidden="true"]) {
+            display: none !important;
+        }
+        [data-product-details] [data-combo-offers] [data-combo-offer-countdown-mobile] {
+            display: none;
+        }
+        @media (max-width: 639px) {
+            [data-product-details] [data-combo-offers] [data-combo-offer-actions-desktop] {
+                display: none !important;
+            }
+            [data-product-details] [data-combo-offers] [data-combo-offer-countdown-desktop] {
+                display: none !important;
+            }
+            [data-product-details] [data-combo-offers] [data-combo-offer-countdown-mobile] {
+                display: inline-flex;
+                margin-left: auto;
+                align-self: flex-start;
+                margin-top: 2px;
+            }
+        }
+        [data-product-details] [data-checkout-message] {
+            display: none !important;
+        }
+        [data-product-details] [data-add-to-cart] [data-add-to-cart-success] {
+            display: none;
+        }
+        [data-product-details] [data-add-to-cart][data-added-success="true"] [data-add-to-cart-default],
+        [data-product-details] [data-add-to-cart][data-added-success="true"] [data-add-to-cart-loading] {
+            display: none;
+        }
+        [data-product-details] [data-add-to-cart][data-added-success="true"] [data-add-to-cart-success] {
+            display: inline-flex;
+        }
+        [data-product-details] [data-sticky-add-to-cart] [data-sticky-add-to-cart-loading],
+        [data-product-details] [data-sticky-add-to-cart] [data-sticky-add-to-cart-success] {
+            display: none;
+        }
+        [data-product-details] [data-sticky-add-to-cart][data-loading="true"] [data-sticky-add-to-cart-default] {
+            display: none;
+        }
+        [data-product-details] [data-sticky-add-to-cart][data-loading="true"] [data-sticky-add-to-cart-loading] {
+            display: inline-flex;
+        }
+        [data-product-details] [data-sticky-add-to-cart][data-added-success="true"] [data-sticky-add-to-cart-default],
+        [data-product-details] [data-sticky-add-to-cart][data-added-success="true"] [data-sticky-add-to-cart-loading] {
+            display: none;
+        }
+        [data-product-details] [data-sticky-add-to-cart][data-added-success="true"] [data-sticky-add-to-cart-success] {
+            display: inline-flex;
+        }
+        @media (max-width: 639px) {
+            [data-product-details] [data-product-options-variants-panel][data-has-both-selections="true"],
+            [data-product-details] [data-product-options-variants-panel][data-has-variants-only="true"],
+            [data-product-details] [data-product-options-variants-panel][data-has-options-only="true"] {
+                padding-top: 1.5rem;
+                padding-bottom: 1.5rem;
+            }
+            [data-product-details] [data-product-options-variants-panel] [data-variant-option]:last-child {
+                margin-bottom: 0;
+            }
+            [data-product-details] [data-product-options-variants-panel][data-has-options-only="true"] [data-product-option-section] {
+                margin-bottom: 1rem;
+            }
+        }
+        [data-product-main-image-wrap] {
+            cursor: zoom-in;
+        }
+        [data-product-main-image-wrap].is-video-slide {
+            cursor: default;
+        }
+        [data-product-details] .product-video-fit-contain {
+            object-fit: contain;
+            background: #000;
+        }
+        [data-product-details] .product-video-fit-cover {
+            object-fit: cover;
+            background: #000;
+        }
+        /* Avoid Tailwind .bg-black — some site themes remap it to --primary */
+        [data-product-youtube] {
+            background: #000 !important;
+            overflow: hidden;
+        }
+        [data-product-youtube] iframe {
+            background: #000 !important;
+        }
+        [data-product-image-zoom-hint] {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        [data-product-main-image-wrap]:hover [data-product-image-zoom-hint]:not(.hidden) {
+            opacity: 1;
+        }
+        @media (min-width: 768px) {
+            [data-product-thumbnails-scroll-wrap] {
+                position: relative;
+            }
+            [data-product-thumbnails-scroll-wrap]::before,
+            [data-product-thumbnails-scroll-wrap]::after {
+                content: '';
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 6.75rem;
+                height: 2px;
+                background: #BFBFBF;
+                z-index: 2;
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 0.15s ease;
+            }
+            [data-product-thumbnails-scroll-wrap]::before {
+                top: 0;
+            }
+            [data-product-thumbnails-scroll-wrap]::after {
+                bottom: 0;
+            }
+            [data-product-thumbnails-scroll-wrap][data-can-scroll-up]::before {
+                opacity: 1;
+            }
+            [data-product-thumbnails-scroll-wrap][data-can-scroll-down]::after {
+                opacity: 1;
+            }
+        }
+        @media (min-width: 1280px) {
+            [data-product-details-layout] {
+                display: grid;
+                grid-template-columns: 700px minmax(0, 1fr);
+                column-gap: 4.5rem;
+                align-items: stretch;
+            }
+            [data-product-gallery-column] {
+                min-height: 100%;
+            }
+            [data-product-gallery-sticky] {
+                position: sticky;
+                top: 1.5rem;
+            }
+            [data-product-details-shell] {
+                padding-left: clamp(3rem, 5vw, 12rem);
+                padding-right: clamp(3rem, 5vw, 12rem);
+            }
+            [data-product-thumbnails-scroll-wrap]::before,
+            [data-product-thumbnails-scroll-wrap]::after {
+                width: 5.75rem;
+            }
+            [data-product-info-column] {
+                position: relative;
+            }
+            [data-product-info-column] [data-product-container] {
+                padding-top: 2.75rem;
+            }
+            [data-product-info-column] [data-product-code-xl] {
+                position: absolute;
+                top: 0;
+                right: 0;
+                margin-bottom: 0;
+            }
+        }
+        @media (max-width: 1279px) {
+            [data-product-sticky-footer].is-visible {
+                opacity: 1;
+                pointer-events: auto;
+            }
+        }
+        @media (max-width: 767px) {
+            [data-product-thumbnails-scroll-wrap] {
+                position: relative;
+            }
+            [data-product-thumbnails-scroll] {
+                margin-inline: 0;
+                padding-inline: 0;
+            }
+            [data-product-thumbnails-scroll-wrap]::before,
+            [data-product-thumbnails-scroll-wrap]::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 2px;
+                height: 4.25rem;
+                background: #BFBFBF;
+                z-index: 2;
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 0.15s ease;
+            }
+            [data-product-thumbnails-scroll-wrap]::before {
+                left: 0;
+            }
+            [data-product-thumbnails-scroll-wrap]::after {
+                right: 0;
+            }
+            [data-product-thumbnails-scroll-wrap][data-can-scroll-left]::before {
+                opacity: 1;
+            }
+            [data-product-thumbnails-scroll-wrap][data-can-scroll-right]::after {
+                opacity: 1;
+            }
+        }
+        @media (min-width: 1920px) {
+            [data-product-details-shell] {
+                padding-left: clamp(10rem, 11vw, 22rem);
+                padding-right: clamp(10rem, 11vw, 22rem);
+            }
+        }
+        [data-stock-in]:not(.hidden) {
+            display: flex;
+            max-width: 100%;
+            height: 100%;
+        }
+        [data-stock-in-card] {
+            border-radius: 0.375rem;
+            background-color: transparent;
+            border: none;
+            padding: 15px 30px 15px 0;
+            width: fit-content;
+            max-width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+        }
+        [data-stock-in] [data-stock-message] {
+            font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+            font-weight: 600;
+        }
+        [data-stock-in] [data-stock-progress-track] {
+            height: 3px;
+            width: 18rem;
+            min-width: 18rem;
+            max-width: 100%;
+            border-radius: 9999px;
+            background-color: var(--border-strong, #2f2f2f);
+            overflow: hidden;
+        }
+        [data-stock-in] [data-stock-progress] {
+            height: 100%;
+            width: calc(var(--stock-progress, 0) * 1%);
+            border-radius: 9999px;
+            transition: width 0.3s ease;
+        }
+        [data-stock-in][data-stock-level="low"] [data-stock-message] {
+            color: #FF9394;
+        }
+        [data-stock-in][data-stock-level="high"] [data-stock-message] {
+            color: #6BCB77;
+            font-weight: 500;
+        }
+        [data-stock-in][data-stock-level="low"] [data-stock-progress] {
+            background-color: #E57373;
+        }
+        [data-stock-in][data-stock-level="high"] [data-stock-progress] {
+            background-color: #6BCB77;
+        }
+        [data-stock-in][data-stock-level="low"] [data-stock-icon] {
+            color: #FF9394;
+        }
+        [data-stock-in][data-stock-level="high"] [data-stock-icon] {
+            color: #6BCB77;
+        }
+        [data-stock-status] [data-stock-status-in]:not(.hidden),
+        [data-stock-status] [data-stock-status-out]:not(.hidden) {
+            display: inline-flex;
+        }
+        .stock-status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+            background-color: currentColor;
+        }
+        .stock-status-dot--in {
+            position: relative;
+            width: 12px;
+            height: 12px;
+            background-color: transparent;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* Filled core — stays put */
+        .stock-status-dot--in::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 9999px;
+            background-color: currentColor;
+            position: relative;
+            z-index: 1;
+        }
+        /* Outer ring — always visible, soft breath */
+        .stock-status-dot--in::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            border: 1.5px solid currentColor;
+            animation: stock-ring-breath 2.4s ease-in-out infinite;
+        }
+        @keyframes stock-ring-breath {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.4;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.85;
+            }
+        }
+        .countdown-timer {
+            display: inline-flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 0.15em;
+            flex-shrink: 0;
+            vertical-align: middle;
+            text-decoration: none;
+            box-shadow: 0 1px 0 0 currentColor;
+        }
+        .countdown-timer .countdown-timer__unit {
+            display: inline-flex;
+            align-items: center;
+            gap: 0;
+            min-width: 0;
+            padding: 0;
+            background: none;
+        }
+        .countdown-timer .countdown-timer__value,
+        .countdown-timer .countdown-timer__label,
+        .countdown-timer .countdown-timer__sep {
+            font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.15;
+            color: #fff;
+            font-variant-numeric: tabular-nums;
+            text-decoration: none;
+        }
+        .countdown-timer .countdown-timer__label {
+            margin-top: 0;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+        .countdown-timer .countdown-timer__sep {
+            margin: 0 0.2em;
+        }
+        [data-dispatch-timer-row] [data-dispatch-truck-icon] {
+            display: inline-block;
+            height: 13px;
+            width: 21px;
+            flex-shrink: 0;
+            background-color: #ffffff;
+            -webkit-mask: url('/public/icons/truck.svg') center / contain no-repeat;
+            mask: url('/public/icons/truck.svg') center / contain no-repeat;
+        }
+        [data-dispatch-timer-row] {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 13px;
+            line-height: 1.15;
+            text-align: center;
+            color: #ffffff;
+            background-color: color-mix(in srgb, var(--primary, #2BA26F) 12%, var(--products-bg, #1F1F1F));
+        }
+        [data-dispatch-timer-row] [data-dispatch-timer-lead] {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+        [data-dispatch-timer-row] [data-dispatch-timer-copy] {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            width: 100%;
+        }
+        [data-dispatch-timer-row] [data-dispatch-timer-countdown] {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+        }
+        [data-dispatch-timer-row] [data-dispatch-timer-lead] > span:not([data-dispatch-truck-icon]),
+        [data-dispatch-timer-row] [data-dispatch-timer-countdown] > span,
+        [data-dispatch-timer-row] .countdown-timer,
+        [data-dispatch-timer-row] .countdown-timer .countdown-timer__value,
+        [data-dispatch-timer-row] .countdown-timer .countdown-timer__label,
+        [data-dispatch-timer-row] .countdown-timer .countdown-timer__sep {
+            font-size: 13px;
+            line-height: 1.15;
+            color: #ffffff;
+        }
+        @media (max-width: 639px) {
+            [data-stock-in]:not(.hidden) {
+                display: block;
+                width: 100%;
+            }
+            [data-stock-in-card] {
+                width: 100%;
+            }
+            [data-stock-in] [data-stock-progress-track] {
+                width: 100%;
+                min-width: 0;
+            }
+        }
+    </style>
+    <div class="max-w-[1600px] xl:max-w-none mx-auto px-5 sm:px-10 md:px-20 lg:px-40 xl:px-0" data-product-details-shell>
+        <%
+        // Breadcrumbs (category is available on some navigation paths)
+        const _breadcrumbCategory = page.category || null;
+        const _breadcrumbCategoryTitle = (_breadcrumbCategory && (_breadcrumbCategory.title || _breadcrumbCategory.name)) || 'Products';
+        const _breadcrumbCategorySlug = (_breadcrumbCategory && _breadcrumbCategory.slug) || '';
+        const _breadcrumbCategoryUrl = _breadcrumbCategorySlug
+            ? `/products?category=${encodeURIComponent(_breadcrumbCategorySlug)}`
+            : '/products';
+    %>
+    <div class="mb-4 md:mb-6 xl:hidden flex flex-col md:flex-row md:items-center md:justify-between md:gap-4 gap-2">
+        <div class="flex items-center justify-between gap-2 min-w-0 w-full md:w-auto md:flex-1">
+            <nav aria-label="Breadcrumb" class="min-w-0 flex-1">
+                <ol class="flex items-center gap-2 text-sm text-muted font-ibm-plex-sans">
+                    <li>
+                        <a href="/" class="hover:text-foreground transition-colors">Home</a>
+                    </li>
+                    <li>/</li>
+                    <li class="min-w-0 flex items-center">
+                        <a href="<%= _breadcrumbCategoryUrl %>" class="hover:text-foreground transition-colors truncate max-w-[100px] inline-block">
+                            <%= _breadcrumbCategoryTitle || 'Products' %>
+                        </a>
+                    </li>
+                    <li>/</li>
+                    <li class="text-foreground font-ibm-plex-sans font-semibold truncate max-w-[150px] min-w-0" aria-current="page" title="<%= productNameTitle %>">
+                        <%= product?.name || 'Product' %>
+                    </li>
+                </ol>
+            </nav>
+        </div>
+        <% if (product?.productCode && String(product.productCode).trim()) { %>
+            <p class="hidden md:block text-[13px] text-muted font-ibm-plex-sans font-normal shrink-0">Product Code: <%= String(product.productCode).trim() %></p>
+        <% } %>
+    </div>
+        <div class="flex flex-col gap-8 sm:gap-8 md:gap-8 lg:gap-8 xl:max-w-none xl:mx-0" data-product-details-layout>
+            
+            <!-- Product Images -->
+            <div class="min-w-0" data-product-gallery-column>
+                <div class="xl:self-start" data-product-gallery-sticky>
+                <nav aria-label="Breadcrumb" class="hidden xl:block mb-6 min-w-0">
+                    <ol class="flex items-center gap-2 text-sm text-muted font-ibm-plex-sans">
+                        <li>
+                            <a href="/" class="hover:text-foreground transition-colors">Home</a>
+                        </li>
+                        <li>/</li>
+                        <li class="min-w-0 flex items-center">
+                            <a href="<%= _breadcrumbCategoryUrl %>" class="hover:text-foreground transition-colors truncate max-w-[100px] inline-block">
+                                <%= _breadcrumbCategoryTitle || 'Products' %>
+                            </a>
+                        </li>
+                        <li>/</li>
+                        <li class="text-foreground font-ibm-plex-sans font-semibold truncate max-w-[150px] min-w-0" aria-current="page" title="<%= productNameTitle %>">
+                            <%= product?.name || 'Product' %>
+                        </li>
+                    </ol>
+                </nav>
+                <div class="md:flex md:flex-row md:gap-5">
+                    <div class="<%= _productMedia.length > 1 ? 'mb-6' : '' %> md:order-1 md:mb-0 md:flex-1 xl:mb-0 xl:flex-1 xl:order-2 bg-surface h-[400px] md:h-[600px] xl:max-w-none xl:mx-0 xl:h-[680px] overflow-hidden rounded relative<%= mainIsVideo ? ' is-video-slide' : '' %>" data-product-main-image-wrap>
+                        <% if (_productMedia.length > 1) { %>
+                            <div
+                                class="splide product-image-splide h-full w-full"
+                                data-product-image-splide
+                                data-slides-count="<%= _productMedia.length %>"
+                                aria-label="Product media"
+                            >
+                                <div class="splide__track h-full">
+                                    <ul class="splide__list h-full">
+                                        <% _productMedia.forEach((item, index) => { %>
+                                            <% if (item?.kind === 'youtube') {
+                                                const poster = item.thumbnailUrl || '';
+                                            %>
+                                            <li class="splide__slide h-full">
+                                                <div
+                                                    class="relative w-full h-full"
+                                                    data-product-youtube
+                                                    data-youtube-embed="<%= item.embedUrl %>"
+                                                >
+                                                    <% if (poster) { %>
+                                                        <img
+                                                            src="<%= poster %>"
+                                                            alt="<%= product?.name || 'Product' %> video"
+                                                            class="w-full h-full object-cover"
+                                                            draggable="false"
+                                                        >
+                                                    <% } %>
+                                                    <button
+                                                        type="button"
+                                                        data-product-youtube-play
+                                                        class="absolute inset-0 z-10 flex items-center justify-center"
+                                                        aria-label="Play YouTube video"
+                                                    >
+                                                        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-black/55 text-white">
+                                                            <i class="fas fa-play text-sm ml-0.5"></i>
+                                                        </span>
+                                                    </button>
+                                                </div>
+                                            </li>
+                                            <% } else if (item?.kind === 'video') {
+                                                const poster = item.thumbnailUrl || '';
+                                                const sourcesJson = JSON.stringify(item.sources);
+                                                const videoFitClass = item.fitMode === 'fit'
+                                                    ? 'product-video-fit-contain'
+                                                    : 'product-video-fit-cover';
+                                            %>
+                                            <li class="splide__slide h-full">
+                                                <div class="relative w-full h-full">
+                                                    <video
+                                                        class="w-full h-full <%= videoFitClass %>"
+                                                        controlsList="nodownload"
+                                                        disablePictureInPicture
+                                                        playsinline
+                                                        preload="metadata"
+                                                        poster="<%= poster %>"
+                                                        data-site-video
+                                                        data-video-sources="<%= sourcesJson %>"
+                                                    ></video>
+                                                    <button
+                                                        type="button"
+                                                        data-product-video-play
+                                                        class="absolute inset-0 z-10 flex items-center justify-center pointer-events-none"
+                                                        aria-label="Play video"
+                                                    >
+                                                        <span class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-black/55 text-white">
+                                                            <i class="fas fa-play text-sm ml-0.5"></i>
+                                                        </span>
+                                                    </button>
+                                                </div>
+                                            </li>
+                                            <% } else if (item?.url) {
+                                                const slideFitClass = item.fitMode === 'fit' ? 'object-contain' : 'object-cover';
+                                                const slideFitMode = item.fitMode === 'fit' ? 'fit' : 'cover';
+                                            %>
+                                            <li class="splide__slide h-full">
+                                                <img
+                                                    src="<%= item.url %>"
+                                                    alt="<%= product?.name || 'Product' %> <%= index + 1 %>"
+                                                    data-fit-mode="<%= slideFitMode %>"
+                                                    class="w-full h-full <%= slideFitClass %>"
+                                                    title="Click to zoom"
+                                                    draggable="false"
+                                                >
+                                            </li>
+                                            <% } %>
+                                        <% }); %>
+                                    </ul>
+                                </div>
+                            </div>
+                            <% if (_hasZoomableImages) { %>
+                            <span data-product-image-zoom-hint class="absolute bottom-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white pointer-events-none <%= (_productMedia[0]?.kind === 'video' || _productMedia[0]?.kind === 'youtube') ? 'hidden' : '' %>" aria-hidden="true">
+                                <i class="fas fa-search-plus text-sm"></i>
+                            </span>
+                            <% } %>
+                        <% } else if (mainIsYoutube) { %>
+                            <%
+                                const poster = _mainImage.thumbnailUrl || '';
+                            %>
+                            <div
+                                class="relative w-full h-full"
+                                data-product-youtube
+                                data-youtube-embed="<%= _mainImage.embedUrl %>"
+                            >
+                                <% if (poster) { %>
+                                    <img
+                                        id="mainImage"
+                                        src="<%= poster %>"
+                                        alt="<%= product?.name || 'Product' %>"
+                                        class="w-full h-full object-cover"
+                                        draggable="false"
+                                    >
+                                <% } %>
+                                <button
+                                    type="button"
+                                    data-product-youtube-play
+                                    class="absolute inset-0 z-10 flex items-center justify-center"
+                                    aria-label="Play YouTube video"
+                                >
+                                    <span class="flex h-12 w-12 items-center justify-center rounded-full bg-black/55 text-white">
+                                        <i class="fas fa-play text-sm ml-0.5"></i>
+                                    </span>
+                                </button>
+                            </div>
+                        <% } else if (mainIsVideo) { %>
+                            <%
+                                const poster = _mainImage.thumbnailUrl || '';
+                                const sourcesJson = JSON.stringify(_mainImage.sources);
+                            %>
+                            <div class="relative w-full h-full">
+                                <video
+                                    id="mainImage"
+                                    class="w-full h-full <%= mainVideoFitClass %>"
+                                    controlsList="nodownload"
+                                    disablePictureInPicture
+                                    playsinline
+                                    preload="metadata"
+                                    poster="<%= poster %>"
+                                    data-site-video
+                                    data-video-sources="<%= sourcesJson %>"
+                                ></video>
+                                <button
+                                    type="button"
+                                    data-product-video-play
+                                    class="absolute inset-0 z-10 flex items-center justify-center pointer-events-none"
+                                    aria-label="Play video"
+                                >
+                                    <span class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-black/55 text-white">
+                                        <i class="fas fa-play text-sm ml-0.5"></i>
+                                    </span>
+                                </button>
+                            </div>
+                        <% } else if (mainImageUrl) { %>
+                            <img src="<%= mainImageUrl %>" alt="<%= product?.name || 'Product' %>" id="mainImage" class="w-full h-full <%= mainImageFitClass %>" title="Click to zoom">
+                            <span data-product-image-zoom-hint class="absolute bottom-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white pointer-events-none" aria-hidden="true">
+                                <i class="fas fa-search-plus text-sm"></i>
+                            </span>
+                        <% } else { %>
+                            <div class="w-full h-full flex items-center justify-center">
+                                <i class="fas fa-box text-9xl text-muted" id="mainImage"></i>
+                            </div>
+                        <% } %>
+                        <button type="button" class="absolute top-3 right-3 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-black shadow-sm hover:bg-gray-50 cursor-pointer <%= mainIsYoutube ? 'hidden' : '' %>" data-share-product aria-label="Share" data-analytics-event="share_click" data-analytics-from="product_details">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15.475" height="17.096" viewBox="0 0 15.475 17.096" class="w-4 h-4 flex-shrink-0">
+                                <path d="M17.975,11.735v3.931c0,2.671-3.494,2.62-6.988,2.62S4,18.336,4,15.665V11.735M10.988,3V13.481M10.988,3l3.494,3.494M10.988,3,7.494,6.494" transform="translate(-3.25 -1.939)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <% if (_hasZoomableImages) { %>
+                        <div class="hidden" data-product-image-gallery aria-hidden="true">
+                            <% _productMedia.forEach((item, index) => { %>
+                                <% if (item?.kind === 'image' && item?.url) { %>
+                                    <img src="<%= item.url %>" alt="<%= product?.name || 'Product' %> <%= index + 1 %>">
+                                <% } %>
+                            <% }); %>
+                        </div>
+                    <% } %>
+                    <% if (_productMedia.length > 0) { %>
+                        <div class="relative <%= _productMedia.length > 1 ? '' : 'hidden lg:block' %> md:order-2 md:shrink-0 md:max-h-[600px] xl:order-1 xl:shrink-0 xl:max-h-[680px]" data-product-thumbnails-scroll-wrap>
+                            <div class="flex overflow-x-auto gap-3 scrollbar-hide snap-x snap-mandatory md:mx-0 md:px-0 md:flex-col md:overflow-x-hidden md:overflow-y-auto md:max-h-[600px] md:snap-y md:gap-3 xl:max-h-[680px]" data-product-thumbnails-scroll>
+                                <% _productMedia.forEach((item, index) => { %>
+                                    <%
+                                        const isActive = index === 0;
+                                        const isFirst = index === 0;
+                                        const isLast = index === _productMedia.length - 1;
+                                        const isPlayable = item?.kind === 'video' || item?.kind === 'youtube';
+                                        const thumbUrl = isPlayable
+                                            ? item.thumbnailUrl
+                                            : item?.url;
+                                        const thumbObjectClass = isPlayable
+                                            ? 'object-cover'
+                                            : (item?.fitMode === 'fit' ? 'object-contain' : 'object-cover');
+                                        const thumbFitMode = isPlayable
+                                            ? 'cover'
+                                            : (item?.fitMode === 'fit' ? 'fit' : 'cover');
+                                        const mediaKind = item?.kind === 'youtube'
+                                            ? 'youtube'
+                                            : (item?.kind === 'video' ? 'video' : 'image');
+                                    %>
+                                    <div class="thumbnail relative flex-shrink-0 w-[51px] h-[51px] md:w-[77px] md:h-[77px] md:min-w-0 xl:w-16 xl:h-16 xl:min-w-0 border-2 rounded bg-surface overflow-hidden cursor-pointer snap-start transition-colors <%= isActive ? 'active border-black' : 'border-gray-200' %> <%= isFirst ? 'ml-0' : '' %> <%= isLast ? 'mr-0' : '' %>" data-image-index="<%= index %>" data-media-kind="<%= mediaKind %>">
+                                        <% if (thumbUrl) { %>
+                                            <img src="<%= thumbUrl %>" alt="<%= product?.name || 'Product' %> <%= index + 1 %>" data-fit-mode="<%= thumbFitMode %>" class="w-full h-full <%= thumbObjectClass %>">
+                                            <% if (isPlayable) { %>
+                                                <span class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                                    <span class="flex h-5 w-5 items-center justify-center rounded-full bg-black/55 text-white">
+                                                        <i class="fas fa-play text-[8px]"></i>
+                                                    </span>
+                                                </span>
+                                            <% } %>
+                                        <% } else { %>
+                                            <div class="w-full h-full flex items-center justify-center">
+                                                <i class="fas fa-box text-xl lg:text-2xl text-muted"></i>
+                                            </div>
+                                        <% } %>
+                                    </div>
+                                <% }) %>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="flex flex-col min-w-0" data-product-info-column>
+                <% if (product?.productCode && String(product.productCode).trim()) { %>
+                    <p class="hidden xl:block text-[13px] text-muted font-ibm-plex-sans font-normal text-right mb-4 shrink-0" data-product-code-xl>Product Code: <%= String(product.productCode).trim() %></p>
+                <% } %>
+            <div class="flex flex-col justify-start space-y-3 sm:space-y-6" data-product-container data-has-product-options="<%= hasProductOptions ? 'true' : 'false' %>" data-product-in-stock="<%= stockInfo.inStock ? 'true' : 'false' %>" data-product-stock-count="<%= stockInfo.displayStockCount %>" data-show-stock-on-store="<%= showStockOnStore ? 'true' : 'false' %>" data-product-is-digital="<%= isDigitalProduct ? 'true' : 'false' %>" data-min-purchase-qty="<%= minPurchaseQty %>">
+                <% if (hasProductBadges) { %>
+                <!-- Badges -->
+                <div class="flex items-center gap-2 flex-wrap xl:mb-2">
+                    <% if (isDigitalProduct) { %>
+                        <span class="bg-[#2563EB] text-white text-xs px-2 py-1 font-semibold uppercase tracking-wide font-ibm-plex-sans">DIGITAL</span>
+                    <% } %>
+                    <% if (isNew) { %>
+                        <span class="bg-[#DAFF0F] text-[#2C2C2C] text-xs px-2 py-1 font-semibold uppercase tracking-wide font-ibm-plex-sans">NEW!</span>
+                    <% } %>
+                    <% if (isOnSale) { %>
+                        <span class="bg-red-500 text-primary-foreground text-xs px-2 py-1 font-semibold uppercase tracking-wide font-ibm-plex-sans">SALE</span>
+                    <% } %>
+                    <% if (isCustomisable) { %>
+                        <span class="bg-[#985AED] text-white text-xs px-2 py-1 font-semibold uppercase tracking-wide font-ibm-plex-sans">CUSTOMISABLE</span>
+                    <% } %>
+                </div>
+                <% } %>
+
+                <!-- Product Title & Brand -->
+                <div>
+                    <h1 class="text-[23px] lg:text-[27px] xl:text-[25px] font-regular text-foreground font-ibm-plex-sans" title="<%= productNameTitle %>"><%= product?.name || 'Product' %></h1>
+                    <% if (product?.brand) { %>
+                        <p class="text-[15px] lg:text-[16px] xl:text-[14px] text-muted font-normal font-ibm-plex-sans mt-1 sm:mt-2"><%= product.brand %></p>
+                    <% } %>
+                    <% if (page?.reviewSettings?.disableProductReview !== true && ((reviewAvg.totalReviews || 0) > 0 || (reviewAvg.avgRating || 0) > 0)) { %>
+                        <a href="#" class="inline-flex items-center gap-1 mt-1 sm:mt-2 no-underline cursor-pointer" aria-label="<%= (reviewAvg.avgRating || 0).toFixed(1) %> out of 5 stars, <%= (reviewAvg.totalReviews || 0).toLocaleString('en-IN') %> reviews" onclick="event.preventDefault(); document.querySelector('[data-product-reviews]')?.scrollIntoView({behavior:'smooth'});">
+                            <span class="inline-flex items-center gap-0.5" aria-hidden="true">
+                                <% for (let i = 0; i < 5; i++) { %>
+                                    <svg class="product-title-rating-star<%= i < Math.round(reviewAvg.avgRating || 0) ? '' : ' product-title-rating-star--empty' %>" viewBox="0 0 24 24"><path d="M12 2.25 14.63 8.79 21.75 9.14 16.19 13.59 17.82 20.61 12 17.02 6.18 20.61 7.81 13.59 2.25 9.14 9.37 8.79 12 2.25Z" /></svg>
+                                <% } %>
+                            </span>
+                            <span class="text-[14px] font-inter font-semibold text-foreground leading-none"><%= (reviewAvg.avgRating || 0).toFixed(1) %></span>
+                            <span class="text-[14px] font-inter font-normal text-primary leading-none hover:underline underline-offset-2">(<%= (reviewAvg.totalReviews || 0).toLocaleString('en-IN') %> reviews)</span>
+                        </a>
+                    <% } %>
+                </div>
+
+                <!-- Price & availability status -->
+                <div class="flex flex-col max-sm:items-start sm:flex-row sm:flex-wrap sm:items-start sm:justify-between gap-4 sm:gap-3 !mt-2 sm:!mt-4 pb-4 sm:pb-4 border-b border-border [&+:not([data-product-options-variants-panel])]:!mt-2 sm:[&+:not([data-product-options-variants-panel])]:!mt-4">
+                    <div class="space-y-0.5 sm:space-y-1">
+                        <% if (!hideProductPrice) { %>
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <span class="inline-flex items-baseline gap-1 text-foreground" data-product-price-main>
+                                <span data-price-currency><%= currencySymbol %></span><span data-price-amount><%= price.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 }) %></span>
+                            </span>
+                            <% if (originalPrice && originalPrice > price) { %>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-xl text-muted line-through">
+                                        <span class="font-inter font-normal"><%= currencySymbol %></span><span class="font-urbanist font-medium"><%= originalPrice.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 }) %></span>
+                                    </span>
+                                    <% if (discountPercentage > 0) { %>
+                                        <span class="inline-flex items-center bg-primary text-white px-[9px] sm:px-1.5 py-1.5 font-semibold text-[12px] md:text-[13px] font-inter leading-none">
+                                            <%= discountPercentage %>% OFF
+                                        </span>
+                                    <% } %>
+                                </div>
+                            <% } %>
+                        </div>
+                        <% if (gstEnabled) { %>
+                            <p class="text-[15px] text-muted font-ibm-plex-sans font-medium pt-[2px] pb-1 sm:pb-0">
+                                <%= taxInclusivePricing ? 'inclusive of all taxes' : 'exclusive of all taxes' %>
+                            </p>
+                        <% } %>
+                        <% } %>
+                        <% if (product?.productCode && String(product.productCode).trim()) { %>
+                            <p class="text-[13px] text-muted font-ibm-plex-sans font-normal pb-1.5 pt-1.5 md:hidden">Product Code: <%= String(product.productCode).trim() %></p>
+                        <% } %>
+                    </div>
+                    <span data-stock-status class="inline-flex shrink-0 items-center self-start">
+                        <span data-stock-status-in class="<%= stockInfo.inStock ? '' : 'hidden' %> items-center gap-2 text-[15px] font-inter font-semibold text-[#219D11]">
+                            <span class="stock-status-dot stock-status-dot--in" aria-hidden="true"></span>
+                            <span>In Stock</span>
+                        </span>
+                        <span data-stock-status-out class="<%= stockInfo.inStock ? 'hidden' : '' %> items-center gap-2 text-[15px] font-inter font-semibold text-[#DE3030]">
+                            <span class="stock-status-dot" aria-hidden="true"></span>
+                            <span><%= unavailableLabel %></span>
+                        </span>
+                    </span>
+                </div>
+
+                <% if (hasOptionsOrVariantsPanel) { %>
+                <div class="border-b border-border pb-6 pt-0.5 sm:pt-3 flex flex-col gap-6 !mt-0" data-product-options-variants-panel<% if (hasProductVariants && hasProductOptionsList) { %> data-has-both-selections="true"<% } else if (hasProductVariants && !hasProductOptionsList) { %> data-has-variants-only="true"<% } else if (!hasProductVariants && hasProductOptionsList) { %> data-has-options-only="true"<% } %>>
+                <% } %>
+
+                <!-- Linked-options variants: map options first, then items inside each -->
+                <% if (page.productVariants && page.productVariants.length > 0) { %>
+                    <%
+                        const productVariants = page.productVariants || [];
+                    %>
+                    <% productVariants.forEach((option) => { %>
+                        <div class="mb-0" data-variant-option>
+                            <h3 class="text-[14px] font-ibm-plex-sans font-semibold text-foreground mb-2"><%= (option.label || '').toUpperCase() %></h3>
+                            <div class="flex flex-wrap gap-3">
+                                <% (option.items || []).forEach((item) => { %>
+                                    <% if (item.isAvailable) { %>
+                                    <%
+                                        const itemHref = item.productSlug ? '/products/' + encodeURIComponent(item.productSlug) : '#';
+                                        const itemImageUrl = item.imageUrl || null;
+                                        const showImageAndPrice = option.showImageAndPrice !== false;
+                                    %>
+                                    <a href="<%= itemHref %>" class="flex items-center <%= showImageAndPrice ? 'gap-3 min-w-[140px]' : 'min-w-[100px] justify-center' %> rounded-[4px] p-2 text-sm font-ibm-plex-sans text-foreground no-underline text-inherit <%= item.selected ? 'border border-primary ring-1 ring-primary' : (item.noProductForCurrentSelection ? 'border border-dashed border-border' : 'border border-border hover:border-border-strong') %> transition-colors" <%= item.noProductForCurrentSelection ? 'style="border-style: dashed;"' : '' %> <%= item.selected ? 'aria-selected="true"' : '' %>>
+                                        <% if (showImageAndPrice) { %>
+                                        <div class="w-12 h-12 flex-shrink-0 overflow-hidden rounded-[4px] bg-surface">
+                                            <% if (itemImageUrl) { %>
+                                                <img src="<%= itemImageUrl %>" alt="<%= item.label || '' %>" class="w-full h-full object-cover">
+                                            <% } else { %>
+                                                <div class="w-full h-full flex items-center justify-center text-muted"><i class="fas fa-box text-lg"></i></div>
+                                            <% } %>
+                                        </div>
+                                        <div class="min-w-0 flex flex-col">
+                                            <span class="truncate font-medium text-foreground"><%= item.label || '' %></span>
+                                            <% if (!hideProductPrice && item.price != null && Number.isFinite(item.price)) { %>
+                                                <span class="text-xs text-muted"><%= currencySymbol %><%= Number(item.price).toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 }) %></span>
+                                            <% } %>
+                                        </div>
+                                        <% } else { %>
+                                        <span class="font-medium text-foreground"><%= item.label || '' %></span>
+                                        <% } %>
+                                    </a>
+                                    <% } %>
+                                <% }) %>
+                            </div>
+                        </div>
+                    <% }) %>
+                <% } %>
+
+                <!-- Product Options - Only show when hasProductOptions is true -->
+                <% if (hasProductOptions && (product?.productOptions || []).length > 0) { %>
+                    <%
+                        // Use the initialSelectedOption we calculated earlier
+                        const initialSelectedOptionSlug = stockInfo.initialSelectedOption ? stockInfo.initialSelectedOption.slug : null;
+                    %>
+                    <div data-product-option-section>
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-[14px] font-ibm-plex-sans font-semibold text-foreground"><%= (product?.productOptionTitle || 'Size').toUpperCase() %></h3>
+                            <% if (product?.productSizeChartImageUrl) { %>
+                            <button type="button" class="flex items-center gap-1 text-[#206DC6] hover:underline font-ibm-plex-sans font-medium text-[13px] xl:hidden" data-open-size-chart-modal aria-label="View size chart">
+                                <span>Size Chart</span>
+                                <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <% } %>
+                        </div>
+                        <div class="flex flex-wrap gap-3 ">
+                            <% (product?.productOptions || []).forEach((option, index) => { %>
+                                <%
+                                    const isDisabled = !option.inStock || option.stock === 0 || option.stock < minPurchaseQty;
+                                    const optionSlug = option.slug || '';
+                                    const optionTitle = option.title || '';
+                                    const isSelected = initialSelectedOptionSlug && optionSlug === initialSelectedOptionSlug;
+                                %>
+                                <button 
+                                    class="px-4 py-2.5 border rounded-[4px] font-ibm-plex-sans font-medium text-sm transition-colors <%= isSelected ? 'border-border-strong text-foreground' : (isDisabled ? 'border-border text-muted cursor-not-allowed opacity-50' : 'border-border text-foreground hover:border-border-strong cursor-pointer') %>"
+                                    data-option-slug="<%= optionSlug %>"
+                                    data-option-title="<%= optionTitle %>"
+                                    data-option-title-key="<%= product?.productOptionTitle || 'Size' %>"
+                                    data-option-stock="<%= option.stock || 0 %>"
+                                    data-option-in-stock="<%= option.inStock ? 'true' : 'false' %>"
+                                    <%= isDisabled ? 'disabled' : '' %>
+                                    <%= isSelected ? 'aria-selected="true" data-option-selected="true"' : '' %>
+                                >
+                                    <span class="<%= isDisabled ? 'line-through' : '' %>"><%= optionTitle %></span>
+                                </button>
+                            <% }) %>
+                        </div>
+                        <% if (product?.productSizeChartImageUrl) { %>
+                        <button type="button" class="mt-3 hidden xl:inline-flex items-center gap-1 text-[#206DC6] hover:underline font-ibm-plex-sans font-medium text-[13px]" data-open-size-chart-modal aria-label="View size chart">
+                            <span>Size Chart</span>
+                            <i class="fas fa-chevron-right text-[10px]"></i>
+                        </button>
+                        <% } %>
+                    </div>
+                <% } %>
+
+                <% if (hasOptionsOrVariantsPanel) { %>
+                </div>
+                <% } %>
+
+                <!-- Colors Section -->
+                <% if (colors.length > 0) { %>
+                    <%
+                        // Find first available color
+                        let firstAvailableColorIndex = -1;
+                        for (let i = 0; i < colors.length; i++) {
+                            if (colors[i].available !== false) {
+                                firstAvailableColorIndex = i;
+                                break;
+                            }
+                        }
+                    %>
+                    <div>
+                        <h3 class="text-[14px] font-ibm-plex-sans font-semibold text-foreground mb-2">COLORS</h3>
+                        <div class="flex flex-wrap gap-3 ">
+                            <% colors.forEach((color, index) => { %>
+                                <%
+                                    const colorValue = color.value || '#000000';
+                                    const colorName = color.name || '';
+                                    const isAvailable = color.available !== false;
+                                    const isSelected = index === firstAvailableColorIndex && firstAvailableColorIndex >= 0;
+                                %>
+                                <button 
+                                    class="flex items-center gap-4 min-w-[180px] px-[25px] py-[14px] border rounded-full transition-colors <%= isSelected ? 'border-border-strong ring-2 ring-primary ring-offset-2' : (isAvailable ? 'border-border hover:border-border-strong' : 'border-border opacity-50 cursor-not-allowed') %>"
+                                    data-color-button
+                                    data-color-value="<%= colorValue %>"
+                                    data-color-name="<%= colorName %>"
+                                    <%= !isAvailable ? 'disabled' : '' %>
+                                    <%= isSelected ? 'data-color-selected="true"' : '' %>
+                                >
+                                    <div 
+                                        class="w-16 h-16 overflow-hidden border border-border rounded-full"
+                                        data-bg-color="<%- colorValue || '#000000' %>"
+                                    >
+                                        <% if (mainImageUrl) { %>
+                                            <img
+                                                src="<%= mainImageUrl %>"
+                                                alt="<%= colorName %>"
+                                                class="w-full h-full object-cover opacity-50"
+                                            />
+                                        <% } %>
+                                    </div>
+                                    <div class="text-left flex-1 min-w-0">
+                                        <p class="text-xs font-ibm-plex-sans font-medium text-foreground truncate"><%= colorName %></p>
+                                        <% if (isAvailable) { %>
+                                            <p class="text-xs font-ibm-plex-sans font-normal text-muted"><%= currencySymbol %><%= price.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 }) %></p>
+                                        <% } else { %>
+                                            <p class="text-xs font-ibm-plex-sans font-medium text-destructive">SOLD OUT</p>
+                                        <% } %>
+                                    </div>
+                                </button>
+                            <% }) %>
+                        </div>
+                    </div>
+                <% } %>
+
+                <!-- Size Section -->
+                <% if ((product?.sizes || []).length > 0) { %>
+                    <%
+                        const sizes = product?.sizes || [];
+                    %>
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-[14px] font-ibm-plex-sans font-semibold text-foreground">SIZE</h3>
+                            <% if (product?.productSizeChartImageUrl) { %>
+                            <button type="button" class="flex items-center gap-1 text-[#206DC6] hover:underline font-ibm-plex-sans font-medium text-[13px] xl:hidden" data-open-size-chart-modal aria-label="View size chart">
+                                <span>Size Chart</span>
+                                <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <% } %>
+                        </div>
+                        <div class="flex flex-wrap gap-3 ">
+                            <% sizes.forEach((size, index) => { %>
+                                <%
+                                    const isSelected = index === 0;
+                                %>
+                                <button 
+                                    class="px-[25px] py-[14px] border rounded-full font-ibm-plex-sans font-medium text-sm transition-colors cursor-pointer <%= isSelected ? 'border-border-strong text-foreground' : 'border-border text-foreground hover:border-border-strong' %>"
+                                    data-size-button
+                                    data-size="<%= size %>"
+                                    <%= isSelected ? 'data-size-selected="true" aria-selected="true"' : '' %>
+                                >
+                                    <%= size %>
+                                </button>
+                            <% }) %>
+                        </div>
+                        <% if (product?.productSizeChartImageUrl) { %>
+                        <button type="button" class="mt-4 hidden xl:inline-flex items-center gap-1 text-[#206DC6] hover:underline font-ibm-plex-sans font-medium text-[13px]" data-open-size-chart-modal aria-label="View size chart">
+                            <span>Size Chart</span>
+                            <i class="fas fa-chevron-right text-[10px]"></i>
+                        </button>
+                        <% } %>
+                    </div>
+                <% } %>
+
+                <!-- Hidden customization input (for CartManager) -->
+                <input type="hidden" data-customisation-input class="hidden" />
+
+                <!-- Action Buttons -->
+                <div class="!mt-3">
+                    <!-- Checkout Now Message (shown after adding to cart) -->
+                    <div class="hidden" data-checkout-message>
+                        <div class="flex items-center w-full lg:w-[600px] justify-between bg-green-50 border border-green-200 rounded-lg p-4">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check text-green-600 text-lg"></i>
+                                <p class="text-green-800 text-sm font-ibm-plex-sans font-medium">Added to cart successfully!</p>
+                            </div>
+                            <a href="/cart" class="bg-primary text-primary-foreground px-4 py-2 cursor-pointer rounded-lg text-sm font-ibm-plex-sans font-medium hover:bg-primary/80 transition-colors">
+                                Checkout Now
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-3 w-full" data-product-actions-anchor>
+                        <div class="flex items-stretch justify-start w-full">
+                        <% if (showStockOnStore) { %>
+                        <span data-stock-display class="<%= showStockDisplay ? 'flex shrink-0' : 'hidden' %>">
+                            <span data-stock-in class="<%= showStockDisplay ? '' : 'hidden' %>" data-stock-level="low">
+                                <div data-stock-in-card>
+                                    <div class="flex items-center gap-2 mb-3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 17.51 17.51" class="h-[17px] w-[17px] shrink-0" data-stock-icon aria-hidden="true" fill="none">
+                                            <path d="M10.755,9.893V14.2m0,4.308a7.755,7.755,0,1,1,7.755-7.755A7.755,7.755,0,0,1,10.755,18.51Zm.043-11.2v.086h-.086V7.308Z" transform="translate(-2 -2)" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                                        </svg>
+                                        <span class="text-sm font-inter font-semibold" data-stock-message><%= showStockDisplay ? `Hurry, only ${stockInfo.displayStockCount} items in stock!` : '' %></span>
+                                    </div>
+                                    <div data-stock-progress-track role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                                        <div data-stock-progress style="--stock-progress: 0"></div>
+                                    </div>
+                                </div>
+                            </span>
+                        </span>
+                        <% } %>
+                        </div>
+                        <%
+                            const comboOfferSummaryCount = ((page.comboOffers && page.comboOffers.featured) || []).length
+                                + ((page.comboOffers && page.comboOffers.more) || []).length;
+                        %>
+                        <% if (!cartDisabled && comboOfferSummaryCount > 0) { %>
+                        <div data-combo-offer-summary>
+                            <span data-combo-offer-ribbon>
+                                <svg viewBox="0 0 102 26" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <defs>
+                                        <linearGradient id="comboOfferSummaryRibbonGrad" x1="0" y1="0" x2="1" y2="0">
+                                            <stop offset="0" stop-color="#000000" />
+                                            <stop offset="1" stop-color="var(--primary, #2BA26F)" />
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M5,0 H102 L90,13 L102,26 H5 Q0,26 0,21 V5 Q0,0 5,0 Z" fill="url(#comboOfferSummaryRibbonGrad)" />
+                                </svg>
+                                <span data-combo-offer-ribbon-label class="font-ibm-plex-sans font-semibold">Combo Offer</span>
+                            </span>
+                            <p class="m-0 text-[13px] font-ibm-plex-sans font-semibold leading-none text-foreground"><%= comboOfferSummaryCount %> Combo Offer(s)</p>
+                            <button
+                                type="button"
+                                class="mt-0 inline-flex items-center gap-0.5 p-0 border-0 bg-transparent text-[11px] leading-none font-inter font-semibold text-primary cursor-pointer"
+                                data-combo-offer-summary-view
+                                aria-label="View combo offers"
+                                onclick="document.querySelector('[data-combo-offers]').scrollIntoView({behavior:'smooth',block:'center'})"
+                            >
+                                <span>View</span>
+                                <span class="inline-flex h-[12px] w-[10px] shrink-0 items-center justify-center" aria-hidden="true">
+                                    <i class="fas fa-chevron-right text-[10px] leading-none"></i>
+                                </span>
+                            </button>
+                        </div>
+                        <% } %>
+                        <ul class="flex flex-col gap-2.5 w-full list-none m-0 p-0 empty:hidden has-[li]:mb-4 font-inter font-medium text-[14px]" data-product-highlights>
+                            <% if (highlights.freeDelivery?.enabled) { %>
+                            <li class="flex items-center text-foreground">
+                                <span class="w-3 shrink-0 text-muted" aria-hidden="true">-</span>
+                                <span class="w-5 h-[18px] shrink-0 inline-flex items-center justify-center">
+                                    <img src="/public/icons/delivery.svg" alt="" class="h-[14px] w-auto max-w-5 invert" aria-hidden="true" />
+                                </span>
+                                <span class="ml-3"><%= highlights.freeDelivery.label %></span>
+                            </li>
+                            <% } %>
+                            <% if (highlights.returns?.enabled) { %>
+                            <li class="flex items-center text-foreground">
+                                <span class="w-3 shrink-0 text-muted" aria-hidden="true">-</span>
+                                <span class="w-5 h-[18px] shrink-0 inline-flex items-center justify-center">
+                                    <img src="/public/icons/return-request.svg" alt="" class="h-4 w-auto invert" aria-hidden="true" />
+                                </span>
+                                <span class="ml-3 inline-flex items-center gap-1 min-w-0">
+                                    <span class="leading-none"><%= highlights.returns.label %></span>
+                                    <a href="/refund-policy" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-0.5 text-[12px] leading-none text-[#58A6FF] no-underline">
+                                        <span class="underline-offset-[3px] group-hover:underline">View Return Policy</span>
+                                        <span class="inline-flex h-[12px] w-[10px] shrink-0 items-center justify-center" aria-hidden="true">
+                                            <i class="fas fa-chevron-right text-[10px] leading-none"></i>
+                                        </span>
+                                    </a>
+                                </span>
+                            </li>
+                            <% } %>
+                            <% if (highlights.securePayment) { %>
+                            <li class="flex items-center text-foreground">
+                                <span class="w-3 shrink-0 text-muted" aria-hidden="true">-</span>
+                                <span class="w-5 h-[18px] shrink-0 inline-flex items-center justify-center">
+                                    <img src="/public/icons/lock.svg" alt="" class="h-[17px] w-auto invert" aria-hidden="true" />
+                                </span>
+                                <span class="ml-3">Secure Payment</span>
+                            </li>
+                            <% } %>
+                            <% if (highlights.payOnDelivery) { %>
+                            <li class="flex items-center text-foreground">
+                                <span class="w-3 shrink-0 text-muted" aria-hidden="true">-</span>
+                                <span class="w-5 h-[18px] shrink-0 inline-flex items-center justify-center">
+                                    <img src="/public/icons/payment.svg" alt="" class="h-[15px] w-auto max-w-5 invert" aria-hidden="true" />
+                                </span>
+                                <span class="ml-3">Pay on Delivery</span>
+                            </li>
+                            <% } %>
+                            <% if (highlights.warranty?.enabled) { %>
+                            <li class="flex items-center text-foreground">
+                                <span class="w-3 shrink-0 text-muted" aria-hidden="true">-</span>
+                                <span class="w-5 h-[18px] shrink-0 inline-flex items-center justify-center">
+                                    <img src="/public/icons/warranty.svg" alt="" class="h-[17px] w-auto invert" aria-hidden="true" />
+                                </span>
+                                <span class="ml-3 inline-flex items-center gap-1 min-w-0">
+                                    <span class="leading-none"><%= highlights.warranty.label %></span>
+                                    <% if (highlights.warranty.note) { %>
+                                    <span class="relative inline-flex items-center" data-product-warranty>
+                                        <button
+                                            type="button"
+                                            class="group inline-flex items-center gap-1 text-[12px] leading-none text-[#58A6FF] no-underline cursor-pointer bg-transparent border-0 p-0 font-inter font-medium"
+                                            data-warranty-note-trigger
+                                            aria-describedby="warranty-note-tip"
+                                            aria-expanded="false"
+                                            aria-label="Learn more about warranty"
+                                        >
+                                            <span class="underline-offset-[3px] group-hover:underline">Learn More</span>
+                                            <span class="inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center text-current" aria-hidden="true">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" class="h-[14px] w-[14px]" aria-hidden="true">
+                                                    <circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.5"/>
+                                                    <path d="M8 7.25V11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                                    <circle cx="8" cy="5.25" r="0.9" fill="currentColor"/>
+                                                </svg>
+                                            </span>
+                                        </button>
+                                        <div
+                                            id="warranty-note-tip"
+                                            role="tooltip"
+                                            data-warranty-note-tooltip
+                                            class="absolute right-0 left-auto top-full z-30 mt-2.5 hidden w-max max-w-[min(280px,calc(100vw-2rem))]"
+                                        >
+                                            <div class="pointer-events-none absolute right-4 -top-1.5 z-10">
+                                                <div class="h-3 w-3 rotate-45 border-l border-t border-border bg-surface"></div>
+                                            </div>
+                                            <div class="rounded-lg border border-border bg-surface px-3.5 py-3 shadow-xl">
+                                                <div class="mb-1.5 flex items-center justify-between gap-2">
+                                                    <p class="font-inter text-[13px] font-semibold leading-none text-foreground m-0">Note</p>
+                                                    <button
+                                                        type="button"
+                                                        data-warranty-note-close
+                                                        class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded text-muted hover:text-foreground bg-transparent border-0 p-0 cursor-pointer"
+                                                        aria-label="Close"
+                                                    >
+                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" class="h-3.5 w-3.5" aria-hidden="true">
+                                                            <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                                <p class="font-inter text-[13px] font-normal leading-[1.45] text-foreground break-words whitespace-pre-line m-0"><%= highlights.warranty.note %></p>
+                                            </div>
+                                        </div>
+                                    </span>
+                                    <% } %>
+                                </span>
+                            </li>
+                            <% } %>
+                        </ul>
+                        <% if (!cartDisabled) { %>
+                        <% if (!isDigitalProduct && product?.minPurchaseQtyEnabled) { %>
+                            <div class="w-full rounded-md px-4 py-2 text-center text-sm font-inter font-normal text-foreground" style="background-color: var(--products-bg, #1F1F1F); border: 1px solid var(--border);">Minimum order quantity: <%= minPurchaseQty %></div>
+                        <% } %>
+                        <% if (expectedDelivery?.shouldTimerRun) { %>
+                        <div class="w-full rounded-md px-[18px] py-3 font-inter font-normal text-foreground border border-border" data-dispatch-timer-row>
+                            <span data-dispatch-timer-copy>
+                            <span data-dispatch-timer-lead>
+                            <span class="shrink-0" data-dispatch-truck-icon aria-hidden="true"></span>
+                            <span class="font-inter font-medium text-[13px] leading-[1.15] text-white"><%= expectedDelivery.expectedDeliveryMessage %></span>
+                            </span>
+                            <span data-dispatch-timer-countdown>
+                                <span class="font-inter font-normal text-[13px] leading-[1.15] text-white">Order within:</span>
+                                <countdown-timer
+                                    class="countdown-timer"
+                                    compact
+                                    end-date="<%= new Date(expectedDelivery.nextDispatchTime).toISOString() %>"
+                                ></countdown-timer>
+                            </span>
+                            </span>
+                        </div>
+                        <% } %>
+                        <div class="flex w-full items-center gap-3">
+                            <% if (isDigitalProduct) { %>
+                            <input type="number" value="1" min="1" max="1" class="hidden" data-quantity-input data-max-stock="1" aria-hidden="true">
+                            <% } else { %>
+                            <div class="flex items-center h-14 shrink-0 overflow-hidden rounded-md border border-[rgb(159,159,159)] bg-transparent">
+                                <button
+                                    type="button"
+                                    class="h-full border-0 bg-transparent px-4 sm:px-6 outline-none transition-colors text-foreground disabled:opacity-50 disabled:cursor-not-allowed enabled:cursor-pointer enabled:hover:bg-surface-hover"
+                                    data-quantity-decrease
+                                    data-analytics-event="quantity_decrease"
+                                    data-analytics-from="product_details"
+                                    disabled
+                                    aria-disabled="true"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>
+                                </button>
+                                <span class="px-3 sm:px-4 h-full flex items-center justify-center font-inter text-base font-medium text-foreground" data-quantity-display><%= minPurchaseQty %></span>
+                                <input type="number" value="<%= minPurchaseQty %>" min="<%= minPurchaseQty %>" max="999" class="hidden" data-quantity-input data-max-stock="0">
+                                <button
+                                    type="button"
+                                    class="h-full border-0 bg-transparent px-4 sm:px-6 outline-none transition-colors text-foreground disabled:opacity-50 disabled:cursor-not-allowed enabled:cursor-pointer enabled:hover:bg-surface-hover"
+                                    data-quantity-increase
+                                    data-analytics-event="quantity_increase"
+                                    data-analytics-from="product_details"
+                                    <%= !stockInfo.inStock ? 'disabled aria-disabled="true"' : '' %>
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>
+                                </button>
+                            </div>
+                            <% } %>
+                            <% if (!stockInfo.inStock) { %>
+                                <button
+                                    class="flex-1 min-w-0 inline-flex h-14 items-center justify-center gap-2 rounded-md border border-[rgb(159,159,159)] px-5 text-[15px] font-ibm-plex-sans font-medium bg-[#E5E7EB] text-[#6B7280] cursor-not-allowed"
+                                    data-add-to-cart
+                                    data-stock-disabled="true"
+                                    aria-disabled="true"
+                                    disabled
+                                >
+                                    <i class="fas fa-times"></i>
+                                    <%= unavailableLabel %>
+                                </button>
+                            <% } else { %>
+                                <button class="flex-1 min-w-0 inline-flex h-14 items-center justify-center gap-2 rounded-md border border-[rgb(159,159,159)] bg-transparent px-5 text-[15px] font-ibm-plex-sans font-medium text-foreground cursor-pointer uppercase tracking-wide" data-add-to-cart data-product-id="<%= productId %>" data-product-slug="<%= product.slug || '' %>" data-analytics-event="add_to_cart" data-analytics-from="product_details" <%= isCustomisable ? 'data-requires-customisation="true"' : '' %> <%= isCustomisable ? `data-customisation-required="${customisationRequired ? 'true' : 'false'}" data-customisation-label="${String(customisationLabel).replace(/"/g, '&quot;')}"` : '' %>>
+                                    <span class="inline-flex items-center gap-2" data-add-to-cart-default>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16.218" height="20.6" viewBox="0 0 16.218 20.6" class="w-4 h-4 flex-shrink-0">
+                                            <g transform="translate(0.801 0.8)">
+                                                <path d="M18.633,21.722H6.136a1.056,1.056,0,0,1-1.056-1.14l.9-11.611A1.056,1.056,0,0,1,7.033,8h10.7a1.056,1.056,0,0,1,1.056.971l.9,11.611a1.056,1.056,0,0,1-1.056,1.14Z" transform="translate(-5.077 -2.722)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+                                                <path d="M9,11.444V6.167A3.167,3.167,0,0,1,12.167,3h0a3.167,3.167,0,0,1,3.167,3.167v5.278" transform="translate(-4.859 -3)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+                                            </g>
+                                        </svg>
+                                        <span style="padding-top: 2px;">ADD TO CART</span>
+                                    </span>
+                                    <span class="inline-flex items-center gap-2 pt-0.5" data-add-to-cart-loading>
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                        <span>Adding...</span>
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 pt-0.5 normal-case" data-add-to-cart-success>
+                                        <span>ADDED TO CART</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" class="w-5 h-5 shrink-0" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/></svg>
+                                    </span>
+                                </button>
+                            <% } %>
+                        </div>
+                        <% if (!cartDisabled && stockInfo.inStock) { %>
+                            <button type="button" data-buy-now data-product-id="<%= productId %>" class="mt-2 w-full inline-flex h-14 items-center justify-center gap-2 rounded-md border border-primary bg-primary px-5 text-[15px] font-ibm-plex-sans font-semibold text-white cursor-pointer disabled:cursor-not-allowed disabled:opacity-70 uppercase tracking-wide" data-analytics-event="buy_now" data-analytics-from="product_details" <%= isCustomisable ? 'data-requires-customisation="true"' : '' %> <%= isCustomisable ? `data-customisation-required="${customisationRequired ? 'true' : 'false'}" data-customisation-label="${String(customisationLabel).replace(/"/g, '&quot;')}"` : '' %>>
+                                <span data-buy-now-default class="inline-flex items-center gap-2 font-semibold"><img src="/public/icons/double-arrow-right.svg" alt="" class="h-[11px] w-auto shrink-0" aria-hidden="true" /> BUY NOW</span>
+                                <span class="inline-flex items-center" data-buy-now-loading>
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                </span>
+                            </button>
+                        <% } %>
+                        <% } %>
+                        <% if (checkoutSettings.enableWhatsappEnquiry) { %>
+                            <a
+                                href="<%= checkoutSettings.whatsappHref %>"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                data-whatsapp-enquiry
+                                class="mt-2 w-full inline-flex h-14 items-center justify-center gap-2 rounded-md border border-[rgb(159,159,159)] bg-transparent px-5 text-[15px] font-ibm-plex-sans font-medium text-foreground cursor-pointer uppercase tracking-wide"
+                                data-analytics-event="whatsapp_enquiry"
+                                data-analytics-from="product_details"
+                                aria-label="<%= String(checkoutSettings.whatsappEnquiryButtonLabel || 'Enquire via WhatsApp').replace(/"/g, '&quot;') %>"
+                            >
+                                <img src="/public/images/whatsapp-icon.png" alt="" class="w-5 h-5 shrink-0 object-contain rounded-full" aria-hidden="true" />
+                                <span style="padding-top: 2px;"><%= checkoutSettings.whatsappEnquiryButtonLabel %></span>
+                            </a>
+                        <% } %>
+                        <%
+                            const featuredOffers = page.comboOffers.featured;
+                            const moreOffers = page.comboOffers.more;
+                            const hasComboOffers = featuredOffers.length + moreOffers.length > 0;
+                            const comboBagSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="16.218" height="20.6" viewBox="0 0 16.218 20.6" class="w-5 h-5 text-neutral-400 flex-shrink-0" aria-hidden="true"><g transform="translate(0.801 0.8)"><path d="M18.633,21.722H6.136a1.056,1.056,0,0,1-1.056-1.14l.9-11.611A1.056,1.056,0,0,1,7.033,8h10.7a1.056,1.056,0,0,1,1.056.971l.9,11.611a1.056,1.056,0,0,1-1.056,1.14Z" transform="translate(-5.077 -2.722)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/><path d="M9,11.444V6.167A3.167,3.167,0,0,1,12.167,3h0a3.167,3.167,0,0,1,3.167,3.167v5.278" transform="translate(-4.859 -3)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/></g></svg>';
+                        %>
+                        <% if (!cartDisabled && hasComboOffers) { %>
+                        <div class="mt-4" data-combo-offers>
+                            <% featuredOffers.forEach((offer) => { %>
+                            <% const offerProductCount = offer.products.length; %>
+                            <div class="flex min-w-0 flex-col rounded-md px-3.5 pb-3 pt-5" data-combo-offer data-offer-id="<%= offer._id %>">
+                                <span data-combo-offer-ribbon>
+                                    <svg viewBox="0 0 102 26" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <defs>
+                                            <linearGradient id="comboOfferRibbonGrad-<%= offer._id %>" x1="0" y1="0" x2="1" y2="0">
+                                                <stop offset="0" stop-color="#000000" />
+                                                <stop offset="1" stop-color="var(--primary, #2BA26F)" />
+                                            </linearGradient>
+                                        </defs>
+                                        <path d="M5,0 H102 L90,13 L102,26 H5 Q0,26 0,21 V5 Q0,0 5,0 Z" fill="url(#comboOfferRibbonGrad-<%= offer._id %>)" />
+                                    </svg>
+                                    <span data-combo-offer-ribbon-label class="font-ibm-plex-sans font-semibold">Combo Offer</span>
+                                </span>
+                                <div class="flex min-w-0 items-center justify-between gap-3">
+                                    <div class="min-w-0 flex-1">
+                                        <p class="min-w-0 text-[16px] font-ibm-plex-sans font-normal leading-snug text-foreground">Buy all <%= offerProductCount %> for <span class="font-inter font-semibold"><%= offer.comboPriceLabel %></span></p>
+                                        <% if (offer.originalPriceLabel || offer.saveLabel) { %>
+                                        <p class="mt-1.5 text-[13px] font-inter font-normal leading-none">
+                                            <% if (offer.originalPriceLabel) { %><span class="text-[11px] text-neutral-400 line-through"><%= offer.originalPriceLabel %></span><% } %>
+                                            <% if (offer.saveLabel) { %><span data-combo-offer-save class="ml-1.5 inline-flex items-center text-[11px] font-semibold">Save <%= offer.saveLabel %></span><% } %>
+                                        </p>
+                                        <% } %>
+                                    </div>
+                                    <% const showCountdown = offer.showEndCountdown && offer.endsAt; %>
+                                    <% if (showCountdown) { %>
+                                    <div data-combo-offer-countdown data-combo-offer-countdown-mobile>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v2"/><circle cx="12" cy="14" r="7"/><path d="M12 11v3l2 1"/></svg>
+                                        <span>Offer ends in:</span>
+                                        <countdown-timer class="countdown-timer" compact end-date="<%= offer.endsAt %>"></countdown-timer>
+                                    </div>
+                                    <% } %>
+                                    <div data-combo-offer-actions-desktop class="flex shrink-0 items-center gap-2">
+                                        <% if (showCountdown) { %>
+                                        <div data-combo-offer-countdown data-combo-offer-countdown-desktop>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v2"/><circle cx="12" cy="14" r="7"/><path d="M12 11v3l2 1"/></svg>
+                                            <span>Offer ends in:</span>
+                                            <countdown-timer class="countdown-timer" compact end-date="<%= offer.endsAt %>"></countdown-timer>
+                                        </div>
+                                        <% } %>
+                                        <button type="button" data-combo-offer-price data-combo-offer-price-desktop class="h-10 shrink-0 rounded-md border border-[#e5e7eb] bg-transparent px-3 text-[12px] font-inter font-bold uppercase tracking-wide text-foreground cursor-pointer">
+                                            <span data-combo-offer-plus aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M5.25 1.5h1.5v9h-1.5z"/><path d="M1.5 5.25h9v1.5h-9z"/></svg></span>
+                                            <span><%= offer.addAllLabel %> to cart</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="mt-3 px-3 py-3" data-combo-offer-products-box>
+                                    <div class="swiper" data-combo-offer-products>
+                                        <div class="swiper-wrapper">
+                                            <% offer.products.forEach((line, index, list) => { %>
+                                            <% const productName = String(line.name || '').replace(/"/g, '&quot;'); %>
+                                            <div class="swiper-slide">
+                                                <div class="flex items-start">
+                                                    <% if (line.href) { %>
+                                                    <a href="<%= line.href %>" target="_blank" rel="noopener noreferrer" class="flex w-32 shrink-0 flex-col gap-1 no-underline text-inherit" title="<%= productName %>">
+                                                        <span class="inline-flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#D9D9D9] bg-white/10">
+                                                            <% if (line.imageUrl) { %><img src="<%= line.imageUrl %>" alt="<%= productName %>" class="h-full w-full object-cover" /><% } else { %><%- comboBagSvg %><% } %>
+                                                        </span>
+                                                        <span class="w-32 text-left text-[12px] leading-[1.25] font-inter font-normal text-foreground line-clamp-2"><% if (line.isCurrent) { %><span class="font-semibold text-foreground">This item: </span><% } %><%= line.name %></span>
+                                                        <span class="text-[12px] font-inter font-semibold leading-none text-foreground"><% if (line.compareAtLabel) { %><span class="mr-1 font-normal text-neutral-500 line-through"><%= line.compareAtLabel %></span><% } %><%= line.priceLabel %></span>
+                                                    </a>
+                                                    <% } else { %>
+                                                    <div class="flex w-32 shrink-0 flex-col gap-1" title="<%= productName %>">
+                                                        <span class="inline-flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#D9D9D9] bg-white/10">
+                                                            <% if (line.imageUrl) { %><img src="<%= line.imageUrl %>" alt="<%= productName %>" class="h-full w-full object-cover" /><% } else { %><%- comboBagSvg %><% } %>
+                                                        </span>
+                                                        <span class="w-32 text-left text-[12px] leading-[1.25] font-inter font-normal text-foreground line-clamp-2"><% if (line.isCurrent) { %><span class="font-semibold text-foreground">This item: </span><% } %><%= line.name %></span>
+                                                        <span class="text-[12px] font-inter font-semibold leading-none text-foreground"><% if (line.compareAtLabel) { %><span class="mr-1 font-normal text-neutral-500 line-through"><%= line.compareAtLabel %></span><% } %><%= line.priceLabel %></span>
+                                                    </div>
+                                                    <% } %>
+                                                    <% if (index < list.length - 1) { %>
+                                                    <span class="mx-2 flex h-24 w-4 shrink-0 -translate-x-4 items-center justify-center text-[18px] font-ibm-plex-sans font-medium leading-none text-foreground" aria-hidden="true">+</span>
+                                                    <% } %>
+                                                </div>
+                                            </div>
+                                            <% }) %>
+                                        </div>
+                                    </div>
+                                    <button type="button" data-combo-offer-products-prev aria-label="Previous products">
+                                        <i class="fas fa-chevron-left text-foreground"></i>
+                                    </button>
+                                    <button type="button" data-combo-offer-products-next aria-label="Next products">
+                                        <i class="fas fa-chevron-right text-foreground"></i>
+                                    </button>
+                                </div>
+                                <button type="button" data-combo-offer-price data-combo-offer-price-mobile class="h-10 rounded-md border border-[#e5e7eb] bg-transparent px-3 text-[12px] font-inter font-bold uppercase tracking-wide text-foreground cursor-pointer">
+                                    <span data-combo-offer-plus aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M5.25 1.5h1.5v9h-1.5z"/><path d="M1.5 5.25h9v1.5h-9z"/></svg></span>
+                                    <span><%= offer.addAllLabel %> to cart</span>
+                                </button>
+                                <% if (offer.customerPaysLabel) { %>
+                                <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                                    <span class="text-[12px] font-inter text-neutral-300"><%= offer.customerPaysLabel %></span>
+                                </div>
+                                <% } %>
+                            </div>
+                            <% }) %>
+                            <% if (moreOffers.length > 0) { %>
+                            <div class="hidden" data-combo-offers-more>
+                                <% moreOffers.forEach((offer) => { %>
+                                <% const offerProductCount = offer.products.length; %>
+                                <div class="flex min-w-0 flex-col rounded-md px-3.5 pb-3 pt-5" data-combo-offer data-offer-id="<%= offer._id %>">
+                                    <span data-combo-offer-ribbon>
+                                    <svg viewBox="0 0 102 26" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <defs>
+                                            <linearGradient id="comboOfferRibbonGrad-<%= offer._id %>" x1="0" y1="0" x2="1" y2="0">
+                                                <stop offset="0" stop-color="#000000" />
+                                                <stop offset="1" stop-color="var(--primary, #2BA26F)" />
+                                            </linearGradient>
+                                        </defs>
+                                        <path d="M5,0 H102 L90,13 L102,26 H5 Q0,26 0,21 V5 Q0,0 5,0 Z" fill="url(#comboOfferRibbonGrad-<%= offer._id %>)" />
+                                    </svg>
+                                    <span data-combo-offer-ribbon-label class="font-ibm-plex-sans font-semibold">Combo Offer</span>
+                                </span>
+                                    <div class="flex min-w-0 items-center justify-between gap-3">
+                                        <div class="min-w-0 flex-1">
+                                            <p class="min-w-0 text-[16px] font-ibm-plex-sans font-normal leading-snug text-foreground">Buy all <%= offerProductCount %> for <span class="font-inter font-semibold"><%= offer.comboPriceLabel %></span></p>
+                                            <% if (offer.originalPriceLabel || offer.saveLabel) { %>
+                                            <p class="mt-1.5 text-[13px] font-inter font-normal leading-none">
+                                                <% if (offer.originalPriceLabel) { %><span class="text-[11px] text-neutral-400 line-through"><%= offer.originalPriceLabel %></span><% } %>
+                                                <% if (offer.saveLabel) { %><span data-combo-offer-save class="ml-1.5 inline-flex items-center text-[11px] font-semibold">Save <%= offer.saveLabel %></span><% } %>
+                                            </p>
+                                            <% } %>
+                                        </div>
+                                        <% const showCountdownMore = offer.showEndCountdown && offer.endsAt; %>
+                                        <% if (showCountdownMore) { %>
+                                        <div data-combo-offer-countdown data-combo-offer-countdown-mobile>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v2"/><circle cx="12" cy="14" r="7"/><path d="M12 11v3l2 1"/></svg>
+                                            <span>Offer ends in:</span>
+                                            <countdown-timer class="countdown-timer" compact end-date="<%= offer.endsAt %>"></countdown-timer>
+                                        </div>
+                                        <% } %>
+                                        <div data-combo-offer-actions-desktop class="flex shrink-0 items-center gap-2">
+                                            <% if (showCountdownMore) { %>
+                                            <div data-combo-offer-countdown data-combo-offer-countdown-desktop>
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v2"/><circle cx="12" cy="14" r="7"/><path d="M12 11v3l2 1"/></svg>
+                                                <span>Offer ends in:</span>
+                                                <countdown-timer class="countdown-timer" compact end-date="<%= offer.endsAt %>"></countdown-timer>
+                                            </div>
+                                            <% } %>
+                                            <button type="button" data-combo-offer-price data-combo-offer-price-desktop class="h-10 shrink-0 rounded-md border border-[#e5e7eb] bg-transparent px-3 text-[12px] font-inter font-bold uppercase tracking-wide text-foreground cursor-pointer">
+                                                <span data-combo-offer-plus aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M5.25 1.5h1.5v9h-1.5z"/><path d="M1.5 5.25h9v1.5h-9z"/></svg></span>
+                                                <span><%= offer.addAllLabel %> to cart</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3 px-3 py-3" data-combo-offer-products-box>
+                                        <div class="swiper" data-combo-offer-products>
+                                            <div class="swiper-wrapper">
+                                                <% offer.products.forEach((line, index, list) => { %>
+                                                <% const productName = String(line.name || '').replace(/"/g, '&quot;'); %>
+                                                <div class="swiper-slide">
+                                                    <div class="flex items-start">
+                                                        <% if (line.href) { %>
+                                                        <a href="<%= line.href %>" target="_blank" rel="noopener noreferrer" class="flex w-32 shrink-0 flex-col gap-1 no-underline text-inherit" title="<%= productName %>">
+                                                            <span class="inline-flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#D9D9D9] bg-white/10">
+                                                                <% if (line.imageUrl) { %><img src="<%= line.imageUrl %>" alt="<%= productName %>" class="h-full w-full object-cover" /><% } else { %><%- comboBagSvg %><% } %>
+                                                            </span>
+                                                            <span class="w-32 text-left text-[12px] leading-[1.25] font-inter font-normal text-foreground line-clamp-2"><% if (line.isCurrent) { %><span class="font-semibold text-foreground">This item: </span><% } %><%= line.name %></span>
+                                                            <span class="text-[12px] font-inter font-semibold leading-none text-foreground"><% if (line.compareAtLabel) { %><span class="mr-1 font-normal text-neutral-500 line-through"><%= line.compareAtLabel %></span><% } %><%= line.priceLabel %></span>
+                                                        </a>
+                                                        <% } else { %>
+                                                        <div class="flex w-32 shrink-0 flex-col gap-1" title="<%= productName %>">
+                                                            <span class="inline-flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#D9D9D9] bg-white/10">
+                                                                <% if (line.imageUrl) { %><img src="<%= line.imageUrl %>" alt="<%= productName %>" class="h-full w-full object-cover" /><% } else { %><%- comboBagSvg %><% } %>
+                                                            </span>
+                                                            <span class="w-32 text-left text-[12px] leading-[1.25] font-inter font-normal text-foreground line-clamp-2"><% if (line.isCurrent) { %><span class="font-semibold text-foreground">This item: </span><% } %><%= line.name %></span>
+                                                            <span class="text-[12px] font-inter font-semibold leading-none text-foreground"><% if (line.compareAtLabel) { %><span class="mr-1 font-normal text-neutral-500 line-through"><%= line.compareAtLabel %></span><% } %><%= line.priceLabel %></span>
+                                                        </div>
+                                                        <% } %>
+                                                        <% if (index < list.length - 1) { %>
+                                                        <span class="mx-2 flex h-24 w-4 shrink-0 -translate-x-4 items-center justify-center text-[18px] font-ibm-plex-sans font-medium leading-none text-foreground" aria-hidden="true">+</span>
+                                                        <% } %>
+                                                    </div>
+                                                </div>
+                                                <% }) %>
+                                            </div>
+                                        </div>
+                                        <button type="button" data-combo-offer-products-prev aria-label="Previous products">
+                                            <i class="fas fa-chevron-left text-foreground"></i>
+                                        </button>
+                                        <button type="button" data-combo-offer-products-next aria-label="Next products">
+                                            <i class="fas fa-chevron-right text-foreground"></i>
+                                        </button>
+                                    </div>
+                                    <button type="button" data-combo-offer-price data-combo-offer-price-mobile class="h-10 rounded-md border border-[#e5e7eb] bg-transparent px-3 text-[12px] font-inter font-bold uppercase tracking-wide text-foreground cursor-pointer">
+                                        <span data-combo-offer-plus aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M5.25 1.5h1.5v9h-1.5z"/><path d="M1.5 5.25h9v1.5h-9z"/></svg></span>
+                                        <span><%= offer.addAllLabel %> to cart</span>
+                                    </button>
+                                    <% if (offer.customerPaysLabel) { %>
+                                    <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                                        <span class="text-[12px] font-inter text-neutral-300"><%= offer.customerPaysLabel %></span>
+                                    </div>
+                                    <% } %>
+                                </div>
+                                <% }) %>
+                            </div>
+                            <button type="button" data-combo-offers-more-btn class="mt-2 text-[13px] font-ibm-plex-sans font-medium text-primary cursor-pointer bg-transparent border-0 p-0">
+                                Show more offers
+                            </button>
+                            <% } %>
+                        </div>
+                        <link rel="stylesheet" href="/public/js/swiper-bundle.min.css" />
+                        <script src="/public/js/swiper-bundle.min.js"></script>
+                        <script>
+                        (function () {
+                            var root = document.querySelector('[data-combo-offers]');
+                            if (!root) return;
+
+                            function initCarousels() {
+                                root.querySelectorAll('[data-combo-offer-products]').forEach(function (el) {
+                                    if (el.swiper || el.closest('[data-combo-offers-more].hidden')) return;
+                                    var box = el.closest('[data-combo-offer-products-box]');
+                                    new Swiper(el, {
+                                        slidesPerView: 'auto',
+                                        watchOverflow: true,
+                                        navigation: {
+                                            nextEl: box.querySelector('[data-combo-offer-products-next]'),
+                                            prevEl: box.querySelector('[data-combo-offer-products-prev]'),
+                                        },
+                                    });
+                                });
+                            }
+
+                            initCarousels();
+
+                            var more = root.querySelector('[data-combo-offers-more]');
+                            var btn = root.querySelector('[data-combo-offers-more-btn]');
+                            if (more && btn) {
+                                btn.addEventListener('click', function () {
+                                    more.classList.remove('hidden');
+                                    btn.classList.add('hidden');
+                                    initCarousels();
+                                });
+                            }
+                        })();
+                        </script>
+                        <% } %>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <%
+                const storeSettings = page.storeSettings || {};
+                const showProductPaymentBadges = showPaymentBadges && (
+                    storeSettings.isIndia
+                        ? !!(storeSettings.codEnabled || storeSettings.upiEnabled || storeSettings.razorpayEnabled)
+                        : !!(storeSettings.stripeEnabled || storeSettings.codEnabled)
+                );
+                %>
+                <% if (showProductPaymentBadges) { %>
+                <div class="flex flex-col items-center">
+                    <p class="mt-2 text-[13px] font-inter font-medium text-foreground mb-2">Pay Securely Using:</p>
+                    <div class="flex items-center justify-center gap-[0.4rem] sm:gap-0.5 flex-wrap mt-2">
+                        <% if (storeSettings.isIndia) { %>
+                        <% if (storeSettings.codEnabled) { %>
+                        <img src="/public/images/cash-on-deli.png" alt="Cash On Delivery" class="h-8 object-contain" />
+                        <% } %>
+                        <% if (storeSettings.upiEnabled) { %>
+                        <img src="/public/images/upi-icon.png" alt="UPI" class="h-8 object-contain" />
+                        <% } %>
+                        <% if (storeSettings.razorpayEnabled) { %>
+                        <img src="/public/images/visacards.png" alt="VISA" class="h-8 object-contain" />
+                        <% } %>
+                        <% } else { %>
+                        <% if (storeSettings.stripeEnabled) { %>
+                        <img src="/public/images/stripe.png" alt="Stripe" class="h-8 object-contain" />
+                        <% } %>
+                        <% if (storeSettings.codEnabled) { %>
+                        <img src="/public/images/cash-on-deli.png" alt="Cash On Delivery" class="h-8 object-contain" />
+                        <% } %>
+                        <% } %>
+                    </div>
+                </div>
+                <% } %>
+            </div>
+
+            <% if (hasDescriptionTab || hasSpecificationsTab) { %>
+            <!-- Product Tabs -->
+            <div class="mt-8 pt-2">
+                <div class="border-b border-border mb-3">
+                    <nav class="flex lg:space-x-12">
+                        <% if (hasDescriptionTab) { %>
+                            <button type="button" class="flex-1 lg:flex-none py-3 px-2 border-b-2 <%= defaultActiveTab === 'description' ? 'border-primary text-foreground' : 'border-transparent text-muted' %> hover:text-foreground text-[15px]  tracking-wide transition-colors tab-button font-ibm-plex-sans font-medium" data-tab="description">Description</button>
+                        <% } %>
+                        <% if (hasSpecificationsTab) { %>
+                            <button type="button" class="flex-1 lg:flex-none py-3 px-2 border-b-2 <%= defaultActiveTab === 'specifications' ? 'border-primary text-foreground' : 'border-transparent text-muted' %> hover:text-foreground  text-[15px] tracking-wide transition-colors tab-button font-ibm-plex-sans font-medium" data-tab="specifications">Specifications</button>
+                        <% } %>
+                    </nav>
+                </div>
+
+                <% if (hasDescriptionTab) { %>
+                <div class="prose max-w-none tab-content <%= defaultActiveTab !== 'description' ? 'hidden' : '' %>" data-tab-content="description">
+                    <% if (hasDescription) { %>
+                        <p class="text-[15px] text-muted leading-relaxed font-ibm-plex-sans font-normal mb-6" title="<%= productDescriptionTitle %>"><%= product?.description || '' %></p>
+                    <% } %>
+                    <% if ((product?.features || []).length > 0) { %>
+                        <%
+                            const features = product?.features || [];
+                        %>
+                        <h4 class="text-[15px] font-medium text-foreground mb-4 font-ibm-plex-sans">Key Features</h4>
+                        <ul class="list-none text-foreground space-y-3 mb-8">
+                            <% features.forEach((feature) => { %>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-primary mr-3 mt-1 text-sm"></i>
+                                    <span class="text-[15px] font-ibm-plex-sans"><%= feature %></span>
+                                </li>
+                            <% }) %>
+                        </ul>
+                    <% } %>
+                </div>
+                <% } %>
+
+                <% if (hasSpecificationsTab) { %>
+                    <%
+                        const specifications = product?.specifications || {};
+                    %>
+                    <div class="prose max-w-none tab-content <%= defaultActiveTab !== 'specifications' ? 'hidden' : '' %>" data-tab-content="specifications">
+                        <div class="space-y-0">
+                            <% Object.entries(specifications).forEach(([key, value], index) => { %>
+                                <div class="flex flex-col sm:flex-row sm:items-center py-4 <%= index !== Object.keys(specifications).length - 1 ? 'border-b border-border' : '' %>">
+                                    <div class="sm:w-1/3 mb-2 sm:mb-0">
+                                        <span class="text-[15px] font-medium text-muted font-ibm-plex-sans"><%= key %></span>
+                                    </div>
+                                    <div class="sm:w-2/3 sm:pl-6">
+                                        <span class="text-[15px] text-foreground font-ibm-plex-sans font-normal"><%= value %></span>
+                                    </div>
+                                </div>
+                            <% }) %>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+            <% } %>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky qty + add to cart — below xl only -->
+    <% if (!cartDisabled) { %>
+    <div
+        data-product-sticky-footer
+        class="fixed bottom-0 left-0 right-0 z-[10000] xl:hidden border-t border-border bg-background opacity-0 pointer-events-none transition-opacity duration-150 ease-in-out"
+        aria-hidden="true"
+    >
+        <div class="max-w-[1600px] mx-auto px-5 sm:px-10 md:px-20 lg:px-40 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+            <div class="flex w-full items-center gap-3">
+                <% if (!isDigitalProduct) { %>
+                <div class="flex items-center h-14 shrink-0 overflow-hidden rounded-md border border-[rgb(159,159,159)] bg-transparent">
+                    <button
+                        type="button"
+                        class="h-full border-0 bg-transparent px-4 sm:px-6 outline-none transition-colors text-foreground disabled:opacity-50 disabled:cursor-not-allowed enabled:cursor-pointer enabled:hover:bg-surface-hover"
+                        data-sticky-quantity-decrease
+                        aria-label="Decrease quantity"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>
+                    </button>
+                    <span class="px-3 sm:px-4 h-full flex items-center justify-center font-inter text-base font-medium text-foreground" data-sticky-quantity-display><%= minPurchaseQty %></span>
+                    <button
+                        type="button"
+                        class="h-full border-0 bg-transparent px-4 sm:px-6 outline-none transition-colors text-foreground disabled:opacity-50 disabled:cursor-not-allowed enabled:cursor-pointer enabled:hover:bg-surface-hover"
+                        data-sticky-quantity-increase
+                        aria-label="Increase quantity"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>
+                    </button>
+                </div>
+                <% } %>
+                <% if (!stockInfo.inStock) { %>
+                    <button
+                        type="button"
+                        class="flex-1 min-w-0 inline-flex h-14 items-center justify-center gap-2 rounded-md border border-[rgb(159,159,159)] px-5 text-[15px] font-ibm-plex-sans font-medium bg-[#E5E7EB] text-[#6B7280] cursor-not-allowed"
+                        data-sticky-add-to-cart
+                        disabled
+                        aria-disabled="true"
+                    >
+                        <i class="fas fa-times"></i>
+                        <%= unavailableLabel %>
+                    </button>
+                <% } else { %>
+                    <button
+                        type="button"
+                        class="flex-1 min-w-0 inline-flex h-14 items-center justify-center gap-2 rounded-md border border-primary bg-primary px-5 text-[15px] font-ibm-plex-sans font-medium text-white cursor-pointer uppercase tracking-wide disabled:cursor-not-allowed"
+                        data-sticky-add-to-cart
+                    >
+                        <span class="inline-flex items-center gap-2" data-sticky-add-to-cart-default>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16.218" height="20.6" viewBox="0 0 16.218 20.6" class="w-4 h-4 flex-shrink-0" aria-hidden="true">
+                                <g transform="translate(0.801 0.8)">
+                                    <path d="M18.633,21.722H6.136a1.056,1.056,0,0,1-1.056-1.14l.9-11.611A1.056,1.056,0,0,1,7.033,8h10.7a1.056,1.056,0,0,1,1.056.971l.9,11.611a1.056,1.056,0,0,1-1.056,1.14Z" transform="translate(-5.077 -2.722)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+                                    <path d="M9,11.444V6.167A3.167,3.167,0,0,1,12.167,3h0a3.167,3.167,0,0,1,3.167,3.167v5.278" transform="translate(-4.859 -3)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+                                </g>
+                            </svg>
+                            <span style="padding-top: 2px;">ADD TO CART</span>
+                        </span>
+                        <span class="inline-flex items-center gap-2 pt-0.5" data-sticky-add-to-cart-loading>
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <span>Adding...</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 pt-0.5 normal-case" data-sticky-add-to-cart-success>
+                            <span>ADDED TO CART</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" class="w-5 h-5 shrink-0" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/></svg>
+                        </span>
+                    </button>
+                <% } %>
+            </div>
+        </div>
+    </div>
+    <% } %>
+</section>
+
+<!-- Product details functionality is handled by product-details.ts -->
+<%- __content.blocks %>
+
+<!-- Related Products (rendered client-side) -->
+    <section class="py-6 pb-24 lg:py-8 lg:pb-24 lg:pt-12 xl:pb-8 bg-background border-t border-border hidden" data-related-products-section>
+    <div class="max-w-[1600px] xl:max-w-none mx-auto px-5 sm:px-10 md:px-20 lg:px-40 xl:px-0" data-product-details-shell>
+        <div class="flex items-center justify-between mb-10">
+            <h2 class="text-[22px] sm:text-[27px] font-ibm-plex-sans font-medium text-foreground">You May Also Like</h2>
+        </div>
+
+        <div class="flex items-center justify-center py-8 hidden" data-related-products-loading>
+            <div class="flex items-center gap-2 text-muted text-sm font-ibm-plex-sans">
+                <i class="fas fa-spinner fa-spin"></i>
+                <span>Loading related products...</span>
+            </div>
+        </div>
+
+        <div data-related-products-grid></div>
+
+        <div class="py-8 text-center text-muted text-sm font-ibm-plex-sans hidden" data-related-products-empty>
+            No related products found.
+        </div>
+    </div>
+</section>
+
+<!-- Related Product Card Template (same structure as listing card) -->
+<template id="relatedProductCardTemplate">
+    <a href="#" data-product-link data-analytics-event="product_click" data-analytics-from="related_products" class="bg-surface overflow-hidden block product-card">
+        <div class="relative overflow-hidden" data-product-image-container>
+            <div class="relative w-full aspect-[3/4] overflow-hidden product-image-container">
+                <!-- Images will be dynamically added here by JavaScript -->
+            </div>
+            <div class="w-full aspect-[3/4] bg-surface-hover flex items-center justify-center absolute inset-0" data-product-image-placeholder>
+                <i class="fas fa-box text-6xl text-muted"></i>
+            </div>
+            <!-- Badges container - all badges together with flex-wrap -->
+            <div class="absolute top-2 left-2 flex flex-wrap gap-1.5 max-w-[calc(100%-1rem)] font-ibm-plex-sans font-semibold" data-product-badges>
+                <!-- Badges will be added here -->
+            </div>
+            <div class="absolute bottom-2 left-2 hidden items-center gap-1 rounded px-1.5 py-0.5 bg-black/65 text-white text-[10px] lg:text-[11px] font-ibm-plex-sans font-medium" data-product-rating>
+                <span data-product-rating-value></span>
+                <i class="fas fa-star text-[9px] lg:text-[10px] text-[#DEAA1B]"></i>
+                (<span data-product-rating-count></span> reviews)
+            </div>
+        </div>
+        <div class="pt-2 pl-2 pb-3 pr-3 lg:pt-4 lg:pl-2 lg:pb-[13px] lg:pr-[25px] flex flex-col" data-product-card-info>
+            <h3 class="font-ibm-plex-sans font-medium text-foreground text-sm lg:text-[14px] mb-1 leading-tight line-clamp-1" data-product-name></h3>
+            <p class="text-[12.5px] text-muted font-ibm-plex-sans font-normal mb-2 line-clamp-1 h-[1.25rem] shrink-0" data-product-brand></p>
+            <div class="mt-auto min-h-[1.25rem] flex items-end" data-product-status-row>
+                <div class="flex items-end space-x-2" data-product-price-row>
+                    <span class="product-price-current font-inter font-normal text-[12.5px] text-foreground"><%= currencySymbol %><span data-product-price></span></span>
+                    <span class="product-price-original text-[12.5px] line-through font-urbanist font-normal hidden" style="color: #909090;" data-product-original-price></span>
+                </div>
+                <div class="flex items-end" data-product-out-of-stock>
+                    <span class="font-ibm-plex-sans font-medium text-[12.5px] leading-[1.25rem] uppercase" style="color: #EA8181;">OUT OF STOCK</span>
+                </div>
+            </div>
+        </div>
+    </a>
+</template>
+
+<!-- Customization Modal -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden" data-customisation-modal>
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" data-customisation-modal-backdrop></div>
+    
+    <!-- Modal Content -->
+    <div class="relative bg-surface rounded-lg shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto transform transition-all">
+        <!-- Header -->
+        <div class="sticky top-0 bg-surface border-b border-border px-6 py-4 flex items-center justify-between z-10">
+            <h2 class="text-xl font-bold text-foreground font-urbanist">Add Customization</h2>
+            <button data-close-customisation-modal data-analytics-event="customisation_modal_close" data-analytics-from="customisation_modal" class="p-2 rounded-lg hover:bg-surface-hover transition-colors">
+                <i class="fas fa-times text-muted"></i>
+            </button>
+        </div>
+        
+        <!-- Content -->
+        <div class="p-6">
+            <p class="text-sm text-muted mb-4 font-ibm-plex-sans" data-customisation-modal-desc>
+                Please provide any customization details for this product.
+            </p>
+            
+            <div class="mb-6">
+                <label class="block text-sm font-semibold flex items-center gap-2 text-foreground mb-2 font-ibm-plex-sans break-words">
+                    <span class="block break-words whitespace-normal" data-customisation-modal-label><%= customisationLabel %></span>
+                    <span class="text-destructive hidden" data-customisation-required-indicator>
+                        <i class="fas fa-asterisk text-xs"></i>
+                    </span>
+                </label>
+                <textarea 
+                    data-customisation-textarea
+                    rows="4"
+                    class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary font-ibm-plex-sans resize-none bg-input-bg text-foreground"
+                    placeholder="Enter your customization instructions here..."
+                ></textarea>
+                <p class="text-xs text-destructive mt-2 font-ibm-plex-sans hidden" data-customisation-error>
+                    Customization details are required.
+                </p>
+                <p class="text-xs text-muted mt-2 font-ibm-plex-sans" data-customisation-hint>
+                    This information will be included with your order.
+                </p>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="flex gap-3">
+                <button 
+                    data-skip-customisation
+                    data-analytics-event="customisation_skip"
+                    data-analytics-from="customisation_modal"
+                    class="flex-1 px-4 py-3 border border-border rounded-lg hover:bg-surface-hover transition-colors font-medium font-ibm-plex-sans text-foreground"
+                >
+                    Skip
+                </button>
+                <button 
+                    data-cancel-customisation
+                    data-analytics-event="customisation_modal_close"
+                    data-analytics-from="customisation_modal"
+                    class="flex-1 px-4 py-3 border border-border rounded-lg hover:bg-surface-hover transition-colors font-medium font-ibm-plex-sans hidden text-foreground"
+                >
+                    Cancel
+                </button>
+                <button 
+                    data-confirm-customisation
+                    data-analytics-event="customisation_continue"
+                    data-analytics-from="customisation_modal"
+                    class="flex-1 px-4 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/80 transition-colors font-medium font-ibm-plex-sans disabled:bg-secondary disabled:text-secondary-foreground disabled:cursor-not-allowed"
+                >
+                    Continue
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Share Product Modal -->
+<style>
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes fadeOut {
+        from {
+            opacity: 1;
+        }
+        to {
+            opacity: 0;
+        }
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        to {
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+        }
+    }
+
+    [data-share-product-modal] {
+        transition: opacity 0.2s ease-out;
+    }
+
+    [data-share-product-modal].hidden {
+        display: none !important;
+    }
+
+    /* Prevent flicker: start invisible until opening animation runs */
+    [data-share-product-modal]:not(.modal-opening):not(.modal-closing) [data-share-product-modal-backdrop] {
+        opacity: 0;
+    }
+    [data-share-product-modal]:not(.modal-opening):not(.modal-closing) [data-share-product-modal-content] {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    [data-share-product-modal].modal-closing {
+        pointer-events: none;
+    }
+
+    [data-share-product-modal].modal-opening [data-share-product-modal-backdrop] {
+        animation: fadeIn 0.2s ease-out;
+    }
+
+    [data-share-product-modal].modal-closing [data-share-product-modal-backdrop] {
+        animation: fadeOut 0.2s ease-out;
+    }
+
+    [data-share-product-modal].modal-opening [data-share-product-modal-content] {
+        animation: slideUp 0.3s ease-out;
+    }
+
+    [data-share-product-modal].modal-closing [data-share-product-modal-content] {
+        animation: slideDown 0.2s ease-out;
+    }
+
+    /* Override tab button classes for dark mode */
+    .tab-button.border-black {
+        border-color: var(--primary) !important;
+    }
+    
+    .tab-button.text-black {
+        color: var(--foreground) !important;
+    }
+    
+    .tab-button.text-gray-500 {
+        color: var(--muted) !important;
+    }
+    
+    [data-product-out-of-stock] {
+        display: none;
+    }
+
+    .product-card[data-out-of-stock="true"] [data-product-price-row] {
+        display: none;
+    }
+
+    .product-card[data-out-of-stock="true"] [data-product-out-of-stock] {
+        display: flex;
+    }
+
+    .product-card [data-product-brand].hidden {
+        display: block !important;
+        visibility: hidden;
+    }
+
+    [data-related-products-grid] .product-card:hover img {
+        transform: none;
+    }
+
+    [data-related-products-grid] [data-product-badges] span {
+        font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-weight: 600 !important;
+    }
+
+    [data-related-products-grid] [data-product-card-info] {
+        background-color: #232323;
+        transition: background-color 0.2s ease;
+    }
+
+    [data-related-products-grid] .product-card:hover [data-product-card-info] {
+        background-color: #2e2e2e;
+    }
+
+    .product-price-current,
+    .product-price-current [data-product-price] {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-weight: 400 !important;
+        font-size: 12.5px !important;
+        line-height: 1.25rem !important;
+    }
+
+    .product-price-original,
+    .product-price-original::before {
+        font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-weight: 400 !important;
+        font-size: 12.5px !important;
+    }
+
+    .product-price-original::before {
+        content: '<%= currencySymbol %>';
+    }
+
+    /* Related products — full-size cards on md and below; compact from lg up */
+    [data-related-products-grid] {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: flex-start;
+    }
+    [data-related-products-grid] .product-card {
+        flex: 0 0 calc((100% - 12px) / 2);
+        width: calc((100% - 12px) / 2);
+        max-width: calc((100% - 12px) / 2);
+    }
+    @media (min-width: 1024px) {
+        [data-related-products-grid] .product-card {
+            flex: 0 0 calc((100% - 24px) / 3 * 0.7);
+            width: calc((100% - 24px) / 3 * 0.7);
+            max-width: calc((100% - 24px) / 3 * 0.7);
+        }
+    }
+    @media (min-width: 1280px) {
+        [data-related-products-grid] .product-card {
+            flex: 0 0 calc((100% - 36px) / 4 * 0.7);
+            width: calc((100% - 36px) / 4 * 0.7);
+            max-width: calc((100% - 36px) / 4 * 0.7);
+        }
+    }
+    
+    /* Thumbnail borders: match product-details.ts (active + border-black / border-gray-200) */
+    .thumbnail.border-gray-200 {
+        border-color: transparent !important;
+    }
+
+    .thumbnail.active.border-black {
+        border-color: var(--primary) !important;
+    }
+
+    /* Hide scrollbar but allow scrolling */
+    .scrollbar-hide {
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;  /* Chrome, Safari and Opera */
+    }
+</style>
+
+<script>
+    // Fix tab switching for dark mode - clean up classes after product-details.ts handler runs
+    document.addEventListener('DOMContentLoaded', function() {
+        const tabButtons = document.querySelectorAll('.tab-button[data-tab]');
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Run after other handlers (use setTimeout to run after product-details.ts)
+                setTimeout(function() {
+                    tabButtons.forEach(btn => {
+                        // If this button is active, ensure it doesn't have conflicting classes
+                        if (btn.classList.contains('active')) {
+                            // Keep border-black/text-black (which CSS will override to primary/foreground)
+                            // But remove border-primary/text-foreground if they exist
+                            btn.classList.remove('border-primary', 'text-foreground');
+                        } else {
+                            // For inactive buttons, remove ALL active classes
+                            btn.classList.remove('border-primary', 'text-foreground', 'border-black', 'text-black', 'active');
+                            // Ensure inactive classes are present
+                            if (!btn.classList.contains('border-transparent')) {
+                                btn.classList.add('border-transparent');
+                            }
+                            if (!btn.classList.contains('text-muted') && !btn.classList.contains('text-gray-500')) {
+                                btn.classList.add('text-muted', 'text-gray-500');
+                            }
+                        }
+                    });
+                }, 50);
+            });
+        });
+    });
+</script>
+
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4" data-share-product-modal aria-hidden="true" style="display: none;">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" data-share-product-modal-backdrop></div>
+
+    <!-- Modal Content -->
+    <div class="relative bg-surface rounded-2xl shadow-xl max-w-md w-full mx-4 border border-border" data-share-product-modal-content>
+        <div class="p-6">
+            <button type="button" data-close-share-product-modal class="absolute top-2 right-3 p-1 hover:bg-surface-hover cursor-pointer rounded-full" aria-label="Close share modal">
+                <i class="fas fa-times text-muted"></i>
+            </button>
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-ibm-plex-sans font-semibold text-foreground">Share Product</h3>
+                
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-sm font-ibm-plex-sans font-medium text-foreground mb-2">
+                    Product Link
+                </label>
+                <div class="flex items-center gap-2">
+                    <input
+                        type="text"
+                        data-share-product-link
+                        readonly
+                        class="flex-1 px-3 py-2 border border-border rounded-lg text-sm bg-input-bg text-foreground font-ibm-plex-sans font-normal"
+                    />
+                    <button
+                        type="button"
+                        data-copy-share-product-link
+                        data-analytics-event="copy_link"
+                        data-analytics-from="product_details"
+                        class="px-4 py-2 cursor-pointer rounded-lg text-sm font-ibm-plex-sans font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/80"
+                    >
+                        Copy
+                    </button>
+                </div>
+            </div>
+
+            <div class="text-sm text-muted font-ibm-plex-sans font-normal">
+                Copy the link above to share this product with others.
+            </div>
+        </div>
+    </div>
+</div>
+
+<% if (product?.productSizeChartImageUrl) { %>
+<!-- Size Chart Modal (fixed, centered) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden" data-size-chart-modal aria-hidden="true" style="overscroll-behavior: none;">
+    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm" data-size-chart-modal-backdrop style="overscroll-behavior: none; touch-action: none;"></div>
+    <div class="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl max-h-[90vh] flex flex-col bg-surface rounded-lg shadow-xl overflow-hidden border border-border" data-size-chart-modal-content style="margin: 0;">
+        <div class="flex items-center justify-between p-3 border-b border-border flex-shrink-0">
+            <h3 class="text-lg font-ibm-plex-sans font-semibold text-foreground">Size Chart</h3>
+            <button type="button" data-close-size-chart-modal class="p-2 rounded-lg hover:bg-surface-hover transition-colors" aria-label="Close size chart">
+                <i class="fas fa-times text-muted"></i>
+            </button>
+        </div>
+        <div class="p-4 overflow-auto flex-1 flex items-center justify-center min-h-0" style="overscroll-behavior: contain;">
+            <img src="<%= product.productSizeChartImageUrl %>" alt="Size chart" class="max-w-full max-h-[75vh] w-full h-auto object-contain font-ibm-plex-sans" style="object-fit: contain;" />
+        </div>
+    </div>
+</div>
+<% } %>
+
+<!-- Set background colors from data attributes -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const colorDivs = document.querySelectorAll('[data-bg-color]');
+        colorDivs.forEach(function(div) {
+            const bgColor = div.getAttribute('data-bg-color');
+            if (bgColor) {
+                div.style.backgroundColor = bgColor;
+            }
+        });
+
+        // Share product modal
+        const shareButtons = document.querySelectorAll('[data-share-product]');
+        const shareModal = document.querySelector('[data-share-product-modal]');
+        const shareBackdrop = document.querySelector('[data-share-product-modal-backdrop]');
+        const shareClose = document.querySelector('[data-close-share-product-modal]');
+        const shareInput = document.querySelector('[data-share-product-link]');
+        const copyBtn = document.querySelector('[data-copy-share-product-link]');
+        const shareProductSlug = "<%= (product && product.slug) ? String(product.slug) : '' %>";
+
+        const setCopyIdle = () => {
+            if (!copyBtn) return;
+            copyBtn.innerHTML = 'Copy';
+            copyBtn.classList.remove('bg-success/20', 'text-success', 'border', 'border-success/30');
+            copyBtn.classList.add('bg-primary', 'text-primary-foreground');
+        };
+
+        const setCopied = () => {
+            if (!copyBtn) return;
+            copyBtn.innerHTML = '<span class="inline-flex items-center gap-1"><i class="fas fa-check text-xs"></i> Copied!</span>';
+            copyBtn.classList.remove('bg-primary', 'text-primary-foreground');
+            copyBtn.classList.add('bg-success/20', 'text-success', 'border', 'border-success/30');
+        };
+
+        const openShareModal = () => {
+            if (!shareModal) return;
+            // Remove closing class if present
+            shareModal.classList.remove('modal-closing', 'hidden');
+            shareModal.style.display = 'flex';
+            shareModal.setAttribute('aria-hidden', 'false');
+            // Prevent background scrolling
+            document.body.style.overflow = 'hidden';
+            // Backdrop/content start at opacity 0 via CSS; add opening class next frame so animation runs smoothly
+            requestAnimationFrame(() => {
+                shareModal.classList.add('modal-opening');
+            });
+
+            if (shareInput) {
+                const baseUrl = window.location && window.location.origin ? window.location.origin : '';
+                const shareUrl = shareProductSlug
+                    ? `${baseUrl}/products/${encodeURIComponent(shareProductSlug)}`
+                    : window.location.href;
+                shareInput.value = shareUrl;
+            }
+            setCopyIdle();
+        };
+
+        const closeShareModal = () => {
+            if (!shareModal) return;
+            // Remove opening class and add closing class
+            shareModal.classList.remove('modal-opening');
+            shareModal.classList.add('modal-closing');
+            shareModal.setAttribute('aria-hidden', 'true');
+            
+            // Ensure modal stays visible during animation
+            shareModal.style.display = 'flex';
+            
+            // Listen for animation end to hide modal smoothly
+            const modalContent = shareModal.querySelector('[data-share-product-modal-content]');
+            const handleAnimationEnd = (e) => {
+                // Only proceed if this is the content animation (not backdrop)
+                if (e.target === modalContent && e.animationName === 'slideDown') {
+                    shareModal.classList.add('hidden');
+                    shareModal.classList.remove('modal-closing');
+                    shareModal.style.display = 'none';
+                    // Restore background scrolling
+                    document.body.style.overflow = '';
+                    modalContent.removeEventListener('animationend', handleAnimationEnd);
+                }
+            };
+            
+            if (modalContent) {
+                modalContent.addEventListener('animationend', handleAnimationEnd);
+            } else {
+                // Fallback to setTimeout if element not found
+                setTimeout(() => {
+                    shareModal.classList.add('hidden');
+                    shareModal.classList.remove('modal-closing');
+                    shareModal.style.display = 'none';
+                    document.body.style.overflow = '';
+                }, 220);
+            }
+            setCopyIdle();
+        };
+
+        const fallbackCopyTextToClipboard = (text) => {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.top = '-1000px';
+            textArea.style.left = '-1000px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            let successful = false;
+            try {
+                successful = document.execCommand('copy');
+            } catch (err) {
+                successful = false;
+            }
+            document.body.removeChild(textArea);
+            return successful;
+        };
+
+        const copyToClipboard = async (text) => {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                }
+                return fallbackCopyTextToClipboard(text);
+            } catch (e) {
+                return fallbackCopyTextToClipboard(text);
+            }
+        };
+
+        if (shareButtons && shareButtons.length) {
+            shareButtons.forEach((btn) => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    openShareModal();
+                });
+            });
+        }
+
+        if (shareBackdrop) shareBackdrop.addEventListener('click', closeShareModal);
+        if (shareClose) shareClose.addEventListener('click', closeShareModal);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeShareModal();
+        });
+
+        if (copyBtn) {
+            copyBtn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                const text = (shareInput && shareInput.value) ? shareInput.value : window.location.href;
+                const ok = await copyToClipboard(text);
+                if (ok) {
+                    setCopied();
+                    setTimeout(setCopyIdle, 1600);
+                }
+            });
+        }
+
+        // Size chart modal
+        const sizeChartModal = document.querySelector('[data-size-chart-modal]');
+        const sizeChartBackdrop = document.querySelector('[data-size-chart-modal-backdrop]');
+        const sizeChartClose = document.querySelector('[data-close-size-chart-modal]');
+        const openSizeChartBtns = document.querySelectorAll('[data-open-size-chart-modal]');
+        let sizeChartScrollTop = 0;
+
+        const lockSizeChartBackgroundScroll = () => {
+            sizeChartScrollTop = window.scrollY || window.pageYOffset || 0;
+            document.documentElement.style.overflow = 'hidden';
+            document.documentElement.style.overscrollBehavior = 'none';
+            document.body.style.overflow = 'hidden';
+            document.body.style.overscrollBehavior = 'none';
+            document.body.style.position = 'fixed';
+            document.body.style.top = `-${sizeChartScrollTop}px`;
+            document.body.style.left = '0';
+            document.body.style.right = '0';
+            document.body.style.width = '100%';
+        };
+
+        const unlockSizeChartBackgroundScroll = () => {
+            document.documentElement.style.overflow = '';
+            document.documentElement.style.overscrollBehavior = '';
+            document.body.style.overflow = '';
+            document.body.style.overscrollBehavior = '';
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.left = '';
+            document.body.style.right = '';
+            document.body.style.width = '';
+            window.scrollTo(0, sizeChartScrollTop);
+        };
+
+        if (sizeChartModal && openSizeChartBtns.length) {
+            openSizeChartBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    sizeChartModal.classList.remove('hidden');
+                    sizeChartModal.setAttribute('aria-hidden', 'false');
+                    lockSizeChartBackgroundScroll();
+                });
+            });
+            const closeSizeChartModal = () => {
+                sizeChartModal.classList.add('hidden');
+                sizeChartModal.setAttribute('aria-hidden', 'true');
+                unlockSizeChartBackgroundScroll();
+            };
+            if (sizeChartBackdrop) sizeChartBackdrop.addEventListener('click', closeSizeChartModal);
+            if (sizeChartClose) sizeChartClose.addEventListener('click', closeSizeChartModal);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && sizeChartModal && !sizeChartModal.classList.contains('hidden')) closeSizeChartModal();
+            });
+        }
+
+    });
+</script>
+
+<script>
+(function () {
+    function updateProductThumbnailScrollBorders() {
+        var wrap = document.querySelector('[data-product-thumbnails-scroll-wrap]');
+        var scroll = document.querySelector('[data-product-thumbnails-scroll]');
+        if (!wrap || !scroll) return;
+
+        if (window.innerWidth < 768) {
+            wrap.removeAttribute('data-can-scroll-up');
+            wrap.removeAttribute('data-can-scroll-down');
+
+            var hasOverflowX = scroll.scrollWidth - scroll.clientWidth > 1;
+            if (!hasOverflowX) {
+                wrap.removeAttribute('data-can-scroll-left');
+                wrap.removeAttribute('data-can-scroll-right');
+                return;
+            }
+
+            var atLeft = scroll.scrollLeft <= 1;
+            var atRight = scroll.scrollLeft + scroll.clientWidth >= scroll.scrollWidth - 1;
+
+            if (atLeft) wrap.removeAttribute('data-can-scroll-left');
+            else wrap.setAttribute('data-can-scroll-left', '');
+
+            if (atRight) wrap.removeAttribute('data-can-scroll-right');
+            else wrap.setAttribute('data-can-scroll-right', '');
+
+            return;
+        }
+
+        wrap.removeAttribute('data-can-scroll-left');
+        wrap.removeAttribute('data-can-scroll-right');
+
+        var hasOverflow = scroll.scrollHeight - scroll.clientHeight > 1;
+        if (!hasOverflow) {
+            wrap.removeAttribute('data-can-scroll-up');
+            wrap.removeAttribute('data-can-scroll-down');
+            return;
+        }
+
+        var atTop = scroll.scrollTop <= 1;
+        var atBottom = scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 1;
+
+        if (atTop) wrap.removeAttribute('data-can-scroll-up');
+        else wrap.setAttribute('data-can-scroll-up', '');
+
+        if (atBottom) wrap.removeAttribute('data-can-scroll-down');
+        else wrap.setAttribute('data-can-scroll-down', '');
+    }
+
+    function initProductThumbnailScrollBorders() {
+        var scroll = document.querySelector('[data-product-thumbnails-scroll]');
+        if (!scroll) return;
+
+        updateProductThumbnailScrollBorders();
+        scroll.addEventListener('scroll', updateProductThumbnailScrollBorders, { passive: true });
+        window.addEventListener('resize', updateProductThumbnailScrollBorders);
+
+        if (typeof ResizeObserver !== 'undefined') {
+            var observer = new ResizeObserver(updateProductThumbnailScrollBorders);
+            observer.observe(scroll);
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initProductThumbnailScrollBorders);
+    } else {
+        initProductThumbnailScrollBorders();
+    }
+})();
+</script>
+
+<script>
+(function () {
+    var XL_BREAKPOINT = 1280;
+    var section = document.querySelector('[data-product-details]');
+    var sticky = document.querySelector('[data-product-sticky-footer]');
+    var anchor = document.querySelector('[data-product-actions-anchor]');
+    var container = document.querySelector('[data-product-container]');
+
+    if (!section || !sticky || !anchor || !container) return;
+
+    var inlineDecrease = container.querySelector('[data-quantity-decrease]');
+    var inlineIncrease = container.querySelector('[data-quantity-increase]');
+    var inlineQtyDisplay = container.querySelector('[data-quantity-display]');
+    var inlineAddToCart = container.querySelector('[data-add-to-cart]');
+    var stickyDecrease = sticky.querySelector('[data-sticky-quantity-decrease]');
+    var stickyIncrease = sticky.querySelector('[data-sticky-quantity-increase]');
+    var stickyQtyDisplay = sticky.querySelector('[data-sticky-quantity-display]');
+    var stickyAddToCart = sticky.querySelector('[data-sticky-add-to-cart]');
+
+    function isStickyEnabled() {
+        return window.innerWidth < XL_BREAKPOINT;
+    }
+
+    function copyButtonState(source, target) {
+        if (!source || !target) return;
+        target.disabled = source.disabled;
+        if (source.disabled) {
+            target.setAttribute('aria-disabled', 'true');
+        } else {
+            target.removeAttribute('aria-disabled');
+        }
+        if (source.getAttribute('data-loading') === 'true') {
+            target.setAttribute('data-loading', 'true');
+            target.setAttribute('aria-busy', 'true');
+        } else {
+            target.removeAttribute('data-loading');
+            target.removeAttribute('aria-busy');
+        }
+        if (source.getAttribute('data-added-success') === 'true') {
+            target.setAttribute('data-added-success', 'true');
+        } else {
+            target.removeAttribute('data-added-success');
+        }
+    }
+
+    function syncStickyControls() {
+        if (inlineQtyDisplay && stickyQtyDisplay) {
+            stickyQtyDisplay.textContent = inlineQtyDisplay.textContent;
+        }
+        copyButtonState(inlineDecrease, stickyDecrease);
+        copyButtonState(inlineIncrease, stickyIncrease);
+        copyButtonState(inlineAddToCart, stickyAddToCart);
+    }
+
+    function setStickyVisible(visible) {
+        if (!isStickyEnabled() || !visible) {
+            sticky.classList.remove('is-visible');
+            sticky.setAttribute('aria-hidden', 'true');
+            return;
+        }
+        syncStickyControls();
+        sticky.classList.add('is-visible');
+        sticky.setAttribute('aria-hidden', 'false');
+    }
+
+    if (stickyDecrease && inlineDecrease) {
+        stickyDecrease.addEventListener('click', function (e) {
+            e.preventDefault();
+            inlineDecrease.click();
+            window.requestAnimationFrame(syncStickyControls);
+        });
+    }
+
+    if (stickyIncrease && inlineIncrease) {
+        stickyIncrease.addEventListener('click', function (e) {
+            e.preventDefault();
+            inlineIncrease.click();
+            window.requestAnimationFrame(syncStickyControls);
+        });
+    }
+
+    if (stickyAddToCart && inlineAddToCart) {
+        stickyAddToCart.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (inlineAddToCart.disabled) return;
+            inlineAddToCart.click();
+        });
+    }
+
+    if (inlineQtyDisplay && typeof MutationObserver !== 'undefined') {
+        var qtyObserver = new MutationObserver(syncStickyControls);
+        qtyObserver.observe(inlineQtyDisplay, { childList: true, characterData: true, subtree: true });
+    }
+
+    [inlineDecrease, inlineIncrease, inlineAddToCart].forEach(function (btn) {
+        if (!btn || typeof MutationObserver === 'undefined') return;
+        var btnObserver = new MutationObserver(syncStickyControls);
+        btnObserver.observe(btn, { attributes: true, attributeFilter: ['disabled', 'aria-disabled', 'data-loading', 'aria-busy', 'data-added-success'] });
+    });
+
+    var visibilityObserver = new IntersectionObserver(function (entries) {
+        if (!isStickyEnabled()) {
+            setStickyVisible(false);
+            return;
+        }
+        setStickyVisible(!entries[0].isIntersecting);
+    }, { threshold: 0, rootMargin: '0px 0px -1px 0px' });
+
+    visibilityObserver.observe(anchor);
+
+    window.addEventListener('resize', function () {
+        if (!isStickyEnabled()) {
+            setStickyVisible(false);
+            return;
+        }
+        syncStickyControls();
+    });
+
+    syncStickyControls();
+})();
+</script>
+
+<!-- Product image hover behavior for related products -->
+<script>
+(function() {
+    const isLargeScreen = () => window.innerWidth > 640;
+
+    function initProductImageHover() {
+        const productCards = document.querySelectorAll('[data-related-products-grid] .product-card:not([data-image-hover-init])');
+
+        productCards.forEach(card => {
+            const imageContainer = card.querySelector('.product-image-container');
+            if (!imageContainer) return;
+
+            const images = Array.from(imageContainer.querySelectorAll('.product-image')).slice(0, 2);
+            if (images.length <= 1) return;
+
+            card.setAttribute('data-image-hover-init', 'true');
+
+            let currentIndex = 0;
+
+            const showImage = (index) => {
+                images.forEach((img, i) => {
+                    if (i === index) {
+                        img.style.transform = 'translateX(0)';
+                    } else if (i < index) {
+                        img.style.transform = 'translateX(-100%)';
+                    } else {
+                        img.style.transform = 'translateX(100%)';
+                    }
+                });
+            };
+
+            const onHoverStart = () => {
+                if (!isLargeScreen()) return;
+                if (currentIndex !== 0) return;
+                currentIndex = 1;
+                showImage(1);
+            };
+
+            const onHoverEnd = () => {
+                currentIndex = 0;
+                showImage(0);
+            };
+
+            card.addEventListener('mouseenter', onHoverStart);
+            card.addEventListener('mouseleave', onHoverEnd);
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initProductImageHover);
+    } else {
+        initProductImageHover();
+    }
+
+    const productsGrid = document.querySelector('[data-related-products-grid]');
+    if (productsGrid) {
+        const observer = new MutationObserver(function() {
+            initProductImageHover();
+        });
+        observer.observe(productsGrid, { childList: true, subtree: true });
+    }
+})();
+</script>
+
+<script>
+(function () {
+    var wrap = document.querySelector('[data-product-warranty]');
+    if (!wrap) return;
+    var trigger = wrap.querySelector('[data-warranty-note-trigger]');
+    var tip = wrap.querySelector('[data-warranty-note-tooltip]');
+    var closeBtn = wrap.querySelector('[data-warranty-note-close]');
+    if (!trigger || !tip) return;
+
+    var open = false;
+    var hoverBound = false;
+    var pad = 16;
+
+    function fitTipWidth() {
+        var triggerRect = trigger.getBoundingClientRect();
+        var available = Math.max(120, triggerRect.right - pad);
+        tip.style.maxWidth = Math.min(280, available, window.innerWidth - (pad * 2)) + 'px';
+    }
+
+    function setOpen(next) {
+        open = next;
+        tip.classList.toggle('is-open', open);
+        tip.classList.toggle('hidden', !open);
+        trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) fitTipWidth();
+    }
+
+    trigger.addEventListener('mouseenter', function () {
+        hoverBound = true;
+        setOpen(true);
+    });
+    wrap.addEventListener('mouseleave', function () {
+        hoverBound = false;
+        setOpen(false);
+    });
+    trigger.addEventListener('focus', function () { setOpen(true); });
+    trigger.addEventListener('blur', function () {
+        if (!hoverBound) setOpen(false);
+    });
+    trigger.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        setOpen(!open);
+    });
+    if (closeBtn) {
+        closeBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            hoverBound = false;
+            setOpen(false);
+        });
+    }
+    document.addEventListener('pointerdown', function (e) {
+        if (!open) return;
+        if (wrap.contains(e.target)) return;
+        setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && open) setOpen(false);
+    });
+    window.addEventListener('resize', function () {
+        if (open) fitTipWidth();
+    });
+})();
+</script>

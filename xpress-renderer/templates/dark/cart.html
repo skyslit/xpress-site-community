@@ -1,0 +1,1063 @@
+<!-- Cart Page -->
+<div data-cart-page>
+    <!-- Loading State -->
+    <section class="bg-background pt-8 pb-16" data-cart-loading>
+        <div class="max-w-[1600px] mx-auto px-6 md:px-10 lg:px-12">
+            <!-- Page Header -->
+            <div class="mb-8 lg:mb-10">
+                <div class="flex items-center justify-between gap-4 flex-wrap">
+                    <div>
+                        <h1 class="text-3xl sm:text-[25px] lg:text-[32px] font-inter font-semibold text-foreground tracking-tight">My Cart</h1>
+                        <p class="text-sm lg:text-base text-muted font-ibm-plex-sans font-normal mt-2">Loading your
+                            cart…</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Content -->
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 xl:gap-10">
+                <!-- Cart Items Loading -->
+                <div class="xl:col-span-2">
+                    <div class="flex flex-col gap-6">
+                        <div class="bg-surface border border-border rounded-[10px] overflow-hidden p-6 flex gap-4">
+                            <div class="w-[70px] h-[70px] sm:w-[130px] sm:h-[130px] bg-surface-hover rounded-[10px] animate-pulse flex-shrink-0"></div>
+                            <div class="flex-1 space-y-3">
+                                <div class="h-5 bg-surface-hover rounded w-2/3 animate-pulse"></div>
+                                <div class="h-4 bg-surface-hover rounded w-1/3 animate-pulse"></div>
+                                <div class="flex items-center justify-between gap-4 pt-2">
+                                    <div class="h-10 bg-surface-hover rounded w-36 animate-pulse"></div>
+                                    <div class="h-5 bg-surface-hover rounded w-20 animate-pulse"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-surface border border-border rounded-[10px] overflow-hidden p-6 flex gap-4">
+                            <div class="w-[70px] h-[70px] sm:w-[130px] sm:h-[130px] bg-surface-hover rounded-[10px] animate-pulse flex-shrink-0"></div>
+                            <div class="flex-1 space-y-3">
+                                <div class="h-5 bg-surface-hover rounded w-2/3 animate-pulse"></div>
+                                <div class="h-4 bg-surface-hover rounded w-1/3 animate-pulse"></div>
+                                <div class="flex items-center justify-between gap-4 pt-2">
+                                    <div class="h-10 bg-surface-hover rounded w-36 animate-pulse"></div>
+                                    <div class="h-5 bg-surface-hover rounded w-20 animate-pulse"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary Loading -->
+                <div class="xl:col-span-1">
+                    <div
+                        class="bg-[#171717] border border-[#2c2c2c] rounded-[10px] p-6 xl:sticky top-[calc(var(--site-header-offset,0px)+24px)]">
+                        <div class="h-5 bg-surface-hover rounded w-1/2 mb-6 animate-pulse"></div>
+                        <div class="space-y-4 mb-6">
+                            <div class="h-4 bg-surface-hover rounded animate-pulse"></div>
+                            <div class="h-4 bg-surface-hover rounded animate-pulse"></div>
+                            <div class="h-4 bg-surface-hover rounded animate-pulse"></div>
+                            <div class="h-7 bg-surface-hover rounded mt-3 animate-pulse"></div>
+                        </div>
+                        <div class="h-12 bg-surface-hover rounded-[10px] w-full mb-3 animate-pulse"></div>
+                        <div class="h-4 bg-surface-hover rounded w-1/2 mx-auto animate-pulse"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart with Items Section -->
+    <section class="bg-background pt-[10px] sm:pt-6" data-cart-content
+        style="display: none;">
+        <div class="max-w-[1600px] mx-auto px-6 md:px-10 lg:px-12 pb-28 xl:pb-0">
+            <!-- Page Header -->
+            <div class="mb-8 max-sm:mb-10 sm:mb-8 lg:mb-6 pt-4">
+                <a href="/"
+                    data-analytics-event="continue_shopping"
+                    data-analytics-from="cart"
+                    class="inline-flex items-center gap-2 font-ibm-plex-sans font-normal text-muted transition-opacity hover:opacity-70 mb-5">
+                    <i class="fas fa-chevron-left text-[13px] lg:text-[14px]"></i>
+                    <span class="text-[14px] lg:text-[15px]">Continue shopping</span>
+                </a>
+                <div data-cart-page-header>
+                    <div class="flex flex-col items-start gap-3 flex-wrap">
+                        <h1 class="text-[28px] sm:text-[25px] lg:text-[32px] font-inter font-semibold text-foreground tracking-tight">My Cart</h1>
+                        <span class="text-[14px] sm:text-[15px] text-muted font-ibm-plex-sans font-normal"
+                            data-cart-item-count>0 item(s)</span>
+                    </div>
+                    <div class="border-b border-[#2c2c2c]" data-cart-page-header-divider></div>
+                </div>
+                <!-- Cart-level qty mismatch warning -->
+                <div class="mt-4 hidden border border-amber-500/30 bg-amber-500/10 px-4 py-4" data-cart-qty-mismatch-banner>
+                    <div class="flex items-start gap-3">
+                        <div class="mt-0.5 text-amber-300">
+                            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l6.518 11.59C19.02 15.92 18.262 17 17.004 17H2.996c-1.258 0-2.016-1.08-1.257-2.31l6.518-11.59zM11 13a1 1 0 10-2 0 1 1 0 002 0zm-1-7a1 1 0 00-1 1v3.5a1 1 0 002 0V7a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-[15px] font-ibm-plex-sans font-semibold text-amber-100">Items in your cart need attention</p>
+                            <p class="text-sm font-ibm-plex-sans font-normal text-amber-200/90 mt-1">
+                                Some items are no longer available in the selected quantity. Please review and update your cart to place your order.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Content -->
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 xl:gap-10">
+                <!-- Cart Items -->
+                <div class="xl:col-span-2 xl:pb-28 pb-5">
+                    <div class="flex flex-col gap-6">
+                        <style>
+                            .countdown-timer {
+                                display: inline-flex;
+                                flex-wrap: nowrap;
+                                align-items: center;
+                                gap: 0.15em;
+                                flex-shrink: 0;
+                                vertical-align: middle;
+                                text-decoration: none;
+                                box-shadow: 0 1px 0 0 currentColor;
+                            }
+                            .countdown-timer .countdown-timer__unit {
+                                display: inline-flex;
+                                align-items: center;
+                                gap: 0;
+                                min-width: 0;
+                                padding: 0;
+                                background: none;
+                            }
+                            .countdown-timer .countdown-timer__value,
+                            .countdown-timer .countdown-timer__label,
+                            .countdown-timer .countdown-timer__sep {
+                                font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+                                font-size: 12px;
+                                font-weight: 600;
+                                line-height: 1.15;
+                                color: #fff;
+                                font-variant-numeric: tabular-nums;
+                                text-decoration: none;
+                            }
+                            .countdown-timer .countdown-timer__label {
+                                margin-top: 0;
+                                letter-spacing: 0;
+                                text-transform: none;
+                            }
+                            .countdown-timer .countdown-timer__sep {
+                                margin: 0 0.2em;
+                            }
+                            [data-expected-delivery]:not(.hidden) {
+                                display: flex;
+                                flex-wrap: wrap;
+                                align-items: center;
+                                justify-content: center;
+                                gap: 0.5rem;
+                                font-size: 12px;
+                                line-height: 1.15;
+                                text-align: center;
+                            }
+                            [data-expected-delivery] [data-dispatch-truck-icon] {
+                                height: 12px;
+                                width: auto;
+                                filter: invert(1);
+                            }
+                            [data-expected-delivery] [data-dispatch-timer-lead] {
+                                display: inline-flex;
+                                align-items: center;
+                                gap: 0.5rem;
+                                flex-shrink: 0;
+                            }
+                            [data-expected-delivery] [data-dispatch-timer-copy] {
+                                display: inline-flex;
+                                flex-wrap: wrap;
+                                align-items: center;
+                                justify-content: center;
+                                gap: 0.25rem;
+                            }
+                            [data-expected-delivery] [data-dispatch-timer-countdown] {
+                                display: inline-flex;
+                                align-items: center;
+                                gap: 0.2rem;
+                            }
+                            [data-cart-page] [data-cart-item-offers] {
+                                margin-top: 0.75rem;
+                            }
+                            @media (max-width: 767px) {
+                                [data-cart-page] [data-cart-item-offers] {
+                                    width: calc(100% + 9.625rem);
+                                    margin-left: -9.625rem;
+                                }
+                            }
+                            @media (max-width: 639px) {
+                                [data-cart-page] [data-cart-item-offers] {
+                                    width: calc(100% + 5.875rem);
+                                    margin-left: -5.875rem;
+                                }
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-cart-item-offer] {
+                                position: relative;
+                                overflow: visible;
+                                margin-top: 0.75rem;
+                                background: color-mix(in srgb, var(--primary, #2BA26F) 12%, var(--products-bg, #1F1F1F));
+                                border: 1px dashed color-mix(in srgb, var(--primary, #2BA26F) 40%, transparent) !important;
+                                border-radius: 0.375rem;
+                                padding-top: 1.25rem;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-ribbon] {
+                                position: absolute;
+                                top: -9px;
+                                left: 3px;
+                                z-index: 2;
+                                display: block;
+                                width: 96px;
+                                height: 18px;
+                                pointer-events: none;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-ribbon] svg {
+                                display: block;
+                                width: 100%;
+                                height: 100%;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-ribbon-label] {
+                                position: absolute;
+                                top: 0;
+                                left: 0;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                width: 86px;
+                                height: 18px;
+                                padding: 2px;
+                                font-size: 11px;
+                                font-weight: 600;
+                                line-height: 1;
+                                color: #ffffff;
+                                text-transform: uppercase;
+                                letter-spacing: 0.02em;
+                                font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+                                text-align: center;
+                                white-space: nowrap;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-save] {
+                                color: var(--primary, #2BA26F) !important;
+                                background: transparent !important;
+                                padding: 0 !important;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-products-box] {
+                                position: relative;
+                                background: color-mix(in srgb, var(--background, #0a0a0a) 88%, white);
+                                border: 1px solid rgba(255, 255, 255, 0.12);
+                                border-radius: 0.375rem;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-products] {
+                                overflow-x: auto;
+                                -webkit-overflow-scrolling: touch;
+                                scrollbar-width: none;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-products]::-webkit-scrollbar {
+                                display: none;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-products] .swiper-wrapper {
+                                display: flex;
+                                align-items: flex-start;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-products] .swiper-slide {
+                                width: auto;
+                                height: auto;
+                                flex-shrink: 0;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-products-prev],
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-products-next] {
+                                display: none;
+                                position: absolute;
+                                top: 50%;
+                                z-index: 2;
+                                width: 1.75rem;
+                                height: 1.75rem;
+                                align-items: center;
+                                justify-content: center;
+                                border-radius: 9999px;
+                                border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+                                background: var(--surface, #111111);
+                                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.35), 0 2px 4px -2px rgba(0, 0, 0, 0.25);
+                                cursor: pointer;
+                                color: var(--foreground, #ffffff);
+                                font-size: 0.65rem;
+                                transition: background-color 0.2s ease, opacity 0.2s ease;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-products-prev]:hover,
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-products-next]:hover {
+                                background: color-mix(in srgb, var(--surface, #111111) 85%, white);
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-products-prev] {
+                                left: 0;
+                                transform: translate(-50%, -50%);
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-products-next] {
+                                right: 0;
+                                transform: translate(50%, -50%);
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-products-prev].swiper-button-disabled,
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-products-next].swiper-button-disabled {
+                                opacity: 0.35;
+                                cursor: default;
+                                pointer-events: none;
+                            }
+                            @media (min-width: 1024px) {
+                                [data-cart-page] [data-cart-item-offers] [data-combo-offer-products].swiper-initialized {
+                                    overflow: hidden;
+                                }
+                                [data-cart-page] [data-cart-item-offers] [data-combo-offer-products-prev],
+                                [data-cart-page] [data-cart-item-offers] [data-combo-offer-products-next] {
+                                    display: flex;
+                                }
+                                [data-cart-page] [data-cart-item-offers] [data-combo-offer-products-prev].swiper-button-lock,
+                                [data-cart-page] [data-cart-item-offers] [data-combo-offer-products-next].swiper-button-lock {
+                                    display: none;
+                                }
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-product-photo] {
+                                background: rgba(255, 255, 255, 0.1);
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-cart-item-offer-product] {
+                                width: 135px;
+                                min-width: 0;
+                                overflow: hidden;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-cart-item-offer-product-plus] {
+                                display: inline-flex;
+                                flex-shrink: 0;
+                                align-items: center;
+                                justify-content: center;
+                                box-sizing: content-box;
+                                width: 1rem;
+                                height: 3rem;
+                                padding-left: 12px;
+                                padding-right: 12px;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-products] img,
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-products] svg {
+                                transition: transform 0.2s ease;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-cart-item-offer-add] {
+                                display: inline-flex;
+                                align-items: center;
+                                justify-content: center;
+                                gap: 6px;
+                                line-height: 1;
+                                background-color: var(--products-bg, #1F1F1F) !important;
+                                border-color: var(--border, #404040) !important;
+                                color: var(--foreground, #ffffff);
+                                transition: background-color 0.15s ease, border-color 0.15s ease;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-cart-item-offer-add]:hover {
+                                background-color: var(--surface-hover, #2a2a2a) !important;
+                                border-color: var(--border-strong, #6b7280) !important;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-cart-item-offer-add-mobile] {
+                                display: none;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-plus] {
+                                display: inline-flex;
+                                align-items: center;
+                                justify-content: center;
+                                width: 12px;
+                                height: 12px;
+                                flex-shrink: 0;
+                                color: var(--primary, #2BA26F);
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-plus] svg {
+                                display: block;
+                                width: 12px;
+                                height: 12px;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-countdown] {
+                                align-items: center;
+                                gap: 3px;
+                                height: 22px;
+                                padding: 0 6px;
+                                border-radius: 6px;
+                                background: var(--primary, #2BA26F);
+                                color: #fff;
+                                font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+                                font-size: 10px;
+                                font-weight: 600;
+                                white-space: nowrap;
+                                flex-shrink: 0;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-countdown]:not(.hidden) {
+                                display: inline-flex;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-countdown] svg {
+                                display: block;
+                                width: 12px;
+                                height: 12px;
+                                flex-shrink: 0;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-countdown] .countdown-timer {
+                                box-shadow: 0 1px 0 0 #fff;
+                                color: #fff;
+                                font-size: inherit;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-countdown] .countdown-timer .countdown-timer__label {
+                                display: none;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-countdown] .countdown-timer .countdown-timer__value,
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-countdown] .countdown-timer .countdown-timer__sep {
+                                color: #fff !important;
+                                font-size: 10px;
+                                font-weight: 600;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-countdown]:has(countdown-timer[aria-hidden="true"]) {
+                                display: none !important;
+                            }
+                            [data-cart-page] [data-cart-item-offers] [data-combo-offer-countdown-desktop] {
+                                display: none;
+                            }
+                            @media (min-width: 1024px) {
+                                [data-cart-page] [data-cart-item-offers] [data-combo-offer-countdown-desktop]:not(.hidden) {
+                                    display: inline-flex;
+                                }
+                                [data-cart-page] [data-cart-item-offers] [data-combo-offer-countdown-mobile] {
+                                    display: none !important;
+                                }
+                            }
+                            @media (max-width: 639px) {
+                                [data-cart-page] [data-cart-item-offers] [data-combo-offer-actions-desktop] {
+                                    display: none !important;
+                                }
+                                [data-cart-page] [data-cart-item-offers] [data-cart-item-offer-add-mobile] {
+                                    display: inline-flex;
+                                    width: 100%;
+                                    margin-top: 0.75rem;
+                                }
+                            }
+                        </style>
+                        <div
+                            data-expected-delivery
+                            data-dispatch-timer-row
+                            class="hidden w-full rounded-md px-[18px] py-3 font-inter font-normal text-foreground"
+                            style="background-color: var(--products-bg, #1F1F1F);"
+                        >
+                            <span data-dispatch-timer-copy>
+                                <span data-dispatch-timer-lead>
+                                    <img src="/public/icons/truck.svg" alt="" class="h-3 w-auto shrink-0" data-dispatch-truck-icon aria-hidden="true" />
+                                    <span class="font-inter font-medium text-[12px] leading-[1.15]" data-expected-delivery-message></span>
+                                </span>
+                                <span data-dispatch-timer-countdown>
+                                    <span class="font-inter font-normal text-[12px] leading-[1.15]">Order within:</span>
+                                    <countdown-timer class="countdown-timer" compact end-date=""></countdown-timer>
+                                </span>
+                            </span>
+                        </div>
+                    <div class="flex flex-col gap-6" data-cart-items-container>
+                        <!-- Items will be rendered here by JavaScript -->
+                    </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="xl:col-span-1">
+                    <div
+                        class="bg-[#171717] border border-[#2c2c2c] rounded-[10px] mb-6 p-6 xl:sticky top-[calc(var(--site-header-offset,0px)+23px)]">
+                        <h2 class="text-xl font-inter font-medium text-foreground mb-5">Order Summary</h2>
+
+                        <!-- Coupon (parity with checkout `data-coupon-*` hooks; see CartPageManager in cart.ts) -->
+                        <div class="mb-8 sm:mb-5" data-coupon-section>
+                            <label for="cart-coupon-code-dark" class="block text-[13px] font-inter font-medium text-foreground mb-2">
+                                Coupon code
+                            </label>
+                            <div data-coupon-input-row class="flex gap-2">
+                                <input
+                                    id="cart-coupon-code-dark"
+                                    type="text"
+                                    placeholder="Add coupon code"
+                                    class="flex-1 h-10 px-3 border border-[#4a4a4a] rounded-[8px] bg-input-bg text-foreground placeholder-muted font-inter font-normal !text-[14px]"
+                                    data-coupon-code-input
+                                />
+                                <button
+                                    type="button"
+                                    class="h-10 px-4 rounded-[8px] bg-transparent border border-primary text-primary font-inter font-medium text-[13px] hover:bg-primary/10 transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center min-w-[72px]"
+                                    data-coupon-apply-button
+                                    data-loading>
+                                    <span data-button-text>Apply</span>
+                                    <span class="hidden flex items-center justify-center" data-loading-text>
+                                        <div class="w-3.5 h-3.5 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+                                    </span>
+                                </button>
+                            </div>
+                            <p
+                                class="mt-1.5 hidden text-[12px] font-inter font-medium leading-[1.35] text-primary"
+                                data-coupon-error
+                                role="alert"
+                                aria-live="polite"
+                            ></p>
+                            <div
+                                data-coupon-applied-row
+                                class="hidden mt-2 flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-border bg-surface-hover px-3 py-2.5 font-inter"
+                            >
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-[13px] font-inter text-foreground" data-coupon-applied-message></p>
+                                    <p class="text-[12px] font-inter text-muted mt-0.5 hidden" data-coupon-applied-detail></p>
+                                </div>
+                                <button
+                                    type="button"
+                                    class="text-[13px] font-inter font-medium text-primary hover:underline shrink-0"
+                                    data-coupon-remove-button
+                                >
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Summary Details (discount applied on net total after subtotal + tax + delivery) -->
+                        <div class="mb-5" data-order-summary>
+                            <div class="space-y-2 sm:space-y-3">
+                            <div class="flex justify-between text-[13.5px]">
+                                <span class="text-muted font-inter font-normal">Subtotal</span>
+                                <span class="text-foreground font-inter font-normal" data-subtotal><%= currencySymbol %>0.00</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-muted font-inter font-normal">Tax</span>
+                                <span class="text-foreground font-inter font-normal" data-tax><%= currencySymbol %>0.00</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-muted font-inter font-normal">Delivery</span>
+                                <span class="text-foreground font-inter font-normal italic" data-delivery-fee
+                                    data-shipping-text>(Calculated at checkout)</span>
+                                <span class="hidden text-foreground font-inter font-normal not-italic" data-shipping-free>FREE</span>
+                            </div>
+                            <div class="hidden flex justify-between text-sm" data-handling-fee-row>
+                                <span
+                                    class="relative inline-flex items-center gap-1.5 text-muted font-inter font-normal"
+                                    tooltip-content-trigger="handling-fee"
+                                >
+                                    Handling Fee
+                                    <span
+                                        class="hidden inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border border-white/30 text-[10px] leading-none text-muted font-inter font-medium cursor-pointer hover:text-foreground hover:border-white/50 transition-colors"
+                                        data-handling-fee-tip-q
+                                        aria-hidden="true"
+                                    >?</span>
+                                    <div
+                                        role="tooltip"
+                                        tooltip-content="handling-fee"
+                                        class="absolute left-0 top-full z-30 pt-2.5 hidden w-[min(320px,calc(100vw-2rem))]"
+                                        aria-hidden="true"
+                                    >
+                                        <div class="pointer-events-none absolute left-4 -top-1.5 z-10">
+                                            <div class="h-3 w-3 rotate-45 border-l border-t border-[#3a3a3a] bg-[rgb(24,24,24)]"></div>
+                                        </div>
+                                        <div class="rounded-lg border border-[#3a3a3a] bg-[rgb(24,24,24)] shadow-xl overflow-hidden">
+                                            <div class="px-3.5 py-2.5 border-b border-[#3a3a3a]">
+                                                <p class="font-inter text-[13px] font-semibold text-foreground m-0">Handling fee breakdown</p>
+                                            </div>
+                                            <div class="flex justify-between gap-3 px-3.5 py-2 border-b border-[#3a3a3a] bg-white/5">
+                                                <span class="font-inter text-[11px] font-medium uppercase tracking-wide text-muted">Product</span>
+                                                <span class="font-inter text-[11px] font-medium uppercase tracking-wide text-muted shrink-0">Amount</span>
+                                            </div>
+                                            <div class="divide-y divide-[#3a3a3a] pb-5 max-h-[min(200px,40vh)] overflow-y-auto overscroll-contain" data-handling-fee-tip-list></div>
+                                            <template data-handling-fee-tip-item-template>
+                                                <div class="flex justify-between gap-3 items-start px-3.5 py-2.5">
+                                                    <div class="min-w-0 flex-1">
+                                                        <p class="font-inter text-[13px] font-medium leading-snug text-inherit m-0 truncate" data-handling-fee-tip-item-name></p>
+                                                        <p class="hidden font-inter text-[12px] font-normal leading-snug opacity-70 m-0 mt-0.5 whitespace-pre-line break-words" data-handling-fee-tip-item-note></p>
+                                                    </div>
+                                                    <p class="font-inter text-[13px] font-medium leading-snug text-inherit m-0 shrink-0 tabular-nums" data-handling-fee-tip-item-amount></p>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </span>
+                                <span class="text-foreground font-inter font-normal" data-handling-fee><%= currencySymbol %>0.00</span>
+                            </div>
+                            <div class="hidden flex justify-between text-sm" data-cart-discount-row>
+                                <span class="text-muted font-inter font-normal">Discount</span>
+                                <span class="text-green-500 font-inter font-medium" data-cart-discount><%= currencySymbol %>0.00</span>
+                            </div>
+                            <div class="hidden rounded-[8px] border border-[#3a3a3a] bg-[rgb(24,24,24)] px-3 py-2.5" data-free-shipping-message>
+                                <style>
+                                    @keyframes free-delivery-fill {
+                                        from { transform: scaleX(0); }
+                                        to { transform: scaleX(1); }
+                                    }
+                                </style>
+                                <div class="flex items-center">
+                                    <div class="w-full h-1 rounded-full bg-white/10 overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-free-shipping-progress-track>
+                                        <div class="h-full rounded-full bg-green-500 origin-left transition-[width] duration-[1200ms] ease-out [animation:free-delivery-fill_1.2s_ease-out]" style="width: 0%" data-free-shipping-progress></div>
+                                    </div>
+                                </div>
+                                <p class="hidden mt-1.5 text-[12px] font-inter font-normal text-white leading-snug" data-free-shipping-eligible>
+                                    Your order is eligible for <span class="font-bold">FREE Delivery</span>.
+                                </p>
+                                <p class="hidden mt-1.5 text-[12px] font-inter font-normal text-white leading-snug" data-free-shipping-remaining>
+                                    Add <span class="font-semibold" data-remaining-amount><%= currencySymbol %>0.00</span> more in products to get <span class="font-bold">FREE Delivery</span>.
+                                </p>
+                            </div>
+                            </div>
+                            <div
+                                class="hidden mt-4 mb-0.5 rounded-[8px] overflow-hidden"
+                                data-cart-savings-banner
+                                style="background: repeating-linear-gradient(-45deg, rgba(34,197,94,0.14), rgba(34,197,94,0.14) 8px, rgba(34,197,94,0.08) 8px, rgba(34,197,94,0.08) 16px);"
+                            >
+                                <div class="flex items-center justify-center gap-1.5 px-3 py-2">
+                                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green-500/20 text-green-400" aria-hidden="true">
+                                        <i class="fas fa-percent text-[8px]"></i>
+                                    </span>
+                                    <p class="text-[11px] sm:text-[12px] font-inter font-medium text-green-400 text-center leading-snug">
+                                        You're saving
+                                        <span class="font-semibold underline underline-offset-2 decoration-green-400/70" data-cart-savings><%= currencySymbol %>0.00</span>
+                                        on this order
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="border-t border-[#353535] pt-4 mt-5 flex justify-between items-end">
+                                <span class="text-[17px] font-inter font-semibold text-foreground">Total</span>
+                                <span class="text-[17px] font-inter font-semibold text-foreground" data-total><%= currencySymbol %>0.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Checkout Button -->
+                        <button
+                            class="w-full hidden xl:inline-flex h-12 rounded-[10px] bg-primary text-white text-[15px] font-inter font-semibold shadow-sm transition-opacity hover:opacity-90 cursor-pointer flex items-center justify-center gap-2 disabled:bg-surface disabled:text-muted disabled:cursor-not-allowed"
+                            data-checkout-button data-loading>
+                            <span data-button-text class="flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-[15px] w-auto shrink-0" viewBox="0 0 13.671 15.192" fill="none" aria-hidden="true">
+                                    <path d="M10.085,11.748v1.521m-3.8-4.922c.359-.022.8-.022,1.369-.022h4.868c.569,0,1.011,0,1.369.022m-7.607,0a2.568,2.568,0,0,0-1.036.227,2.282,2.282,0,0,0-1,1A5.669,5.669,0,0,0,4,11.976v1.065a5.669,5.669,0,0,0,.249,2.405,2.282,2.282,0,0,0,1,1,5.669,5.669,0,0,0,2.405.249h4.868a5.669,5.669,0,0,0,2.405-.249,2.282,2.282,0,0,0,1-1,5.669,5.669,0,0,0,.249-2.405V11.976a5.669,5.669,0,0,0-.249-2.405,2.282,2.282,0,0,0-1-1,2.569,2.569,0,0,0-1.036-.227m-7.607,0V6.8a3.8,3.8,0,1,1,7.607,0V8.347" transform="translate(-3.25 -2.25)" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+                                </svg>
+                                Proceed to Checkout
+                            </span>
+                            <span class="hidden flex items-center gap-2" data-loading-text>
+                                <div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                               <p class="text-white">Processing...</p>
+                            </span>
+                        </button>
+
+                        <!-- Security Badge -->
+                        <div
+                            class="flex items-center justify-center gap-2 text-xs text-muted mt-8 sm:mt-4 font-inter font-normal">
+                            <i class="fas fa-lock"></i>
+                            <span>Guaranteed Secure Checkout</span>
+                        </div>
+                        <%
+                            const storeSettings = page && page.storeSettings ? page.storeSettings : {};
+                            const showAcceptBadges = storeSettings.showPaymentBadges === true && (
+                                storeSettings.isIndia
+                                    ? !!storeSettings.acceptVisible
+                                    : !!(storeSettings.stripeEnabled || storeSettings.codEnabled)
+                            );
+                        %>
+                        <% if (showAcceptBadges) { %>
+                            <div class="flex items-center justify-center gap-2 mt-3 sm:mt-6 flex-wrap" aria-label="Payment methods">
+                                <% if (storeSettings.isIndia) { %>
+                                <% if (storeSettings.codEnabled) { %>
+                                    <img src="/public/images/cash-on-deli.png" alt="Cash on delivery" class="h-6 w-auto">
+                                <% } %>
+                                <% if (storeSettings.upiEnabled) { %>
+                                    <img src="/public/images/upi-icon.png" alt="UPI" class="h-6 w-auto">
+                                <% } %>
+                                <% if (storeSettings.razorpayEnabled) { %>
+                                    <img src="/public/images/visacards.png" alt="Cards" class="h-6 w-auto">
+                                <% } %>
+                                <% } else { %>
+                                <% if (storeSettings.stripeEnabled) { %>
+                                    <img src="/public/images/stripe.png" alt="Stripe" class="h-6 w-auto">
+                                <% } %>
+                                <% if (storeSettings.codEnabled) { %>
+                                    <img src="/public/images/cash-on-deli.png" alt="Cash on delivery" class="h-6 w-auto">
+                                <% } %>
+                                <% } %>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Sticky Footer -->
+            <div class="hidden xl:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface border-t border-border px-6 md:px-10 lg:px-12 py-4 shadow-lg"
+                data-cart-footer>
+                <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-4">
+                    <div class="min-w-0 flex flex-col gap-[0.2rem]">
+                        <p class="text-xs text-muted font-inter font-normal">Total</p>
+                        <p class="text-[17px] font-inter font-medium text-foreground truncate" data-total><%= currencySymbol %>0.00</p>
+                    </div>
+                    <button
+                        class="h-12 px-5 rounded-[10px] w-2/3 md:w-auto md:max-w-[250px] shrink-0 bg-primary text-white text-[15px] font-inter font-semibold shadow-sm transition-opacity hover:opacity-90 cursor-pointer flex items-center justify-center gap-2 disabled:bg-surface disabled:text-muted disabled:cursor-not-allowed"
+                        data-checkout-button data-loading>
+                        <span data-button-text class="flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-[15px] w-auto shrink-0" viewBox="0 0 13.671 15.192" fill="none" aria-hidden="true">
+                                <path d="M10.085,11.748v1.521m-3.8-4.922c.359-.022.8-.022,1.369-.022h4.868c.569,0,1.011,0,1.369.022m-7.607,0a2.568,2.568,0,0,0-1.036.227,2.282,2.282,0,0,0-1,1A5.669,5.669,0,0,0,4,11.976v1.065a5.669,5.669,0,0,0,.249,2.405,2.282,2.282,0,0,0,1,1,5.669,5.669,0,0,0,2.405.249h4.868a5.669,5.669,0,0,0,2.405-.249,2.282,2.282,0,0,0,1-1,5.669,5.669,0,0,0,.249-2.405V11.976a5.669,5.669,0,0,0-.249-2.405,2.282,2.282,0,0,0-1-1,2.569,2.569,0,0,0-1.036-.227m-7.607,0V6.8a3.8,3.8,0,1,1,7.607,0V8.347" transform="translate(-3.25 -2.25)" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+                            </svg>
+                            Proceed to Checkout
+                        </span>
+                        <span class="hidden flex items-center gap-2" data-loading-text>
+                            <div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                            <p class="text-white">Processing...</p>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Empty Cart State -->
+    <section class="bg-background pt-[10px] sm:pt-6" data-empty-cart
+        style="display: none; padding-bottom: 64px;">
+        <div class="max-w-[1600px] mx-auto px-6 md:px-10 lg:px-12">
+            <!-- Page Header -->
+            <div class="mb-8 max-sm:mb-10 sm:mb-8 lg:mb-6 pt-4">                <a href="/"
+                    data-analytics-event="continue_shopping"
+                    data-analytics-from="cart"
+                    class="inline-flex items-center gap-2 font-ibm-plex-sans font-normal text-muted transition-opacity hover:opacity-70 mb-5">
+                    <i class="fas fa-chevron-left text-[13px] lg:text-[14px]"></i>
+                    <span class="text-[14px] lg:text-[15px]">Continue shopping</span>
+                </a>
+                <div data-cart-page-header>
+                    <div class="flex flex-col items-start gap-3 flex-wrap">
+                        <h1 class="text-[28px] sm:text-[25px] lg:text-[32px] font-inter font-semibold text-foreground tracking-tight">My Cart</h1>
+                    </div>
+                    <div class="border-b border-[#2c2c2c]" data-cart-page-header-divider></div>
+                </div>
+            </div>
+
+            <div class="max-w-xl mx-auto text-center py-12 lg:py-16">
+                <div
+                    class="w-20 h-20 bg-surface border border-border rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-shopping-cart text-2xl text-muted"></i>
+                </div>
+                <h2 class="text-[22px] font-ibm-plex-sans font-medium text-foreground mb-[6px]">Your cart is empty</h2>
+                <p class="text-muted text-sm lg:text-base font-ibm-plex-sans font-normal mb-7">Add items to your cart
+                    to continue.</p>
+                <a href="/products"
+                    class="inline-flex h-12 items-center justify-center rounded-[10px] bg-transparent border border-[#8a8a8a] px-6 text-[15px] font-ibm-plex-sans font-medium text-foreground transition-colors hover:bg-[#2a2a2a]">
+                    Browse products
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Cart Item Template (for dynamic rendering) -->
+<template id="cartItemTemplate">
+    <div data-cart-item class="relative bg-[#171717] border border-[#2c2c2c] overflow-hidden rounded-[10px]">
+        <!-- Delete Button (md and up) -->
+        <button class="hidden sm:flex absolute top-[11px] right-[9px] z-10 w-9 h-9 items-center justify-center hover:opacity-70 transition-opacity"
+            data-remove-cart-item
+            data-analytics-event="remove_cart_item"
+            data-analytics-from="cart"
+            aria-label="Remove item">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-[19px] w-auto text-muted" viewBox="0 0 14.596 17.927" fill="currentColor" aria-hidden="true">
+                <g transform="translate(-12.5 -8)">
+                    <g transform="translate(12.5 8)">
+                        <path d="M-207.5-205.1h1.123v8.982H-207.5Z" transform="translate(211.991 210.676)"/>
+                        <path d="M-201.5-205.1h1.123v8.982H-201.5Z" transform="translate(208.237 210.676)"/>
+                        <path d="M-195.5-205.1h1.123v8.982H-195.5Z" transform="translate(204.482 210.676)"/>
+                        <path d="M-219.5-214.1h14.6v1.123h-14.6Z" transform="translate(219.5 216.308)"/>
+                        <path d="M-201.861-217.23h-1.048v-1.123a.591.591,0,0,0-.6-.6h-2.246a.591.591,0,0,0-.6.6v1.123H-207.4v-1.123A1.661,1.661,0,0,1-205.753-220h2.246a1.661,1.661,0,0,1,1.647,1.647v1.123" transform="translate(211.929 220)"/>
+                        <path d="M-206.956-197.505h-6.737a1.817,1.817,0,0,1-1.759-1.647l-1.048-13.473,1.123-.075,1.048,13.473a.678.678,0,0,0,.636.6h6.737a.651.651,0,0,0,.636-.6l1.048-13.473,1.123.075-1.048,13.473a1.787,1.787,0,0,1-1.759,1.647" transform="translate(217.623 215.432)"/>
+                    </g>
+                </g>
+            </svg>
+        </button>
+
+        <!-- Top Section: Image and Product Info -->
+        <div class="flex gap-6 pl-3 pt-3 pr-4 sm:pr-6 pb-6">
+            <!-- Product Image -->
+            <div class="w-[70px] h-[70px] sm:w-[130px] sm:h-[130px] flex-shrink-0 rounded-[10px] overflow-hidden flex items-center justify-center">
+                <i data-cart-item-icon class="fas fa-box text-2xl text-muted"></i>
+                <img data-cart-item-image src="" alt="" class="w-full h-full object-cover hidden">
+            </div>
+
+            <!-- Product Details -->
+            <div class="flex-1 min-w-0 flex flex-col">
+                <div class="mt-3 mb-1 min-w-0 flex items-center gap-2 flex-wrap">
+                    <a href="#" data-cart-item-name
+                        class="text-[15px] sm:text-[18px] font-inter font-normal text-foreground leading-snug min-w-0 line-clamp-2 sm:line-clamp-1 sm:max-w-[240px] md:max-w-[500px] lg:max-w-[700px] transition-opacity hover:opacity-70"></a>
+                    <span data-cart-item-digital-badge class="hidden bg-[#2563EB] text-white text-[10px] px-2 py-0.5 font-semibold uppercase tracking-wide font-ibm-plex-sans shrink-0">DIGITAL</span>
+                </div>
+                <div class="hidden mb-1 text-[12px] font-inter font-medium text-[#F87171]" data-cart-item-offer-label></div>
+
+                <div class="text-[13px] sm:text-sm text-muted font-ibm-plex-sans font-normal empty:hidden [&:not(:empty)]:mb-0.5" data-cart-item-extras></div>
+
+                <!-- Customisation -->
+                <div class="!hidden sm:order-1 max-sm:order-4 max-sm:w-[calc(100%+5.875rem)] max-sm:-ml-[5.875rem]" data-customisation-row-md data-customisation-section>
+                    <div class="hidden max-sm:block w-full border-t border-[#2c2c2c] mt-4 mb-3"></div>
+                    <div class="flex max-sm:flex-col sm:flex-row max-sm:items-start sm:items-center max-sm:gap-0.5 sm:gap-1 gap-1 mb-2 min-w-0">
+                        <span class="shrink-0 text-xs sm:text-sm text-muted font-inter font-normal">Customization:</span>
+                        <div class="flex items-center gap-1 min-w-0 flex-1 max-sm:w-full">
+                            <div class="min-w-0 flex-1 overflow-hidden sm:max-w-[180px] md:max-w-[400px] lg:max-w-[500px]">
+                                <span class="text-sm text-muted font-inter font-medium italic block truncate" data-customisation-note></span>
+                            </div>
+                            <button type="button"
+                                class="text-muted hover:opacity-70 transition-opacity flex-shrink-0"
+                                data-edit-customisation
+                                aria-label="Edit customization">
+                                <i class="fas fa-pencil-alt text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quantity Selector (sm and up) -->
+                <div class="hidden sm:flex sm:flex-col sm:items-start sm:self-start sm:order-3 w-fit flex-shrink-0 mt-3 mb-3" data-cart-qty-controls>
+                <div class="inline-flex items-center border border-[#373737] rounded-[5px] overflow-hidden bg-surface shrink-0">
+                    <button class="w-[1.8rem] h-8 flex items-center justify-center hover:bg-[#3a3a3a] transition-colors text-foreground disabled:opacity-50 disabled:cursor-not-allowed"
+                        data-quantity-decrease aria-label="Decrease quantity">
+                        <i class="fas fa-minus text-sm"></i>
+                    </button>
+                    <input value="0" min="0"
+                        class="w-12 h-8 text-center text-sm font-inter font-normal focus:outline-none border-x border-[#373737] bg-surface text-foreground"
+                        data-quantity-input>
+                    <button class="w-[1.8rem] h-8 flex items-center justify-center hover:bg-[#3a3a3a] transition-colors text-foreground"
+                        data-quantity-increase aria-label="Increase quantity">
+                        <i class="fas fa-plus text-sm"></i>
+                    </button>
+                </div>
+                <div class="hidden mt-2" data-min-purchase-qty-message>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 border border-[#373737] rounded-[5px] bg-transparent text-xs font-inter font-normal text-foreground whitespace-nowrap">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-white" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        <span data-min-purchase-qty-text></span>
+                    </div>
+                </div>
+                </div>
+
+                <div class="flex items-center mt-2 max-sm:order-2 sm:order-4">
+                    <p class="text-[16px] sm:text-[17px] font-inter font-normal text-foreground" data-item-price></p>
+                    <p class="text-[14px] text-muted font-inter font-normal line-through hidden [&:not(.hidden)]:inline [&:not(.hidden)]:ml-2" data-item-original-price></p>
+                </div>
+                <p class="text-xs font-ibm-plex-sans font-medium text-red-300 mt-2 mb-2 pr-2 leading-5 hidden max-sm:order-3 sm:order-5" data-stock-mismatch-message></p>
+
+                <!-- Combo offers available for this line (filled by the client bundle) -->
+                <div class="hidden flex flex-col gap-2 max-sm:order-6 sm:order-6 text-foreground" data-cart-item-offers></div>
+
+                <!-- Customisation Edit Form -->
+                <div class="mb-2 !hidden sm:order-1 max-sm:order-4 max-sm:w-[calc(100%+5.875rem)] max-sm:-ml-[5.875rem]" data-customisation-edit-form>
+                    <div class="hidden max-sm:block w-full border-t border-[#2c2c2c] mt-4 mb-3"></div>
+                    <div class="flex items-center gap-1 mb-2">
+                        <p class="text-xs sm:text-sm text-muted font-inter font-normal">Edit customization:</p>
+                    </div>
+                    <textarea
+                        class="w-full h-24 px-4 py-3 border border-border rounded-[10px] focus:outline-none focus:ring-2 focus:ring-primary resize-none text-sm font-inter font-normal bg-input-bg text-foreground placeholder-muted"
+                        placeholder="Enter your customisation details..."
+                        data-customisation-textarea
+                        data-original-value=""></textarea>
+                    <div class="flex items-center justify-end gap-2 mt-3">
+                        <button type="button"
+                            class="h-10 px-4 text-sm font-inter font-medium text-muted hover:underline transition-colors"
+                            data-cancel-edit-customisation>
+                            Cancel
+                        </button>
+                        <button type="button"
+                            class="h-10 px-4 rounded-[8px] bg-transparent border border-primary text-primary font-inter font-medium text-[13px] hover:bg-primary/10 transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center min-w-[72px]"
+                            data-save-edit-customisation data-loading disabled>
+                            <span data-button-text>Save</span>
+                            <span class="hidden flex items-center justify-center" data-loading-text>
+                                <div class="w-3.5 h-3.5 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Horizontal Separator (below sm) -->
+        <div class="border-t border-[#2c2c2c] sm:hidden md:hidden"></div>
+
+        <!-- Bottom Section: Actions (below sm) -->
+        <div class="flex sm:hidden md:hidden items-center justify-between gap-4 p-2">
+            <!-- Delete Button -->
+            <button class="w-10 h-10 flex items-center justify-center hover:opacity-70 transition-opacity flex-shrink-0" 
+                data-remove-cart-item
+                data-analytics-event="remove_cart_item"
+                data-analytics-from="cart"
+                aria-label="Remove item">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-[18px] w-auto text-muted" viewBox="0 0 14.596 17.927" fill="currentColor" aria-hidden="true">
+                    <g transform="translate(-12.5 -8)">
+                        <g transform="translate(12.5 8)">
+                            <path d="M-207.5-205.1h1.123v8.982H-207.5Z" transform="translate(211.991 210.676)"/>
+                            <path d="M-201.5-205.1h1.123v8.982H-201.5Z" transform="translate(208.237 210.676)"/>
+                            <path d="M-195.5-205.1h1.123v8.982H-195.5Z" transform="translate(204.482 210.676)"/>
+                            <path d="M-219.5-214.1h14.6v1.123h-14.6Z" transform="translate(219.5 216.308)"/>
+                            <path d="M-201.861-217.23h-1.048v-1.123a.591.591,0,0,0-.6-.6h-2.246a.591.591,0,0,0-.6.6v1.123H-207.4v-1.123A1.661,1.661,0,0,1-205.753-220h2.246a1.661,1.661,0,0,1,1.647,1.647v1.123" transform="translate(211.929 220)"/>
+                            <path d="M-206.956-197.505h-6.737a1.817,1.817,0,0,1-1.759-1.647l-1.048-13.473,1.123-.075,1.048,13.473a.678.678,0,0,0,.636.6h6.737a.651.651,0,0,0,.636-.6l1.048-13.473,1.123.075-1.048,13.473a1.787,1.787,0,0,1-1.759,1.647" transform="translate(217.623 215.432)"/>
+                        </g>
+                    </g>
+                </svg>
+            </button>
+
+            <!-- Quantity Selector (below sm) -->
+            <div class="flex flex-col items-end sm:hidden" data-cart-qty-controls>
+            <div class="inline-flex items-center border border-[#373737] rounded-[5px] overflow-hidden bg-surface flex-shrink-0">
+                <button class="w-[1.8rem] h-8 flex items-center justify-center hover:bg-[#3a3a3a] transition-colors text-foreground disabled:opacity-50 disabled:cursor-not-allowed"
+                    data-quantity-decrease aria-label="Decrease quantity">
+                    <i class="fas fa-minus text-sm"></i>
+                </button>
+                <input value="0" min="0"
+                    class="w-12 h-8 text-center text-sm font-inter font-normal focus:outline-none border-x border-[#373737] bg-surface text-foreground"
+                    data-quantity-input>
+                <button class="w-[1.8rem] h-8 flex items-center justify-center hover:bg-[#3a3a3a] transition-colors text-foreground"
+                    data-quantity-increase aria-label="Increase quantity">
+                    <i class="fas fa-plus text-sm"></i>
+                </button>
+            </div>
+            <div class="hidden mt-2" data-min-purchase-qty-message>
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 border border-[#373737] rounded-[5px] bg-transparent text-xs font-inter font-normal text-foreground whitespace-nowrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-white" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span data-min-purchase-qty-text></span>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<template id="cartComboTemplate">
+    <div data-cart-item data-combo-card class="relative bg-[#171717] border border-[#2c2c2c] overflow-hidden rounded-[10px]">
+        <button class="absolute top-[11px] right-[9px] z-10 w-9 h-9 flex items-center justify-center hover:opacity-70 transition-opacity"
+            data-remove-cart-item
+            data-analytics-event="remove_cart_item"
+            data-analytics-from="cart"
+            aria-label="Remove combo">
+            <i class="fas fa-trash-alt text-muted"></i>
+        </button>
+        <div class="px-3 pt-3 pr-12">
+            <p class="text-[15px] font-inter font-semibold text-foreground" data-combo-name></p>
+        </div>
+        <div data-combo-lines class="mt-2 flex flex-col"></div>
+        <div class="mt-2 border-t border-[#2c2c2c] px-3 py-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div class="min-w-0 flex flex-col gap-1">
+                <span class="text-[12px] font-inter text-neutral-400" data-combo-price-caption>Combo price</span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <p class="text-[16px] font-inter text-foreground" data-combo-price></p>
+                    <p class="text-[14px] text-neutral-500 font-inter line-through hidden" data-combo-compare></p>
+                    <span class="hidden inline-flex items-center rounded px-1.5 py-0.5 text-[12px] font-ibm-plex-sans font-medium" data-combo-save style="color:#4ADE80;background:#14532D;"></span>
+                </div>
+                <p class="hidden text-[12px] font-inter text-neutral-300" data-combo-pays></p>
+                <p class="hidden text-xs font-ibm-plex-sans font-medium text-[#F87171] leading-5" data-stock-mismatch-message></p>
+                <p class="hidden text-[12px] font-inter text-neutral-300" data-combo-limit-message></p>
+                <div class="hidden mt-1" data-min-purchase-qty-message>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 border border-[#373737] rounded-[5px] text-xs font-inter text-foreground">
+                        <span data-min-purchase-qty-text></span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col items-start" data-cart-qty-controls>
+                <div class="inline-flex items-center border border-[#373737] rounded-[5px] overflow-hidden bg-surface">
+                    <button class="w-[1.8rem] h-8 flex items-center justify-center hover:bg-[#3a3a3a] transition-colors text-foreground disabled:opacity-50 disabled:cursor-not-allowed"
+                        data-quantity-decrease aria-label="Decrease quantity">
+                        <i class="fas fa-minus text-sm"></i>
+                    </button>
+                    <input value="1" min="1"
+                        class="w-12 h-8 text-center text-sm font-inter font-normal focus:outline-none border-x border-[#373737] bg-surface text-foreground"
+                        data-quantity-input>
+                    <button class="w-[1.8rem] h-8 flex items-center justify-center hover:bg-[#3a3a3a] transition-colors text-foreground disabled:opacity-50 disabled:cursor-not-allowed"
+                        data-quantity-increase aria-label="Increase quantity">
+                        <i class="fas fa-plus text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<template id="cartComboLineTemplate">
+    <div data-combo-line class="flex items-start gap-3 px-3 py-2">
+        <div class="w-14 h-14 shrink-0 rounded-[8px] overflow-hidden bg-[#1f1f1f] flex items-center justify-center">
+            <i data-cart-item-icon class="fas fa-box text-lg text-muted"></i>
+            <img data-cart-item-image src="" alt="" class="w-full h-full object-cover hidden">
+        </div>
+        <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+                <a href="#" data-cart-item-name class="text-[14px] font-inter text-foreground leading-snug line-clamp-2 hover:opacity-70"></a>
+                <span data-cart-item-digital-badge class="hidden bg-[#2563EB] text-white text-[10px] px-2 py-0.5 font-semibold uppercase tracking-wide font-ibm-plex-sans shrink-0">DIGITAL</span>
+            </div>
+            <div class="text-[13px] text-muted font-ibm-plex-sans empty:hidden" data-cart-item-extras></div>
+            <p class="hidden mt-0.5 text-[12px] font-inter italic text-neutral-300 truncate" data-customisation-note></p>
+        </div>
+    </div>
+</template>
+
+<template id="cartItemOfferTemplate">
+    <div data-cart-item-offer class="relative flex w-full flex-col gap-2 rounded-md border px-3 py-2.5">
+        <span data-combo-offer-ribbon>
+            <svg viewBox="0 0 102 26" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                    <linearGradient data-combo-offer-ribbon-grad x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stop-color="#000000" />
+                        <stop offset="1" stop-color="var(--primary, #2BA26F)" />
+                    </linearGradient>
+                </defs>
+                <path data-combo-offer-ribbon-path d="M5,0 H102 L90,13 L102,26 H5 Q0,26 0,21 V5 Q0,0 5,0 Z" />
+            </svg>
+            <span data-combo-offer-ribbon-label class="font-ibm-plex-sans font-semibold">Combo Offer</span>
+        </span>
+        <div class="flex min-w-0 items-start justify-between gap-3">
+            <div class="min-w-0 flex-1">
+                <div class="min-w-0 text-[16px] font-ibm-plex-sans font-normal leading-snug">
+                    Buy all <span data-cart-item-offer-count></span> for <span class="font-inter font-semibold" data-cart-item-offer-price></span>
+                </div>
+                <div class="mt-1 hidden flex flex-wrap items-center gap-1.5 text-[12px] font-inter" data-cart-item-offer-meta>
+                    <span class="hidden line-through opacity-55" data-cart-item-offer-original></span>
+                    <span data-combo-offer-save class="hidden font-semibold" data-cart-item-offer-save></span>
+                </div>
+                <div class="mt-1.5 hidden w-fit" data-combo-offer-countdown data-combo-offer-countdown-mobile>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v2"/><circle cx="12" cy="14" r="7"/><path d="M12 11v3l2 1"/></svg>
+                    <span>Offer ends in:</span>
+                    <countdown-timer class="countdown-timer" compact data-cart-item-offer-countdown-timer></countdown-timer>
+                </div>
+            </div>
+            <div data-combo-offer-actions-desktop class="flex shrink-0 items-center gap-2">
+                <div class="hidden w-fit" data-combo-offer-countdown data-combo-offer-countdown-desktop>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 2v2"/><circle cx="12" cy="14" r="7"/><path d="M12 11v3l2 1"/></svg>
+                    <span>Offer ends in:</span>
+                    <countdown-timer class="countdown-timer" compact data-cart-item-offer-countdown-timer></countdown-timer>
+                </div>
+                <button type="button" data-cart-item-offer-add data-cart-item-offer-add-desktop class="h-10 shrink-0 rounded-md border border-border bg-[var(--products-bg,#1F1F1F)] px-3 text-[11px] font-inter font-bold uppercase tracking-wide text-foreground cursor-pointer">
+                    <span data-combo-offer-plus aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M5.25 1.5h1.5v9h-1.5z"/><path d="M1.5 5.25h9v1.5h-9z"/></svg></span>
+                    <span data-cart-item-offer-add-label></span>
+                </button>
+            </div>
+        </div>
+        <div class="mt-3 px-3 py-3" data-combo-offer-products-box>
+            <div class="swiper" data-combo-offer-products>
+                <div class="swiper-wrapper" data-cart-item-offer-products-wrapper></div>
+            </div>
+            <button type="button" data-combo-offer-products-prev aria-label="Previous products">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button type="button" data-combo-offer-products-next aria-label="Next products">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        <button type="button" data-cart-item-offer-add data-cart-item-offer-add-mobile class="h-10 rounded-md border border-border bg-[var(--products-bg,#1F1F1F)] px-3 text-[11px] font-inter font-bold uppercase tracking-wide text-foreground cursor-pointer">
+            <span data-combo-offer-plus aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M5.25 1.5h1.5v9h-1.5z"/><path d="M1.5 5.25h9v1.5h-9z"/></svg></span>
+            <span data-cart-item-offer-add-label></span>
+        </button>
+        <div class="mt-2 hidden text-[12px] font-inter opacity-70" data-cart-item-offer-pays></div>
+    </div>
+</template>
+
+<template id="cartItemOfferProductTemplate">
+    <div class="swiper-slide">
+        <div class="flex items-center">
+            <div class="flex shrink-0 items-center gap-2" data-cart-item-offer-product>
+                <span data-combo-offer-product-photo class="inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#D9D9D9]">
+                    <img data-cart-item-offer-product-image src="" alt="" class="hidden h-full w-full object-cover" loading="lazy" />
+                    <svg data-cart-item-offer-product-placeholder viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity:.35" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+                </span>
+                <div class="min-w-0 flex-1 flex flex-col gap-1.5 overflow-hidden">
+                    <span class="line-clamp-2 break-words text-[11px] leading-[1.25] font-inter font-normal" data-cart-item-offer-product-name>
+                        <span class="hidden font-semibold" data-cart-item-offer-product-prefix>In cart: </span>
+                        <span data-cart-item-offer-product-title></span>
+                    </span>
+                    <span class="text-[12px] font-inter font-semibold leading-none">
+                        <span class="mr-1.5 hidden font-normal opacity-50 line-through" data-cart-item-offer-product-compare></span>
+                        <span data-cart-item-offer-product-price></span>
+                    </span>
+                </div>
+            </div>
+            <span class="text-[18px] font-ibm-plex-sans font-medium leading-none" data-cart-item-offer-product-plus aria-hidden="true">+</span>
+        </div>
+    </div>
+</template>
+
+<link rel="stylesheet" href="/public/js/swiper-bundle.min.css" />
+<script src="/public/js/swiper-bundle.min.js"></script>

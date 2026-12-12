@@ -1,0 +1,251 @@
+<!-- Hero Carousel (Splide) -->
+<%
+    const carouselId = 'hero-carousal-' + (block.id || 'block');
+
+    const rawSlides = Array.isArray(block.data.slides) ? block.data.slides : [];
+    const slides = rawSlides.length > 0
+        ? rawSlides
+        : [{
+            headline: 'Premium Urban Fashion. Style That Sparks Confidence.',
+            description: 'Curated styles for every occasion – from streetwear to formals, crafted for comfort and confidence.',
+            buttonText: 'Shop Now',
+            imageId: null,
+            buttonAction: null,
+        }];
+
+    const carouselHeight = 'h-[500px] md:h-[590px] lg:h-[670px]';
+    const showButton = block.data.showButton !== false;
+%>
+<style>
+    .hero-carousal-headline {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+        line-clamp: 4;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        word-break: break-word;
+        padding-bottom: 0.12em;
+    }
+</style>
+<section class="relative w-full <%= carouselHeight %> overflow-hidden bg-background">
+    <div
+        id="<%= carouselId %>"
+        class="splide hero-carousal-splide <%= carouselHeight %> w-full"
+        data-hero-carousal
+        data-slides-count="<%= slides.length %>"
+        aria-roledescription="carousel"
+        aria-label="Hero carousel"
+    >
+        <div class="splide__track h-full">
+            <ul class="splide__list h-full">
+                <% slides.forEach(function(slide, slideIndex) { %>
+                    <%
+                        const headline = (slide.headline || '').trim();
+                        const description = (slide.description || '').trim();
+                        const headlineTitle = (typeof headline === 'string' ? headline.replace(/"/g, '&quot;') : headline);
+                        const descriptionTitle = (typeof description === 'string' ? description.replace(/"/g, '&quot;') : description);
+                        const buttonText = (slide.buttonText || '').trim();
+                        const buttonTextTitle = (typeof buttonText === 'string' ? buttonText.replace(/"/g, '&quot;') : buttonText);
+                        const buttonHref = resolveButtonHref(slide.buttonAction);
+                        const hasButtonLink = slide.buttonAction && slide.buttonAction.type && slide.buttonAction.type !== 'no-link' && buttonHref && buttonHref !== '#';
+                        const openInNewTab = hasButtonLink && (slide.buttonAction.type === 'external' || slide.buttonAction.type === 'link') && slide.buttonAction.openInNewTab !== false;
+                        const showSlideButton = showButton && headline && buttonText && hasButtonLink;
+                        const isSlideClickable = showButton && hasButtonLink && !showSlideButton;
+                        const slideAriaLabel = headline || buttonText || description || 'View slide';
+                        const videoRender = slide.videoRender || null;
+                        const imageSrcs = slide.imageSrcs || null;
+
+                        const headlineFontFamily = getTemplatedValue(slide.headline_fontFamily);
+                        const descriptionFontFamily = getTemplatedValue(slide.description_fontFamily);
+                        const headlineFontColor = getTemplatedValue(slide.headline_fontColor);
+                        const descriptionFontColor = getTemplatedValue(slide.description_fontColor);
+                        let headlineDropShadow = getTemplatedValue(slide.headline_dropShadow);
+                        let descriptionDropShadow = getTemplatedValue(slide.description_dropShadow);
+
+                        const slideAlignment = getTemplatedValue(slide.alignment) || 'center';
+                        const contentAlignClass =
+                            slideAlignment === 'left'
+                                ? 'items-start text-left'
+                                : slideAlignment === 'right'
+                                  ? 'items-end text-right'
+                                  : 'items-center text-center';
+                        const flexJustifyClass =
+                            slideAlignment === 'left'
+                                ? 'justify-start'
+                                : slideAlignment === 'right'
+                                  ? 'justify-end'
+                                  : 'justify-center';
+                        const contentContainerClass =
+                            slideAlignment === 'left'
+                                ? 'mr-auto w-full max-w-[52rem]'
+                                : slideAlignment === 'right'
+                                  ? 'ml-auto w-full max-w-[52rem]'
+                                  : 'mx-auto w-full max-w-[52rem]';
+                        const contentWrapperPaddingClass =
+                            slideAlignment === 'left'
+                                ? 'pl-6 pr-6 sm:px-6 md:pl-20 md:pr-8 lg:pl-[8rem] lg:pr-20 xl:pl-[12.5rem]'
+                                : slideAlignment === 'right'
+                                  ? 'pr-6 pl-6 sm:px-6 md:pr-20 md:pl-8 lg:pr-[8rem] lg:pl-20 xl:pr-[12.5rem]'
+                                  : 'px-4 sm:px-6 md:px-8';
+
+                        if (headlineDropShadow === 'on') {
+                            headlineDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3); !important';
+                        }
+
+                        if (descriptionDropShadow === 'on') {
+                            descriptionDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3); !important';
+                        }
+
+                        let headlineStyle = {};
+                        let descriptionStyle = {};
+
+                        if (headlineFontFamily) {
+                            headlineStyle.fontFamily = headlineFontFamily;
+                        }
+                        if (descriptionFontFamily) {
+                            descriptionStyle.fontFamily = descriptionFontFamily;
+                        }
+                        if (headlineFontColor) {
+                            headlineStyle.color = headlineFontColor;
+                        }
+                        if (descriptionFontColor) {
+                            descriptionStyle.color = descriptionFontColor;
+                        }
+                        if (headlineDropShadow) {
+                            headlineStyle['text-shadow'] = headlineDropShadow;
+                        }
+                        if (descriptionDropShadow) {
+                            descriptionStyle['text-shadow'] = descriptionDropShadow;
+                        }
+
+                        const headlineStyleString = Object.entries(headlineStyle).map(([key, value]) => `${key}: ${value} !important`).join(';');
+                        const descriptionStyleString = Object.entries(descriptionStyle).map(([key, value]) => `${key}: ${value} !important`).join(';');
+
+                        const buttonShape = getTemplatedValue(slide.button_shape);
+                        const buttonFontColor = getTemplatedValue(slide.button_fontColor);
+                        const buttonBorder = getTemplatedValue(slide.button_border);
+                        const buttonBorderColor = getTemplatedValue(slide.button_borderColor);
+
+                        let buttonRadiusClass = 'rounded-full';
+                        if (buttonShape === 'rectangle') {
+                            buttonRadiusClass = 'rounded-none';
+                        } else if (buttonShape === 'rounded') {
+                            buttonRadiusClass = 'rounded-xl';
+                        }
+
+                        let buttonBorderClass = 'border border-white';
+                        if (buttonBorder === 'off') {
+                            buttonBorderClass = 'border-0';
+                        } else if (buttonBorderColor) {
+                            buttonBorderClass = 'border';
+                        }
+
+                        const buttonStyle = {};
+                        if (buttonFontColor) {
+                            buttonStyle.color = buttonFontColor;
+                        }
+                        if (buttonBorderColor && buttonBorder !== 'off') {
+                            buttonStyle['border-color'] = buttonBorderColor;
+                        }
+                        const buttonStyleString = Object.entries(buttonStyle)
+                            .map(([key, value]) => `${key}: ${value} !important`)
+                            .join(';');
+                        const buttonTextColorClass = buttonFontColor ? '' : 'text-white';
+                        const buttonClass = [
+                            'inline-flex w-max max-w-full min-w-0 items-center justify-center gap-1.5 overflow-hidden bg-transparent px-7 py-4 font-ibm-plex-sans text-[14px] md:text-[15px] lg:text-[16px] font-medium leading-none no-underline transition-[background-color,border-color,transform] duration-200 hover:border-white/90 hover:bg-white/10 active:scale-[0.98]',
+                            buttonRadiusClass,
+                            buttonBorderClass,
+                            buttonTextColorClass,
+                        ].filter(Boolean).join(' ');
+                    %>
+                    <li class="splide__slide relative h-full">
+                        <% if (isSlideClickable) { %>
+                        <a
+                            href="<%= buttonHref %>"
+                            class="group relative block h-full cursor-pointer overflow-hidden no-underline text-inherit"
+                            aria-label="<%= slideAriaLabel %>"
+                            <% if (openInNewTab) { %>target="_blank" rel="noopener noreferrer"<% } %>
+                        >
+                        <% } else { %>
+                        <div class="relative h-full">
+                        <% } %>
+                        <div class="absolute inset-0 z-0">
+                            <% if (videoRender) { %>
+                                <%- renderMutedSiteVideo({
+                                    video: videoRender,
+                                    className: 'block h-full w-full object-cover object-center' + (isSlideClickable ? ' transition-transform duration-700 ease-out group-hover:scale-105' : '')
+                                }) %>
+                            <% } else if (imageSrcs && (imageSrcs.lg || imageSrcs.md || imageSrcs.sm)) { %>
+                                <%- renderResponsiveImage({
+                                    srcs: imageSrcs,
+                                    alt: '',
+                                    className: 'block h-full w-full object-cover object-center' + (isSlideClickable ? ' transition-transform duration-700 ease-out group-hover:scale-105' : ''),
+                                    loading: slideIndex === 0 ? 'eager' : 'lazy'
+                                }) %>
+                            <% } else { %>
+                                <div
+                                    class="h-full w-full bg-surface"
+                                    style="background: linear-gradient(180deg, var(--background) 0%, var(--surface) 100%);"
+                                    aria-hidden="true"
+                                ></div>
+                            <% } %>
+                            <% if (headline || description) { %>
+                            <div class="pointer-events-none absolute inset-0 bg-black/40" aria-hidden="true"></div>
+                            <% } %>
+                        </div>
+
+                        <div class="relative z-10 flex h-full items-center <%= flexJustifyClass %> <%= contentWrapperPaddingClass %> pb-12 pt-8 md:pb-14<%= isSlideClickable ? ' pointer-events-none' : '' %>">
+                            <div class="<%= contentContainerClass %> flex flex-col <%= contentAlignClass %> gap-3 md:gap-4">
+                                <% if (headline) { %>
+                                <h1 class="hero-carousal-headline m-0 w-full max-w-[50rem] font-urbanist text-[37px] md:text-[50px] lg:text-[68px] font-semibold leading-[1.15] tracking-tight text-foreground" title="<%= headlineTitle %>"<% if (headlineStyleString) { %> style="<%= headlineStyleString %>"<% } %>>
+                                    <%= headline %>
+                                </h1>
+                                <% } %>
+                                <% if (description) { %>
+                                    <p class="m-0 mt-2 line-clamp-4 max-w-[46rem] md:max-w-[34rem] font-ibm-plex-sans text-[15px] md:text-[17px] font-normal leading-relaxed text-white/90" title="<%= descriptionTitle %>"<% if (descriptionStyleString) { %> style="<%= descriptionStyleString %>"<% } %>>
+                                        <%= description %>
+                                    </p>
+                                <% } %>
+                                <% if (showSlideButton) { %>
+                                    <div class="mt-5 w-full max-w-[50rem]">
+                                    <a
+                                        href="<%= buttonHref %>"
+                                        class="<%= buttonClass %>"
+                                        <% if (buttonStyleString) { %>style="<%= buttonStyleString %>"<% } %>
+                                        <% if (openInNewTab) { %>target="_blank" rel="noopener noreferrer"<% } %>
+                                    >
+                                        <span class="min-w-0 truncate" title="<%= buttonTextTitle %>"><%= buttonText %></span>
+                                        <svg
+                                            class="shrink-0"
+                                            width="16"
+                                            height="16"
+                                            viewBox="0 0 16 16"
+                                            fill="none"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            aria-hidden="true"
+                                        >
+                                            <path
+                                                d="M6 4L10 8L6 12"
+                                                stroke="currentColor"
+                                                stroke-width="1.5"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                            />
+                                        </svg>
+                                    </a>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                        <% if (isSlideClickable) { %>
+                        </a>
+                        <% } else { %>
+                        </div>
+                        <% } %>
+                    </li>
+                <% }); %>
+            </ul>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Xpress Site</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            padding: 24px 30px 16px;
+            text-align: left;
+        }
+        .header-logo-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header-logo {
+            height: 32px;
+            width: auto;
+            display: block;
+        }
+        .header-brand {
+            font-size: 18px;
+            font-weight: 600;
+            color: #000;
+            margin: 0;
+        }
+        .header-divider {
+            border: none;
+            border-top: 1px dotted #d1d5db;
+            margin: 16px 0 0;
+        }
+        .dance-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            vertical-align: top;
+        }
+        .content {
+            padding: 32px 30px 40px;
+        }
+        .headline {
+            font-size: 24px;
+            font-weight: 700;
+            color: #111;
+            margin: 0 0 16px;
+            text-align: center;
+        }
+        .message {
+            font-size: 16px;
+            color: #495057;
+            margin: 0 0 24px;
+            text-align: center;
+            line-height: 1.6;
+        }
+        .url-box {
+            border: 1px dashed #d1d5db;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 0 0 20px;
+            text-align: center;
+            background-color: #fafafa;
+        }
+        .url-box span {
+            font-size: 15px;
+            color: #374151;
+            font-weight: 500;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #000;
+            color: #fff !important;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            text-align: center;
+            margin: 0 0 32px;
+        }
+        .cta-wrap {
+            text-align: center;
+        }
+        .next-steps {
+            background-color: #f3f4f6;
+            border-radius: 10px;
+            padding: 24px 24px 20px;
+            margin: 0 0 32px;
+        }
+        .next-steps-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #111;
+            margin: 0 0 16px;
+            text-align: center;
+        }
+        .next-steps-list {
+            margin: 0;
+            padding-left: 20px;
+            color: #495057;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        .next-steps-list li {
+            margin-bottom: 10px;
+        }
+        .next-steps-list strong {
+            color: #111;
+        }
+        .footer {
+            text-align: center;
+            padding: 0 0 8px;
+            font-size: 15px;
+            color: #6b7280;
+        }
+        .footer-line {
+            margin: 0 0 8px;
+        }
+        .footer-sign {
+            margin: 0;
+            font-style: normal;
+        }
+        .footer-copyright {
+            border-top: 1px dashed #d1d5db;
+            padding: 24px 30px;
+            text-align: center;
+        }
+        .footer-copyright-text {
+            font-size: 14px;
+            color: #6b7280;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-logo-row">
+                <img src="https://xpress-email-assets.s3.ap-south-1.amazonaws.com/xpress-logo.png" alt="Xpress" class="header-logo" width="40" height="32" />
+            </div>
+            <hr class="header-divider" />
+        </div>
+        <img src="https://xpress-email-assets.s3.ap-south-1.amazonaws.com/dance.png" alt="Celebration" class="dance-image" width="600" height="auto" />
+        <div class="content">
+            <h1 class="headline">Hurray! Your site is live</h1>
+            <p class="message">
+                Amazing step as a seller! Your website is officially live. Right now, your online store is ready to be shaped into something customers can trust and buy from.
+            </p>
+            <div class="url-box">
+                <span>{{siteDisplayUrl}}</span>
+            </div>
+            <div class="cta-wrap">
+                <a href="{{siteUrl}}" class="cta-button">Visit Your Site</a>
+            </div>
+            <div class="next-steps">
+                <p class="next-steps-title">Next steps:</p>
+                <ul class="next-steps-list">
+                    <li><strong>Upload Logo:</strong> Add your brand logo and details from Design tab</li>
+                    <li><strong>List your products:</strong> Add all your products easily from Products tab</li>
+                    <li><strong>Payment Collection:</strong> Setup how you want to collect payments from Settings &gt; Payment Methods</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer">
+            <p class="footer-line">We're excited to see what you build.</p>
+            <p class="footer-sign">— Team Xpress</p>
+        </div>
+        <div class="footer-copyright">
+            <p class="footer-copyright-text">© 2026 Xpress Site. All Rights Reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

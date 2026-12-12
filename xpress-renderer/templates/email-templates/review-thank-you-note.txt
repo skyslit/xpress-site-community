@@ -1,0 +1,7 @@
+Hi <%= customerName %>,
+
+Thank you for sharing your feedback for our product "<%= productName %>". Your feedback is valuable for us to improve our services. If you want to share more feedback or register any complaints, please reply back to this email.
+
+Thank you.
+
+<%= businessName %>

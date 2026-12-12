@@ -1,0 +1,1 @@
+static files goes here will be accesible at /public/templates/<template-id>/static/<file-name>

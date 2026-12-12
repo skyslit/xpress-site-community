@@ -1,0 +1,124 @@
+<!-- Focused Testimonial (Splide, Dark) -->
+<%
+    const carouselId = 'focused-testimonial-' + (block.id || 'block');
+    const rawTestimonials = Array.isArray(block.data.testimonials) ? block.data.testimonials : [];
+    const testimonials = rawTestimonials.length > 0
+        ? rawTestimonials
+        : [{
+            quote: 'From wearables to wireless audio and ambient lighting, the curation hits that sweet spot of innovation + everyday utility. It looks great and saves time.',
+            attribution: "Tech Buyer's Guide, 2025",
+            rating: 5,
+        }];
+%>
+<section class="bg-background py-14 md:py-16 lg:py-20">
+    <div class="mx-auto max-w-[1600px] px-4 md:px-8 lg:px-12">
+        <div
+            id="<%= carouselId %>"
+            class="splide focused-testimonial-splide mx-auto max-w-5xl text-foreground"
+            data-focused-testimonial
+            data-focused-testimonial-theme="dark"
+            data-slides-count="<%= testimonials.length %>"
+            aria-roledescription="carousel"
+            aria-label="Customer testimonials"
+        >
+            <div class="splide__track">
+                <ul class="splide__list">
+                    <% testimonials.forEach(function(item, slideIndex) { %>
+                        <%
+                            const quote = item.quote || '';
+                            const attribution = item.attribution || '';
+                            const rawRating = parseFloat(item.rating);
+                            const rating = Math.min(5, Math.max(0.5, Math.round((isNaN(rawRating) ? 5 : rawRating) * 2) / 2));
+                            const fullStars = Math.floor(rating);
+                            const hasHalfStar = rating % 1 !== 0;
+                            const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+
+                            const quoteFontFamily = getTemplatedValue(item.quote_fontFamily);
+                            const quoteFontColor = getTemplatedValue(item.quote_fontColor);
+                            let quoteDropShadow = getTemplatedValue(item.quote_dropShadow);
+                            const attributionFontFamily = getTemplatedValue(item.attribution_fontFamily);
+                            const attributionFontColor = getTemplatedValue(item.attribution_fontColor);
+                            let attributionDropShadow = getTemplatedValue(item.attribution_dropShadow);
+
+                            if (quoteDropShadow === 'on') {
+                                quoteDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+                            }
+                            if (attributionDropShadow === 'on') {
+                                attributionDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+                            }
+
+                            const quoteStyle = {};
+                            const attributionStyle = {};
+
+                            if (quoteFontFamily) quoteStyle.fontFamily = quoteFontFamily;
+                            if (quoteFontColor) quoteStyle.color = quoteFontColor;
+                            if (quoteDropShadow) quoteStyle['text-shadow'] = quoteDropShadow;
+                            if (attributionFontFamily) attributionStyle.fontFamily = attributionFontFamily;
+                            if (attributionFontColor) attributionStyle.color = attributionFontColor;
+                            if (attributionDropShadow) attributionStyle['text-shadow'] = attributionDropShadow;
+
+                            const quoteStyleString = Object.entries(quoteStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+                            const attributionStyleString = Object.entries(attributionStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+                            const quoteTitle = (typeof quote === 'string' ? quote.replace(/"/g, '&quot;') : quote);
+                            const attributionTitle = (typeof attribution === 'string' ? attribution.replace(/"/g, '&quot;') : attribution);
+                        %>
+                        <li class="splide__slide">
+                            <div class="flex w-full flex-col items-center px-2 text-center">
+                                <%
+                                    const starPath = 'M12 2.25 14.63 8.79 21.75 9.14 16.19 13.59 17.82 20.61 12 17.02 6.18 20.61 7.81 13.59 2.25 9.14 9.37 8.79 12 2.25Z';
+                                    const halfClipId = carouselId + '-half-' + slideIndex;
+                                %>
+                                <div
+                                    class="focused-testimonial-stars"
+                                    aria-label="<%= rating %> out of 5 stars"
+                                >
+                                    <% for (let star = 0; star < fullStars; star++) { %>
+                                        <svg class="focused-testimonial-star" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="<%= starPath %>" />
+                                        </svg>
+                                    <% } %>
+                                    <% if (hasHalfStar) { %>
+                                        <svg class="focused-testimonial-star" viewBox="0 0 24 24" aria-hidden="true">
+                                            <defs>
+                                                <clipPath id="<%= halfClipId %>">
+                                                    <rect x="0" y="0" width="12" height="24" />
+                                                </clipPath>
+                                            </defs>
+                                            <path d="<%= starPath %>" opacity="0.35" />
+                                            <path d="<%= starPath %>" clip-path="url(#<%= halfClipId %>)" />
+                                        </svg>
+                                    <% } %>
+                                    <% for (let star = 0; star < emptyStars; star++) { %>
+                                        <svg class="focused-testimonial-star focused-testimonial-star--empty" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="<%= starPath %>" />
+                                        </svg>
+                                    <% } %>
+                                </div>
+                                <% if (quote) { %>
+                                    <blockquote class="focused-testimonial-quote">
+                                        <p
+                                            class="focused-testimonial-quote-text m-0 w-full min-w-0 line-clamp-6 font-inter text-[23px] font-semibold leading-[1.15] tracking-[-0.05em] text-foreground md:text-[32px] lg:text-[43px]"
+                                            title="<%= quoteTitle %>"
+                                            <% if (quoteStyleString) { %>style="<%= quoteStyleString %>"<% } %>
+                                        >
+                                            <%= quote %>
+                                        </p>
+                                    </blockquote>
+                                <% } %>
+                                <% if (attribution) { %>
+                                    <p
+                                        class="mt-6 w-full min-w-0 max-w-full truncate font-ibm-plex-sans text-[14px] font-normal italic text-muted-foreground sm:text-[15px] lg:text-[18px]"
+                                        title="<%= attributionTitle %>"
+                                        <% if (attributionStyleString) { %>style="<%= attributionStyleString %>"<% } %>
+                                    >
+                                        — <%= attribution %>
+                                    </p>
+                                <% } %>
+                            </div>
+                        </li>
+                    <% }) %>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,166 @@
+/* 
+ * Component-level feedback states
+ * 
+ * The cart functionality automatically adds data attributes for component-level feedback:
+ * - data-loading: Set when an action is in progress
+ * - data-success: Set when an action completes successfully
+ * - data-failed: Set when an action fails
+ * 
+ * These attributes are added to:
+ * - Add to cart buttons ([data-add-to-cart])
+ * - Buy now buttons ([data-buy-now])
+ * - Product containers ([data-product-container])
+ * - Cart items ([data-cart-item])
+ * - Quantity buttons ([data-quantity-increase], [data-quantity-decrease])
+ * - Remove item buttons ([data-remove-cart-item])
+ * 
+ * Example usage:
+ */
+
+/* Loading state - show spinner or disable interactions */
+[data-add-to-cart][data-loading],
+[data-buy-now][data-loading],
+[data-product-container][data-loading],
+[data-cart-item][data-loading] {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+[data-buy-now] [data-buy-now-loading] {
+    display: none;
+}
+[data-buy-now][data-loading="true"] [data-buy-now-default] {
+    display: none;
+}
+[data-buy-now][data-loading="true"] [data-buy-now-loading] {
+    display: inline-flex;
+}
+
+[data-quantity-increase][data-loading],
+[data-quantity-decrease][data-loading] {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+[data-remove-cart-item][data-loading] {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Success state - show success indicator */
+[data-add-to-cart][data-success],
+[data-product-container][data-success] {
+    /* Add your success styling here */
+    /* Example: border-color: var(--success); */
+}
+
+[data-cart-item][data-success] {
+    /* Add your success styling here */
+    /* Example: background-color: var(--success); opacity: 0.1; */
+}
+
+[data-quantity-increase][data-success],
+[data-quantity-decrease][data-success] {
+    /* Add your success styling here */
+    /* Example: background-color: var(--success); opacity: 0.2; */
+}
+
+/* Failed state - show error indicator */
+[data-add-to-cart][data-failed],
+[data-product-container][data-failed] {
+    /* Add your error styling here */
+    /* Example: border-color: var(--destructive); */
+}
+
+[data-cart-item][data-failed] {
+    /* Add your error styling here */
+    /* Example: background-color: var(--destructive); opacity: 0.1; */
+}
+
+[data-quantity-increase][data-failed],
+[data-quantity-decrease][data-failed],
+[data-remove-cart-item][data-failed] {
+    /* Add your error styling here */
+    /* Example: background-color: var(--destructive); opacity: 0.2; */
+}
+
+/* Example: Add spinner icon to loading buttons */
+[data-quantity-increase][data-loading] i,
+[data-quantity-decrease][data-loading] i {
+    display: none;
+}
+
+[data-quantity-increase][data-loading]::before,
+[data-quantity-decrease][data-loading]::before {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 
+ * Products Listing Page States
+ * 
+ * The products listing functionality automatically adds data attributes:
+ * - data-loading: Set when products are being loaded
+ * 
+ * These attributes are added to:
+ * - Products listing container ([data-products-listing])
+ * - Apply filters button ([data-apply-filters])
+ * - Sort select ([data-sort-select])
+ * - Load more section ([data-load-more])
+ * 
+ * Example usage:
+ */
+
+[data-products-listing][data-loading] {
+    opacity: 0.7;
+}
+
+[data-apply-filters][data-loading],
+[data-sort-select][data-loading] {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+[data-load-more][data-loading] {
+    opacity: 0.6;
+}
+
+input[type="text"][data-coupon-code-input] {
+    font-size: 14px !important;
+}
+
+[data-cart-page] [data-cart-page-header-divider] {
+    margin-top: 1.5rem;
+}
+
+@media (max-width: 639px) {
+    [data-cart-page] [data-cart-page-header-divider] {
+        margin-top: 1rem;
+    }
+}
+
+[data-coupon-apply-button]:hover:not(:disabled):not([data-loading="true"]),
+[data-save-edit-customisation]:hover:not(:disabled):not([data-loading="true"]) {
+    background-color: rgb(var(--primary-rgb, 43 162 111) / 0.12) !important;
+}
+
+@media (max-width: 639px) {
+    [data-cart-item-name] {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        overflow: hidden;
+        white-space: normal;
+    }
+}

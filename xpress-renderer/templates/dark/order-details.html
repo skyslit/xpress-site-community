@@ -1,0 +1,717 @@
+<% 
+    const order = page.order || null;
+    const siteId = order?.siteId || '';
+    
+    // Format dates using native Date with IST timezone
+    const formatDate = (dateString) => {
+        if (!dateString) return 'N/A';
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-IN', { 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric',
+            timeZone: 'Asia/Kolkata'
+        });
+    };
+    const formatTime = (dateString) => {
+        if (!dateString) return 'N/A';
+        const date = new Date(dateString);
+        return date.toLocaleTimeString('en-IN', { 
+            hour: '2-digit', 
+            minute: '2-digit',
+            timeZone: 'Asia/Kolkata'
+        });
+    };
+    const formatDateTime = (dateString) => {
+        if (!dateString) return null;
+        const date = new Date(dateString);
+        return date.toLocaleString('en-US', {
+            month: '2-digit',
+            day: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true,
+            timeZone: 'Asia/Kolkata'
+        });
+    };
+
+    /** Line total from order snapshot (`price` / `finalPriceAfterTax` already include quantity and tax). */
+    const formatOrderItemLineTotal = (item) => {
+        const raw = item?.finalPriceAfterTax ?? item?.price ?? 0;
+        const n = Number(raw);
+        return (Number.isFinite(n) ? n : 0).toFixed(2);
+    };
+    
+    // Get order status and payment status
+    const orderStatus = order?.status || 'placed';
+    const paymentStatus = order?.paymentStatus || 'pending';
+
+    const orderIdStr = order?._id && order._id.toString ? order._id.toString() : String(order?._id || '');
+    const orderEmail = order?.customerInfo?.email || '';
+    const orderPhone = order?.customerInfo?.phone || '';
+    const tradePolicies = page?.storeSettings?.tradePolicies || {};
+    const allowOrderCancellation = tradePolicies.allowOrderCancellation === true;
+    const cancellationRequested = order?.requestedCancellation === true;
+    const cancellationRequestedAtFormatted = formatDateTime(order?.cancellationRequestedAt);
+    const cancelledAtFormatted = formatDateTime(order?.cancelledAt);
+    const canShowCancelButton =
+        allowOrderCancellation &&
+        orderStatus !== 'delivered' &&
+        orderStatus !== 'cancelled' &&
+        orderStatus !== 'refunded' &&
+        !cancellationRequested &&
+        !!(orderEmail || orderPhone);
+    
+    // Order status configuration (theme-specific)
+    const statusConfig = {
+        placed: { label: 'Order Placed', color: 'blue', bg: 'bg-blue-100', text: 'text-blue-800' },
+        confirmed: { label: 'Confirmed', color: 'green', bg: 'bg-green-100', text: 'text-green-800' },
+        shipped: { label: 'Shipped', color: 'purple', bg: 'bg-purple-100', text: 'text-purple-800' },
+        delivered: { label: 'Delivered', color: 'green', bg: 'bg-green-100', text: 'text-green-800' },
+        cancelled: { label: 'Cancelled', color: 'red', bg: 'bg-red-100', text: 'text-red-800' },
+        refunded: { label: 'Refunded', color: 'gray', bg: 'bg-gray-100', text: 'text-gray-800' }
+    };
+    
+    // Payment status configuration (theme-specific)
+    const paymentStatusConfig = {
+        pending: { label: 'Pending', color: 'yellow', bg: 'bg-yellow-100', text: 'text-yellow-800' },
+        partially_paid: { label: 'Partially Paid', color: 'blue', bg: 'bg-blue-100', text: 'text-blue-800' },
+        paid: { label: 'Paid', color: 'green', bg: 'bg-green-100', text: 'text-green-800' },
+        failed: { label: 'Failed', color: 'red', bg: 'bg-red-100', text: 'text-red-800' },
+        refunded: { label: 'Refunded', color: 'gray', bg: 'bg-gray-100', text: 'text-gray-800' }
+    };
+
+    const orderAmountDueNow = Number(order?.pricing?.amountDueNow ?? 0);
+    const orderPayOnDeliveryAmount = Number(order?.pricing?.payOnDeliveryAmount ?? 0);
+    const showOrderPaymentSplit =
+        (paymentStatus === 'pending' || paymentStatus === 'partially_paid') &&
+        (orderAmountDueNow > 0 || orderPayOnDeliveryAmount > 0);
+
+    const orderCoupons = Array.isArray(order?.coupons)
+        ? order.coupons.filter((c) => c && typeof c === 'object' && String(c.code ?? '').trim())
+        : [];
+    const orderDiscount = Number(order?.pricing?.discount ?? 0);
+    const formatOrderCouponDetail = (coupon) => {
+        const amount = Number(coupon?.discountAmount);
+        if (!Number.isFinite(amount)) return '';
+        if (coupon.discountType === 'percentage') return `${amount}% off`;
+        if (coupon.discountType === 'fixed') return `${currencySymbol}${amount.toFixed(2)} off`;
+        return '';
+    };
+    
+    // Order status header information (theme-specific)
+    const statusHeaderConfig = {
+        placed: { title: 'Order Placed', subtitle: 'Your order has been placed successfully' },
+        confirmed: { title: 'Order Confirmed', subtitle: 'We have confirmed your order and started processing' },
+        shipped: { title: 'Order Shipped', subtitle: 'Your order is on its way to you' },
+        delivered: { title: 'Order Delivered', subtitle: 'Your order has been delivered successfully' },
+        cancelled: { title: 'Order Cancelled', subtitle: 'Your order has been cancelled' },
+        refunded: { title: 'Order Refunded', subtitle: 'Your order has been refunded' }
+    };
+    
+    // Get configurations
+    const statusHeader = statusHeaderConfig[orderStatus] || statusHeaderConfig.placed;
+    const statusInfo = statusConfig[orderStatus] || statusConfig.placed;
+    const paymentStatusInfo = paymentStatusConfig[paymentStatus] || paymentStatusConfig.pending;
+    
+    // Order timeline steps (theme-specific) - short labels without "Order " prefix
+    const timelineSteps = [
+        {
+            id: 'placed',
+            label: 'Placed',
+            description: 'Your order has been placed successfully',
+            date: order?.orderDate,
+            completed: true
+        },
+        {
+            id: 'confirmed',
+            label: 'Confirmed',
+            description: 'We have confirmed your order and started processing',
+            date: order?.confirmedDate,
+            completed: orderStatus === 'confirmed' || orderStatus === 'shipped' || orderStatus === 'delivered'
+        },
+        {
+            id: 'shipped',
+            label: 'Shipped',
+            description: 'Your order is on its way to you',
+            date: order?.shippedDate,
+            completed: orderStatus === 'shipped' || orderStatus === 'delivered'
+        },
+        {
+            id: 'delivered',
+            label: 'Delivered',
+            description: 'Your order has been delivered',
+            date: order?.deliveredDate,
+            completed: orderStatus === 'delivered'
+        }
+    ];
+%>
+
+<% if (!order) { %>
+    <!-- Order Not Found -->
+    <section class="section-padding bg-background">
+        <div class="max-w-[1600px] mx-auto px-6 md:px-10 lg:px-12">
+            <div class="text-center py-12 sm:py-16 lg:py-20">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-surface rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
+                    <i class="fas fa-exclamation-triangle text-2xl sm:text-3xl text-muted"></i>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-foreground mb-2 sm:mb-3">Order Not Found</h2>
+                <p class="text-sm sm:text-base text-muted mb-4 sm:mb-6 px-4">The order you're looking for doesn't exist or has been removed.</p>
+                <a href="/products" class="inline-block bg-primary text-primary-foreground px-5 py-2.5 sm:px-6 sm:py-3 rounded-lg hover:bg-primary/80 transition-colors text-sm sm:text-base w-full sm:w-auto max-w-xs mx-auto">
+                    Continue Shopping
+                </a>
+            </div>
+        </div>
+    </section>
+<% } else { %>
+    <!-- Order Details - uniform with cart: section pt-6, header pt-4 -->
+    <section class="bg-background pt-6 pb-12">
+        <div class="max-w-[1600px] mx-auto px-6 md:px-10 lg:px-12">
+            <!-- Page Header - same as cart (pt-4 above title area) -->
+            <div class="mb-6 md:mb-8 pt-4">
+                <a href="/" class="inline-flex items-center text-muted hover:opacity-90 mb-4 font-ibm-plex-sans font-normal text-sm md:text-base">
+                    <i class="fas fa-chevron-left mr-2"></i>
+                    Back to Shopping
+                </a>
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                    <div class="flex-1 min-w-0">
+                        <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-[33px] font-bold lg:font-semibold text-foreground mb-2 tracking-tight font-ibm-plex-sans font-normal">Order Details</h1>
+                        <p class="text-sm sm:text-base text-muted font-ibm-plex-sans font-normal">Order ID: <span class="font-urbanist font-normal text-foreground"><%= order.orderNumber %></span></p>
+                    </div>
+                    <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+                        <% if (order && order.invoiceGenerated && page.pdfApiUrl) { %>
+                        <a href="<%= page.pdfApiUrl %>" data-invoice-pdf target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-border bg-surface font-ibm-plex-sans font-medium text-foreground px-4 py-2.5 sm:px-5 sm:py-3 rounded-[7px] hover:bg-surface-hover transition-colors text-sm sm:text-base whitespace-nowrap">
+                            <i class="fas fa-print text-sm"></i>
+                            Download Invoice
+                        </a>
+                        <% } %>
+                        <a href="/" class="bg-primary font-urbanist font-semibold text-primary-foreground px-4 py-2.5 sm:px-6 sm:py-3 rounded-[7px] hover:opacity-90 transition-opacity text-sm sm:text-base whitespace-nowrap">
+                            Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+                <!-- Main Content -->
+                <div class="lg:col-span-2 space-y-4 sm:space-y-6">
+                    <!-- Order Status Card - same label/badge style as Payment Status row -->
+                    <div class="bg-surface rounded-lg border border-border p-4 sm:p-6">
+                        <div class="flex flex-row items-center justify-between gap-2 mb-4">
+                            <span class="text-xs sm:text-sm font-ibm-plex-sans font-medium text-muted">Order Status</span>
+                            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-medium font-ibm-plex-sans <%= statusInfo.bg %> <%= statusInfo.text %> w-fit">
+                                <%= statusInfo.label %>
+                            </span>
+                        </div>
+                        <div class="flex flex-row items-center justify-between gap-2">
+                            <span class="text-xs sm:text-sm font-ibm-plex-sans font-medium text-muted">Payment Status</span>
+                            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-medium font-ibm-plex-sans <%= paymentStatusInfo.bg %> <%= paymentStatusInfo.text %> w-fit">
+                                <%= paymentStatusInfo.label %>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Order Timeline -->
+                    <div class="bg-surface rounded-lg border border-border p-4 sm:p-6">
+                        <!-- Status Header - "Order placed" 18px, IBM Plex medium; subtitle 14px on lg, regular -->
+                        <div class="flex items-start gap-4 mb-6">
+                            <% if (orderStatus === 'cancelled' || orderStatus === 'refunded') { %>
+                                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-red-600/20 text-red-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-box text-red-600 text-lg sm:text-xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h2 class="text-[18px] font-ibm-plex-sans font-medium text-red-600 mb-1"><%= statusHeader.title %></h2>
+                                    <p class="text-sm sm:text-base lg:text-[14px] font-ibm-plex-sans font-normal text-red-600"><%= statusHeader.subtitle %></p>
+                                </div>
+                            <% } else { %>
+                                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-green-600/20 text-green-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <% if (orderStatus === 'shipped') { %>
+                                        <i class="fas fa-truck text-green-600 text-lg sm:text-xl"></i>
+                                    <% } else if (orderStatus === 'delivered') { %>
+                                        <i class="fas fa-archive text-green-600 text-lg sm:text-xl"></i>
+                                    <% } else { %>
+                                        <i class="fas fa-box text-green-600 text-lg sm:text-xl"></i>
+                                    <% } %>
+                                </div>
+                                <div class="flex-1">
+                                    <h2 class="text-[18px] font-ibm-plex-sans font-medium text-foreground mb-1"><%= statusHeader.title %></h2>
+                                    <p class="text-sm sm:text-base lg:text-[14px] font-ibm-plex-sans font-normal text-muted"><%= statusHeader.subtitle %></p>
+                                </div>
+                            <% } %>
+                        </div>
+
+                        <!-- Timeline -->
+                        <div class="border-t border-border pt-6">
+                            <h3 class="text-base sm:text-lg font-semibold text-foreground mb-6 font-ibm-plex-sans">Order Timeline</h3>
+                            <div class="relative">
+                                <!-- Timeline Line -->
+                                <% if (orderStatus === 'cancelled' || orderStatus === 'refunded') { %>
+                                    <div class="absolute left-5 top-0 bottom-0 w-0.5 bg-destructive/30" style="height: calc(100% - 1.5rem);"></div>
+                                <% } else { %>
+                                    <div class="absolute left-5 top-0 bottom-0 w-0.5 bg-success/30" style="height: calc(100% - 1.5rem);"></div>
+                                <% } %>
+                                
+                                <!-- Timeline Steps -->
+                                <div class="space-y-6">
+                                    <% timelineSteps.forEach((step, index) => { %>
+                                        <div class="relative flex items-start gap-4">
+                                            <!-- Icon -->
+                                            <div class="relative z-10 flex-shrink-0">
+                                                <% if (step.completed) { %>
+                                                    <% if (orderStatus === 'cancelled' || orderStatus === 'refunded') { %>
+                                                        <div class="w-11 h-11 sm:w-12 sm:h-12 bg-red-600 text-white rounded-full flex items-center justify-center">
+                                                            <i class="fas fa-times text-white text-sm"></i>
+                                                        </div>
+                                                    <% } else { %>
+                                                        <div class="w-11 h-11 sm:w-12 sm:h-12 bg-green-600 text-white rounded-full flex items-center justify-center">
+                                                            <i class="fas fa-check text-white text-sm"></i>
+                                                        </div>
+                                                    <% } %>
+                                                <% } else { %>
+                                                    <div class="w-11 h-11 sm:w-12 sm:h-12 bg-surface-hover border-2 border-border rounded-full flex items-center justify-center">
+                                                        <% if (step.id === 'placed') { %>
+                                                            <i class="fas fa-shopping-cart text-gray-400 text-sm sm:text-base"></i>
+                                                        <% } else if (step.id === 'confirmed') { %>
+                                                            <i class="fas fa-check-circle text-gray-400 text-sm sm:text-base"></i>
+                                                        <% } else if (step.id === 'shipped') { %>
+                                                            <i class="fas fa-truck text-gray-400 text-sm sm:text-base"></i>
+                                                        <% } else if (step.id === 'delivered') { %>
+                                                            <i class="fas fa-archive text-gray-400 text-sm sm:text-base"></i>
+                                                        <% } else { %>
+                                                            <div class="w-4 h-4 sm:w-5 sm:h-5 bg-gray-400 rounded-full"></div>
+                                                        <% } %>
+                                                    </div>
+                                                <% } %>
+                                            </div>
+                                            
+                                            <!-- Content -->
+                                            <div class="flex-1 pt-1">
+                                                <% if (orderStatus === 'cancelled' || orderStatus === 'refunded') { %>
+                                                    <h4 class="text-[16px] font-semibold text-destructive mb-1 font-ibm-plex-sans"><%= step.label %></h4>
+                                                    <% if (step.completed) { %>
+                                                        <p class="text-sm sm:text-base text-destructive mb-2 font-ibm-plex-sans font-normal"><%= step.description %></p>
+                                                        <% const stepDateTime = formatDateTime(step.date); %>
+                                                        <% if (stepDateTime) { %>
+                                                            <p class="text-xs sm:text-sm text-destructive font-ibm-plex-sans font-normal"><%= stepDateTime %></p>
+                                                        <% } %>
+                                                    <% } else { %>
+                                                        <p class="text-sm sm:text-base text-muted mb-2 font-ibm-plex-sans font-normal"><%= step.description %></p>
+                                                    <% } %>
+                                                <% } else { %>
+                                                    <h4 class="text-[16px] font-semibold text-foreground mb-1 font-ibm-plex-sans"><%= step.label %></h4>
+                                                    <% if (step.completed) { %>
+                                                        <p class="text-sm sm:text-base text-success mb-2 font-ibm-plex-sans font-normal"><%= step.description %></p>
+                                                        <% const stepDateTime = formatDateTime(step.date); %>
+                                                        <% if (stepDateTime) { %>
+                                                            <p class="text-xs sm:text-sm text-muted font-ibm-plex-sans font-normal"><%= stepDateTime %></p>
+                                                        <% } %>
+                                                    <% } else { %>
+                                                        <p class="text-sm sm:text-base text-muted mb-2 font-ibm-plex-sans font-normal"><%= step.description %></p>
+                                                    <% } %>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                                    <% }); %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Items -->
+                    <div class="bg-surface rounded-lg border border-border p-4 sm:p-6">
+                        <h3 class="text-base sm:text-lg font-ibm-plex-sans font-semibold text-foreground mb-4 sm:mb-6">Order Items</h3>
+                        <div class="-mx-4 sm:-mx-6">
+                            <% order.items.forEach(item => { %>
+                                <div class="flex gap-3 sm:gap-4 px-4 sm:px-6 border-b border-border mt-4 sm:mt-5 first:mt-0 last:border-0" style="padding-bottom: 0.5rem;">
+                                    <% const itemImageUrl = (item.image && siteId) ? getAssetUrl(siteId, item.image) : null; %>
+                                    <% if (itemImageUrl) { %>
+                                        <img src="<%= itemImageUrl %>" alt="<%= item.name %>" class="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 object-cover rounded-lg border border-border" />
+                                    <% } else { %>
+                                        <div class="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 bg-surface-hover rounded-lg flex items-center justify-center">
+                                            <i class="fas fa-image text-muted text-lg sm:text-xl"></i>
+                                        </div>
+                                    <% } %>
+                                    <div class="flex-1 min-w-0 flex flex-col justify-between">
+                                        <div>
+                                            <div class="flex items-center gap-2 flex-wrap mb-1.5">
+                                                <h4 class="font-semibold text-sm sm:text-base text-foreground break-words leading-tight"><%= item.name %></h4>
+                                                <% if (item.isDigital) { %>
+                                                    <span class="bg-[#2563EB] text-white text-[10px] px-2 py-0.5 font-semibold uppercase tracking-wide font-ibm-plex-sans">DIGITAL</span>
+                                                <% } %>
+                                            </div>
+                                            <% const appliedOffer = (order.offersApplied || []).find(entry => entry && entry.id === item.appliedOfferId); %>
+                                            <% const appliedOfferName = (appliedOffer && appliedOffer.name) || item.offerLabel; %>
+                                            <% if (appliedOfferName) { %>
+                                                <p class="text-[12px] font-inter font-medium text-[#F87171] mb-1 break-words">Offer applied: <%= appliedOffer && appliedOffer.type === 'combo' ? '(Combo) ' : '' %><%= appliedOfferName %></p>
+                                            <% } %>
+                                            <% 
+                                                const itemExtrasEntries = item.extras
+                                                    ? Object.entries(item.extras).filter(([key]) => key !== 'optionSlug' && key !== 'customisation')
+                                                    : [];
+                                                const itemVariantLabel = (item.extras?.optionTitle && String(item.extras.optionTitle).trim())
+                                                    || (itemExtrasEntries.length
+                                                        ? itemExtrasEntries.map(([k, v]) => `${k}: ${v}`).join(' · ')
+                                                        : '');
+                                                const itemOptionTitleForDownload = (item.extras?.optionTitle && String(item.extras.optionTitle).trim())
+                                                    || (itemExtrasEntries[0] ? String(itemExtrasEntries[0][1]) : '');
+                                            %>
+                                            <% if (itemVariantLabel) { %>
+                                                <p class="text-xs sm:text-sm text-muted mb-2 break-words font-ibm-plex-sans font-normal"><%= itemVariantLabel %></p>
+                                            <% } %>
+                                            <% if (item.extras?.customisation && String(item.extras.customisation).trim()) { %>
+                                                <p class="text-xs sm:text-sm text-muted mb-2 break-words font-ibm-plex-sans font-normal">Customisation: <%= String(item.extras.customisation).trim() %></p>
+                                            <% } %>
+                                        </div>
+                                        <div class="flex items-center justify-between mt-2 sm:mt-3 pt-2 sm:pt-0">
+                                            <span class="text-xs sm:text-sm text-muted font-ibm-plex-sans">Qty: <%= item.quantity %></span>
+                                            <span class="font-semibold text-sm sm:text-base text-foreground font-urbanist"><%= currencySymbol %><%= formatOrderItemLineTotal(item) %></span>
+                                        </div>
+                                        <% if (item.isDigital) { %>
+                                            <button
+                                                type="button"
+                                                data-digital-download
+                                                data-order-id="<%= orderIdStr %>"
+                                                data-product-id="<%= item.productId %>"
+                                                data-option-slug="<%= item.extras?.optionSlug || '' %>"
+                                                data-product-name="<%= item.name %>"
+                                                data-option-title="<%= itemOptionTitleForDownload %>"
+                                                class="mt-2 inline-flex items-center gap-2 border border-border bg-surface font-ibm-plex-sans font-medium text-foreground px-4 py-2 rounded-[7px] hover:bg-surface-hover transition-colors text-xs sm:text-sm w-fit"
+                                            >
+                                                <i class="fas fa-download text-[11px]"></i>
+                                                Download
+                                            </button>
+                                        <% } %>
+                                    </div>
+                                </div>
+                            <% }); %>
+                        </div>
+                    </div>
+
+                    <% if (order.customerNote && String(order.customerNote).trim()) { %>
+                    <!-- Order Instructions -->
+                    <div class="bg-surface rounded-lg border border-border p-4 sm:p-6">
+                        <h3 class="text-base sm:text-lg font-ibm-plex-sans font-semibold text-foreground mb-3 sm:mb-4">Order Instructions</h3>
+                        <p class="text-sm sm:text-base text-muted font-ibm-plex-sans italic whitespace-pre-wrap break-words leading-relaxed">"<%= String(order.customerNote).trim() %>"</p>
+                    </div>
+                    <% } %>
+
+                    <!-- Delivery Address -->
+                    <div class="bg-surface rounded-lg border border-border p-4 sm:p-6">
+                        <h3 class="text-base sm:text-lg font-ibm-plex-sans font-semibold text-foreground mb-4">Delivery Address</h3>
+                        <div class="text-sm sm:text-base text-muted space-y-1">
+                            <p class="font-medium font-ibm-plex-sans text-foreground mb-1 break-words"><%= order.deliveryAddress.name %></p>
+                            <p class="break-words"><%= order.deliveryAddress.address %></p>
+                            <p class="font-ibm-plex-sans font-normal text-muted break-words"><%= order.deliveryAddress.city %>, <%= order.deliveryAddress.state %></p>
+                            <p class="font-ibm-plex-sans font-normal text-muted break-words"><%= order.deliveryAddress.country %> - <%= order.deliveryAddress.pinCode %></p>
+                            <p class="mt-2 font-ibm-plex-sans font-normal text-muted">Phone: <%= order.deliveryAddress.phone %></p>
+                        </div>
+                    </div>
+
+                    <script type="application/json" data-order-page-state><%- JSON.stringify({
+                        status: orderStatus,
+                        requestedCancellation: !!cancellationRequested,
+                        cancellationReason: order.cancellationReason || null,
+                        cancellationRequestedAt: order.cancellationRequestedAt || null,
+                        cancelledAt: order.cancelledAt || null
+                    }) %></script>
+
+                    <% if (cancellationRequested && orderStatus !== 'cancelled') { %>
+                    <div
+                        class="bg-amber-950/30 rounded-lg border border-amber-700/40 p-4 sm:p-6"
+                        data-order-cancellation-status="requested"
+                    >
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-full bg-amber-900/50 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-amber-400 text-sm"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="text-base font-ibm-plex-sans font-semibold text-amber-200 mb-1">
+                                    Cancellation requested
+                                </h3>
+                                <p class="text-sm font-ibm-plex-sans text-amber-300/90 leading-relaxed">
+                                    Your cancellation request is pending review by the store.
+                                    <% if (order.cancellationReason) { %>
+                                        Reason: <%= order.cancellationReason %>
+                                    <% } %>
+                                </p>
+                                <% if (cancellationRequestedAtFormatted) { %>
+                                    <p class="text-xs font-ibm-plex-sans text-amber-400/80 mt-2">
+                                        Requested on <%= cancellationRequestedAtFormatted %>
+                                    </p>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                    <% } %>
+
+                    <% if (orderStatus === 'cancelled') { %>
+                    <div
+                        class="bg-red-950/30 rounded-lg border border-red-800/40 p-4 sm:p-6"
+                        data-order-cancellation-status="cancelled"
+                    >
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-full bg-red-900/50 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-times-circle text-red-400 text-sm"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="text-base font-ibm-plex-sans font-semibold text-red-200 mb-1">
+                                    Order cancelled
+                                </h3>
+                                <% if (order.cancellationReason) { %>
+                                    <p class="text-sm font-ibm-plex-sans text-red-300/90 leading-relaxed">
+                                        Reason: <%= order.cancellationReason %>
+                                    </p>
+                                <% } %>
+                                <% if (cancelledAtFormatted) { %>
+                                    <p class="text-xs font-ibm-plex-sans text-red-400/80 mt-2">
+                                        Cancelled on <%= cancelledAtFormatted %>
+                                    </p>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                    <% } %>
+
+                    <% if (canShowCancelButton) { %>
+                    <div
+                        class="bg-surface rounded-lg border border-border p-4 sm:p-6"
+                        data-order-cancel-context
+                        data-site-id="<%= siteId %>"
+                        data-order-id="<%= orderIdStr %>"
+                        data-order-email="<%= orderEmail %>"
+                        data-order-phone="<%= orderPhone %>"
+                    >
+                        <button
+                            type="button"
+                            data-cancel-order
+                            class="w-full flex items-center justify-center gap-2 border border-red-800/50 bg-surface text-red-400 font-ibm-plex-sans font-medium text-sm sm:text-base py-3 sm:py-3.5 rounded-lg hover:bg-red-950/30 transition-colors"
+                        >
+                            <i class="fas fa-times-circle text-sm sm:text-base"></i>
+                            Cancel Order
+                        </button>
+                    </div>
+                    <% } %>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="lg:col-span-1">
+                    <div class="bg-surface rounded-lg border border-border p-4 sm:p-6 lg:sticky lg:top-24">
+                        <h3 class="text-base sm:text-lg font-ibm-plex-sans font-semibold text-foreground mb-4">Order Information</h3>
+                        <div class="space-y-2 sm:space-y-3 text-xs sm:text-sm">
+                            <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
+                                <span class="text-muted font-ibm-plex-sans font-normal">Order ID</span>
+                                <span class="font-urbanist font-normal text-foreground break-all sm:break-normal text-right sm:text-left"><%= order.orderNumber %></span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
+                                <span class="text-muted font-ibm-plex-sans">Order Date</span>
+                                <span class="font-urbanist font-normal text-foreground text-right sm:text-left"><%= formatDate(order.orderDate) %></span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
+                                <span class="text-muted font-ibm-plex-sans">Order Time</span>
+                                <span class="font-urbanist font-normal text-foreground text-right sm:text-left"><%= formatTime(order.orderDate) %></span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
+                                <span class="text-muted font-ibm-plex-sans">Payment Method</span>
+                                <span class="font-urbanist font-normal text-foreground text-right sm:text-left break-words"><%= order.paymentMethod.name %></span>
+                            </div>
+                            <% if (order.paymentMethod?.transactionId) { %>
+                                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
+                                    <span class="text-muted font-ibm-plex-sans">Transaction ID</span>
+                                    <div class="flex items-center gap-2 justify-end sm:justify-start">
+                                        <span data-transaction-id class="font-urbanist font-normal text-foreground text-xs break-all sm:break-normal text-right sm:text-left">
+                                            <%= order.paymentMethod.transactionId %>
+                                        </span>
+                                        <button
+                                            type="button"
+                                            data-copy-transaction-id
+                                            class="inline-flex items-center justify-center p-2 rounded-md border border-border bg-surface hover:bg-surface-hover text-muted hover:text-foreground transition-colors"
+                                            title="Copy Transaction ID"
+                                        >
+                                            <i class="fas fa-copy text-[11px]"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            <% } %>
+                            <% if (order.deliveryMeta?.deliveryOptionTitle) { %>
+                                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
+                                    <span class="text-muted font-ibm-plex-sans">Delivery option</span>
+                                    <span class="font-urbanist font-normal text-foreground text-right sm:text-left break-words"><%= order.deliveryMeta.deliveryOptionTitle %></span>
+                                </div>
+                            <% } %>
+                            <% if (order.deliveryMeta?.expectedDeliveryDate) { %>
+                                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
+                                    <span class="text-muted font-ibm-plex-sans">Expected delivery</span>
+                                    <span class="font-urbanist font-normal text-foreground text-right sm:text-left"><%= formatDate(order.deliveryMeta.expectedDeliveryDate) %></span>
+                                </div>
+                            <% } %>
+                            <% if (order.shippingSettings?.courier) { %>
+                                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
+                                    <span class="text-muted font-ibm-plex-sans">Courier</span>
+                                    <span class="font-urbanist font-normal text-foreground text-right sm:text-left break-words"><%= order.shippingSettings.courier %></span>
+                                </div>
+                            <% } %>
+                            <% if (order.shippingSettings?.trackingId) { %>
+                                <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
+                                    <span class="text-muted font-ibm-plex-sans">Tracking ID</span>
+                                    <div class="flex items-center gap-2 justify-end sm:justify-start">
+                                        <span data-tracking-id class="font-urbanist font-normal text-foreground text-xs break-all sm:break-normal text-right sm:text-left">
+                                            <%= order.shippingSettings.trackingId %>
+                                        </span>
+                                        <button
+                                            type="button"
+                                            data-copy-tracking-id
+                                            class="inline-flex items-center justify-center p-2 rounded-md border border-border bg-surface hover:bg-surface-hover text-muted hover:text-foreground transition-colors"
+                                            title="Copy Tracking ID"
+                                        >
+                                            <i class="fas fa-copy text-[11px]"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            <% } %>
+                            <% if (orderCoupons.length > 0) { %>
+                                <div class="border-t border-border pt-3 mt-3">
+                                    <p class="text-xs font-ibm-plex-sans font-medium text-muted uppercase tracking-wide mb-2">
+                                        Coupon<%= orderCoupons.length > 1 ? 's' : '' %> applied
+                                    </p>
+                                    <div class="space-y-2">
+                                        <% orderCoupons.forEach((coupon) => { %>
+                                            <% const couponCode = String(coupon.code ?? '').trim(); %>
+                                            <% const couponDetail = formatOrderCouponDetail(coupon); %>
+                                            <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
+                                                <span class="text-muted font-ibm-plex-sans font-normal">Code</span>
+                                                <span class="font-urbanist font-medium text-foreground text-right sm:text-left break-words">
+                                                    <%= couponCode %><% if (couponDetail) { %> <span class="font-normal text-muted">(<%= couponDetail %>)</span><% } %>
+                                                </span>
+                                            </div>
+                                        <% }); %>
+                                    </div>
+                                </div>
+                            <% } %>
+                            <div class="border-t border-border pt-3 mt-3">
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-muted font-ibm-plex-sans font-normal">Subtotal</span>
+                                    <span class="font-urbanist font-normal text-foreground"><%= currencySymbol %><%= order.pricing.subtotal.toFixed(2) %></span>
+                                </div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-muted font-ibm-plex-sans font-normal">Shipping</span>
+                                    <span class="font-urbanist font-normal text-foreground"><%= currencySymbol %><%= order.pricing.shipping.toFixed(2) %></span>
+                                </div>
+                                <% const orderHandlingFee = Number(order.pricing?.handlingFee ?? 0); %>
+                                <% const orderHandlingFeeNotes = order.pricing.handlingFeeNotes || []; %>
+                                <% if (orderHandlingFee > 0) { %>
+                                <div class="flex justify-between mb-2">
+                                    <span
+                                        class="relative inline-flex items-center gap-1.5 text-muted font-ibm-plex-sans font-normal"
+                                        tooltip-content-trigger="handling-fee"
+                                    >
+                                        Handling Fee
+                                        <% if (orderHandlingFeeNotes.length > 0) { %>
+                                        <span
+                                            class="inline-flex h-[14px] w-[14px] shrink-0 items-center justify-center rounded-full border border-white/30 text-[10px] leading-none text-muted font-ibm-plex-sans font-medium cursor-pointer hover:text-foreground hover:border-white/50 transition-colors"
+                                            aria-hidden="true"
+                                        >?</span>
+                                        <div
+                                            role="tooltip"
+                                            tooltip-content="handling-fee"
+                                            class="absolute left-0 top-full z-30 pt-2.5 hidden w-[min(320px,calc(100vw-2rem))]"
+                                            aria-hidden="true"
+                                        >
+                                            <div class="pointer-events-none absolute left-4 -top-1.5 z-10">
+                                                <div class="h-3 w-3 rotate-45 border-l border-t border-[#3a3a3a] bg-[rgb(24,24,24)]"></div>
+                                            </div>
+                                            <div class="rounded-lg border border-[#3a3a3a] bg-[rgb(24,24,24)] shadow-xl overflow-hidden">
+                                                <div class="px-3.5 py-2.5 border-b border-[#3a3a3a]">
+                                                    <p class="font-inter text-[13px] font-semibold text-foreground m-0">Handling fee breakdown</p>
+                                                </div>
+                                                <div class="flex justify-between gap-3 px-3.5 py-2 border-b border-[#3a3a3a] bg-white/5">
+                                                    <span class="font-inter text-[11px] font-medium uppercase tracking-wide text-muted">Product</span>
+                                                    <span class="font-inter text-[11px] font-medium uppercase tracking-wide text-muted shrink-0">Amount</span>
+                                                </div>
+                                                <div class="divide-y divide-[#3a3a3a] pb-5 max-h-[min(200px,40vh)] overflow-y-auto overscroll-contain">
+                                                    <% orderHandlingFeeNotes.forEach((entry) => { %>
+                                                    <div class="flex justify-between gap-3 items-start px-3.5 py-2.5">
+                                                        <div class="min-w-0 flex-1">
+                                                            <p class="font-inter text-[13px] font-medium leading-snug text-foreground m-0 truncate"><%= entry.name %></p>
+                                                            <% if (entry.note) { %>
+                                                            <p class="font-inter text-[12px] font-normal leading-snug text-muted m-0 mt-0.5 whitespace-pre-line break-words"><%= entry.note %></p>
+                                                            <% } %>
+                                                        </div>
+                                                        <p class="font-inter text-[13px] font-medium leading-snug text-foreground m-0 shrink-0 tabular-nums"><%= currencySymbol %><%= Number(entry.amount).toFixed(2) %></p>
+                                                    </div>
+                                                    <% }) %>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <% } %>
+                                    </span>
+                                    <span class="font-urbanist font-normal text-foreground"><%= currencySymbol %><%= orderHandlingFee.toFixed(2) %></span>
+                                </div>
+                                <% } %>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-muted font-ibm-plex-sans font-normal">Tax</span>
+                                    <span class="font-urbanist font-normal text-foreground"><%= currencySymbol %><%= (order.pricing.tax ?? 0).toFixed(2) %></span>
+                                </div>
+                                <% 
+                                    const orderPricingExtraDark = Number(
+                                        order.pricing?.paymentFee
+                                        ?? order.pricing?.paymentExtraCharge
+                                        ?? order.pricing?.codExtraCharge
+                                        ?? 0
+                                    );
+                                    const orderPricingExtraLabelDark = 'Payment Method Fee';
+                                %>
+                                <% if (orderPricingExtraDark > 0) { %>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-muted font-ibm-plex-sans font-normal"><%= orderPricingExtraLabelDark %></span>
+                                    <span class="font-urbanist font-normal text-foreground"><%= currencySymbol %><%= orderPricingExtraDark.toFixed(2) %></span>
+                                </div>
+                                <% } %>
+                                <% if (orderDiscount > 0) { %>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-muted font-ibm-plex-sans font-normal">Discount</span>
+                                    <span class="font-urbanist font-medium text-emerald-400">−<%= currencySymbol %><%= orderDiscount.toFixed(2) %></span>
+                                </div>
+                                <% } %>
+                                <div class="flex justify-between pt-3 border-t border-border mt-3">
+                                    <span class="text-base sm:text-lg font-semibold font-ibm-plex-sans text-foreground">Total</span>
+                                    <span class="text-base sm:text-lg font-semibold font-urbanist text-foreground"><%= currencySymbol %><%= order.pricing.totalWithTax.toFixed(2) %></span>
+                                </div>
+                                <% if (showOrderPaymentSplit) { %>
+                                <div class="pt-3 mt-3 border-t border-border">
+                                    <p class="text-xs sm:text-sm font-ibm-plex-sans font-semibold text-muted uppercase tracking-wide mb-3">Payment breakdown</p>
+                                    <div class="rounded-lg border border-border bg-muted/10 p-3 sm:p-4 space-y-3">
+                                        <% if (orderAmountDueNow > 0) { %>
+                                        <div class="flex justify-between items-center gap-2">
+                                            <span class="text-base sm:text-lg font-semibold font-ibm-plex-sans text-green-600">Paid now (online)</span>
+                                            <span class="text-base sm:text-lg font-semibold font-urbanist text-green-600"><%= currencySymbol %><%= orderAmountDueNow.toFixed(2) %></span>
+                                        </div>
+                                        <% } %>
+                                        <% if (orderPayOnDeliveryAmount > 0) { %>
+                                        <div class="flex justify-between items-center gap-2">
+                                            <span class="text-base sm:text-lg font-semibold font-ibm-plex-sans text-foreground">Due on delivery</span>
+                                            <span class="text-base sm:text-lg font-semibold font-urbanist text-foreground"><%= currencySymbol %><%= orderPayOnDeliveryAmount.toFixed(2) %></span>
+                                        </div>
+                                        <% } %>
+                                    </div>
+                                </div>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="mt-6 sm:mt-8 pt-4 sm:pt-6">
+                <div class="flex justify-center">
+                    <a href="/" class="bg-primary font-urbanist font-semibold text-primary-foreground px-4 py-2.5 sm:px-6 sm:py-3 rounded-[7px] hover:opacity-90 transition-opacity text-sm sm:text-base w-full sm:w-auto text-center">
+                        Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+<% } %>
+

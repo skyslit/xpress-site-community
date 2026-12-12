@@ -1,0 +1,1606 @@
+<!-- Demo Store Banner -->
+<% if (site?.isDemoSite) { %>
+<div class="sticky top-0 z-[50] w-full min-h-[41px] sm:h-[41px] bg-gradient-to-b from-blue-500 to-blue-600 px-3 sm:px-4 flex items-center py-1.5 sm:py-0">
+    <div class="max-w-7xl mx-auto w-full">
+        <p class="text-xs sm:text-sm text-white text-center font-ibm-plex-sans font-semibold leading-tight sm:leading-normal">
+            <span class="whitespace-nowrap">⚙️ Demo Store:</span>
+            <span class="text-gray-200 font-ibm-plex-sans font-normal">
+                <span class="hidden sm:inline">You're viewing a sample Xpress Site. You can browse products and even place test orders. No real payments will be processed.</span>
+                <span class="sm:hidden">Sample site - test orders only. No payments processed.</span>
+            </span>
+        </p>
+    </div>
+</div>
+<% } %>
+
+<!-- Navigation -->
+<header data-hero-section class="sticky top-0 w-full z-50 bg-surface border-b" style="border-color: #343434;">
+    <%
+        const _ann = site?.site?.meta?.announcements;
+        const _annHexRegex = /^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/;
+        const _annNormalizeHex = (value) => {
+            const trimmed = String(value || '').trim();
+            if (!trimmed) return null;
+            const withHash = trimmed.startsWith('#') ? trimmed : `#${trimmed}`;
+            if (!_annHexRegex.test(withHash)) return null;
+            if (withHash.length === 4) {
+                const r = withHash[1], g = withHash[2], b = withHash[3];
+                return `#${r}${r}${g}${g}${b}${b}`.toUpperCase();
+            }
+            return withHash.toUpperCase();
+        };
+        let _annTexts = [];
+        if (_ann) {
+            _annTexts = _ann.texts
+                .map((item) => {
+                    const text = String(item.text).trim();
+                    if (!text) return null;
+                    const mapped = { text };
+                    const textColor = _annNormalizeHex(item.textColor);
+                    if (textColor) mapped.textColor = textColor;
+                    if (item.link) mapped.link = item.link;
+                    return mapped;
+                })
+                .filter(Boolean);
+        }
+        const _annAnimation = _ann?.animation === 'fade' ? 'fade' : 'marquee';
+        const _annUrls = site?.formattedSocialMediaUrls || {};
+        const _annWhatsappUrl = _annUrls.whatsapp || '';
+        const _showAnnWhatsapp = _ann?.whatsappEnabled === true && !!_annWhatsappUrl;
+        const _annSocialPlatforms = ['facebook', 'twitter', 'instagram', 'linkedin', 'youtube', 'whatsapp'];
+        const _showAnnSocial = _ann?.socialEnabled === true && _annSocialPlatforms.some((p) => !!_annUrls[p]);
+        const _showAnnouncement = !!_ann && _ann.enabled === true;
+        const _annBg = _annNormalizeHex(_ann?.backgroundColor);
+        const _annIconColor = _annNormalizeHex(_ann?.iconColor);
+        const _annWhatsappTextColor = _annNormalizeHex(_ann?.whatsappTextColor);
+        const _annTextBaseClass = 'text-[12px] sm:text-[13px] md:text-xs lg:text-[13px] font-inter font-medium leading-snug';
+        const _annPhoneLinkClass = 'inline-flex items-center gap-1 text-[12px] sm:text-[13px] md:text-xs lg:text-[13px] font-inter font-medium hover:opacity-80';
+        const _annSocialLinkClass = 'inline-flex items-center justify-center p-0.5 hover:opacity-80';
+        const _annIconColorValue = _annIconColor || '#000000';
+        const _annPhoneTextColorValue = _annWhatsappTextColor || _annIconColor || '#000000';
+        const _annEscapeAttr = (value) => String(value || '').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const _annColorStyleAttr = (color) => `style="color: ${_annEscapeAttr(color || '#000000')};"`;
+        const _annEscapeHtml = (value) => String(value || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const _annRenderTextInner = (item) => {
+            const link = item.link;
+            const href = link ? resolveButtonHref(link) : '';
+            if (!link || !href || href === '#') {
+                return _annEscapeHtml(item.text);
+            }
+            const targetAttrs =
+                link.type === 'external' && link.openInNewTab === true
+                    ? ' target="_blank" rel="noopener noreferrer"'
+                    : '';
+            return `<a href="${_annEscapeAttr(href)}" class="hover:opacity-80"${targetAttrs}>${_annEscapeHtml(item.text)}</a>`;
+        };
+    %>
+    <% if (_showAnnouncement) { %>
+    <%
+        const _annWhatsappDigits = (site?.site?.meta?.socialMediaUrls?.whatsapp || '')
+            .replace(/[\s\-\(\)\+]/g, '');
+        const _annWhatsappDisplay = _annWhatsappDigits ? `+${_annWhatsappDigits}` : '';
+    %>
+<style>
+    .announcement-banner-icon {
+        display: inline-block;
+        flex-shrink: 0;
+        width: 0.875rem;
+        height: 0.875rem;
+        background-color: currentColor;
+        mask-size: contain;
+        mask-repeat: no-repeat;
+        mask-position: center;
+        -webkit-mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+    }
+
+    .announcement-banner-icon-facebook {
+        mask-image: url('/public/icons/announcement/facebook.svg');
+        -webkit-mask-image: url('/public/icons/announcement/facebook.svg');
+    }
+
+    .announcement-banner-icon-x {
+        mask-image: url('/public/icons/announcement/x.svg');
+        -webkit-mask-image: url('/public/icons/announcement/x.svg');
+    }
+
+    .announcement-banner-icon-instagram {
+        mask-image: url('/public/icons/announcement/instagram.svg');
+        -webkit-mask-image: url('/public/icons/announcement/instagram.svg');
+    }
+
+    .announcement-banner-icon-linkedin {
+        mask-image: url('/public/icons/announcement/linkedin.svg');
+        -webkit-mask-image: url('/public/icons/announcement/linkedin.svg');
+    }
+
+    .announcement-banner-icon-youtube {
+        width: 1.05rem;
+        height: 1.05rem;
+        mask-image: url('/public/icons/announcement/youtube.svg');
+        -webkit-mask-image: url('/public/icons/announcement/youtube.svg');
+    }
+
+    .announcement-banner-icon-whatsapp {
+        mask-image: url('/public/icons/announcement/whatsapp.svg');
+        -webkit-mask-image: url('/public/icons/announcement/whatsapp.svg');
+    }
+
+    .announcement-banner-icon-phone {
+        mask-image: url('/public/icons/announcement/phone.svg');
+        -webkit-mask-image: url('/public/icons/announcement/phone.svg');
+    }
+
+    .announcement-banner-inner {
+        width: 100%;
+    }
+
+    .announcement-banner-social,
+    .announcement-banner-phone {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .announcement-banner-text {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 1 auto;
+        width: min(54%, 46rem);
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .announcement-banner-text--marquee {
+        height: calc(1.375 * 12px);
+    }
+
+    .announcement-banner-text--fade {
+        height: calc(2 * 1.375 * 12px);
+    }
+
+    @media (min-width: 640px) {
+        .announcement-banner-text--marquee {
+            height: calc(1.375 * 13px);
+        }
+
+        .announcement-banner-text--fade {
+            height: calc(2 * 1.375 * 13px);
+        }
+    }
+
+    @media (min-width: 768px) {
+        .announcement-banner-text--marquee {
+            height: calc(1.375 * 12px);
+        }
+
+        .announcement-banner-text--fade {
+            height: calc(2 * 1.375 * 12px);
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .announcement-banner-text--marquee {
+            width: min(70%, 60rem);
+            height: calc(1.375 * 13px);
+        }
+
+        .announcement-banner-text--fade {
+            height: calc(2 * 1.375 * 13px);
+        }
+    }
+
+    @media (max-width: 640px) {
+        .announcement-banner-social,
+        .announcement-banner-phone {
+            display: none;
+        }
+
+        .announcement-banner-text {
+            width: 100%;
+            max-width: 100%;
+            flex: 1 1 100%;
+        }
+    }
+
+    .announcement-marquee {
+        overflow: hidden;
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .announcement-marquee.is-animating {
+        justify-content: flex-start;
+        -webkit-mask-image: linear-gradient(
+            to right,
+            transparent 0,
+            #000 1rem,
+            #000 calc(100% - 1rem),
+            transparent 100%
+        );
+        mask-image: linear-gradient(
+            to right,
+            transparent 0,
+            #000 1rem,
+            #000 calc(100% - 1rem),
+            transparent 100%
+        );
+    }
+
+    .announcement-marquee-track {
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+        width: max-content;
+    }
+
+    .announcement-marquee:not(.is-animating) .announcement-marquee-clone,
+    .announcement-marquee:not(.is-animating) .announcement-marquee-loop-sep {
+        display: none;
+    }
+
+    .announcement-marquee-item {
+        flex-shrink: 0;
+    }
+
+    .announcement-marquee-separator {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        align-self: center;
+        margin-left: 1rem;
+        margin-right: 1rem;
+        flex-shrink: 0;
+        color: #9f9f9f;
+        font-size: 0.75rem;
+        line-height: 1;
+        user-select: none;
+    }
+
+    .announcement-marquee.is-animating .announcement-marquee-track {
+        animation: announcement-marquee-scroll var(--announcement-marquee-duration, 40s) linear infinite;
+    }
+
+    .announcement-marquee.is-animating:hover .announcement-marquee-track {
+        animation-play-state: paused;
+    }
+
+    @keyframes announcement-marquee-scroll {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+    }
+
+    .announcement-fade {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .announcement-fade-item {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    .announcement-fade.is-initialized .announcement-fade-item {
+        transition: opacity 0.5s ease;
+    }
+
+    .announcement-fade:not(.is-initialized) .announcement-fade-item:not(.is-active) {
+        display: none;
+    }
+
+    .announcement-fade-item-text {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        text-align: center;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        word-break: break-word;
+    }
+
+    .announcement-fade-item.is-active {
+        opacity: 1;
+        pointer-events: auto;
+        z-index: 1;
+    }
+
+    .announcement-banner-text a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .announcement-banner-text a:hover {
+        text-decoration: underline;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .announcement-marquee.is-animating .announcement-marquee-track {
+            animation: none;
+        }
+    }
+
+    [data-announcement-banner] {
+        background-color: #ECFD65;
+        border-color: #343434;
+    }
+
+    [data-announcement-banner] .announcement-banner-social a {
+        color: var(--ann-icon-color, #000000);
+    }
+
+    [data-announcement-banner] .announcement-banner-phone a {
+        color: var(--ann-phone-color, #000000);
+    }
+</style>
+    <div
+        data-announcement-banner
+        class="w-full border-b px-3 sm:px-6 lg:px-12"
+        data-announcement-bg="<%= _annBg || '#ECFD65' %>"
+        data-announcement-icon-color="<%= _annIconColorValue %>"
+        data-announcement-phone-color="<%= _annPhoneTextColorValue %>"
+    >
+        <script>
+            (function (el) {
+                if (!el) return;
+                var bg = el.getAttribute('data-announcement-bg');
+                var iconColor = el.getAttribute('data-announcement-icon-color');
+                var phoneColor = el.getAttribute('data-announcement-phone-color');
+                if (bg) el.style.backgroundColor = bg;
+                if (iconColor) el.style.setProperty('--ann-icon-color', iconColor);
+                if (phoneColor) el.style.setProperty('--ann-phone-color', phoneColor);
+            })(document.currentScript.parentElement);
+        </script>
+        <div class="w-full max-w-[1600px] md:max-w-none mx-auto announcement-banner-inner flex items-center gap-1 sm:gap-1.5 py-3.5 min-h-[48px]">
+            <div class="announcement-banner-social shrink-0 flex-1 basis-0 flex items-center justify-start gap-2.5 min-w-0">
+                <% if (_showAnnSocial) { %>
+                <% if (_annUrls.facebook) { %>
+                <a href="<%= _annUrls.facebook %>" target="_blank" rel="noopener noreferrer" data-analytics-event="social_media_click" data-analytics-from="announcement_banner" class="<%= _annSocialLinkClass %>" aria-label="Follow us on Facebook" title="Facebook">
+                    <span class="announcement-banner-icon announcement-banner-icon-facebook" aria-hidden="true"></span>
+                </a>
+                <% } %>
+                <% if (_annUrls.twitter) { %>
+                <a href="<%= _annUrls.twitter %>" target="_blank" rel="noopener noreferrer" data-analytics-event="social_media_click" data-analytics-from="announcement_banner" class="<%= _annSocialLinkClass %>" aria-label="Follow us on X" title="X">
+                    <span class="announcement-banner-icon announcement-banner-icon-x" aria-hidden="true"></span>
+                </a>
+                <% } %>
+                <% if (_annUrls.instagram) { %>
+                <a href="<%= _annUrls.instagram %>" target="_blank" rel="noopener noreferrer" data-analytics-event="social_media_click" data-analytics-from="announcement_banner" class="<%= _annSocialLinkClass %>" aria-label="Follow us on Instagram" title="Instagram">
+                    <span class="announcement-banner-icon announcement-banner-icon-instagram" aria-hidden="true"></span>
+                </a>
+                <% } %>
+                <% if (_annUrls.linkedin) { %>
+                <a href="<%= _annUrls.linkedin %>" target="_blank" rel="noopener noreferrer" data-analytics-event="social_media_click" data-analytics-from="announcement_banner" class="<%= _annSocialLinkClass %>" aria-label="Follow us on LinkedIn" title="LinkedIn">
+                    <span class="announcement-banner-icon announcement-banner-icon-linkedin" aria-hidden="true"></span>
+                </a>
+                <% } %>
+                <% if (_annUrls.youtube) { %>
+                <a href="<%= _annUrls.youtube %>" target="_blank" rel="noopener noreferrer" data-analytics-event="social_media_click" data-analytics-from="announcement_banner" class="<%= _annSocialLinkClass %>" aria-label="Follow us on YouTube" title="YouTube">
+                    <span class="announcement-banner-icon announcement-banner-icon-youtube" aria-hidden="true"></span>
+                </a>
+                <% } %>
+                <% if (_annUrls.whatsapp) { %>
+                <a href="<%= _annUrls.whatsapp %>" target="_blank" rel="noopener noreferrer" data-analytics-event="social_media_click" data-analytics-from="announcement_banner" class="<%= _annSocialLinkClass %>" aria-label="Chat with us on WhatsApp" title="WhatsApp">
+                    <span class="announcement-banner-icon announcement-banner-icon-whatsapp" aria-hidden="true"></span>
+                </a>
+                <% } %>
+                <% } %>
+            </div>
+
+            <div class="announcement-banner-text announcement-banner-text--<%= _annAnimation %>">
+                <% if (_annAnimation === 'fade') { %>
+                <div class="announcement-fade">
+                    <% _annTexts.forEach(function(item, index) { %>
+                    <span
+                        class="announcement-fade-item<%= index === 0 ? ' is-active' : '' %>"
+                        data-announcement-fade-item
+                        title="<%= _annEscapeAttr(item.text) %>"
+                    ><span class="announcement-fade-item-text <%= _annTextBaseClass %>" <%- _annColorStyleAttr(item.textColor) %>><%- _annRenderTextInner(item) %></span></span>
+                    <% }) %>
+                </div>
+                <% } else { %>
+                <div class="announcement-marquee">
+                    <div class="announcement-marquee-track" data-announcement-marquee-track>
+                        <% for (let _annHalf = 0; _annHalf < 2; _annHalf++) { %>
+                            <% _annTexts.forEach(function(item, index) { %>
+                                <% if (index > 0) { %>
+                                <span class="announcement-marquee-separator<%= _annHalf === 1 ? ' announcement-marquee-clone' : '' %>" aria-hidden="true">|</span>
+                                <% } %>
+                                <span class="announcement-marquee-item<%= _annHalf === 1 ? ' announcement-marquee-clone' : '' %> <%= _annTextBaseClass %>"<%= _annHalf === 1 ? ' aria-hidden="true"' : '' %> <%- _annColorStyleAttr(item.textColor) %>><%- _annRenderTextInner(item) %></span>
+                            <% }) %>
+                            <% if (_annTexts.length > 0) { %>
+                            <span class="announcement-marquee-separator<%= _annHalf === 1 ? ' announcement-marquee-clone' : ' announcement-marquee-loop-sep' %>" aria-hidden="true">|</span>
+                            <% } %>
+                        <% } %>
+                    </div>
+                </div>
+                <% } %>
+            </div>
+
+            <div class="announcement-banner-phone shrink-0 flex-1 basis-0 flex items-center justify-end min-w-0">
+                <% if (_showAnnWhatsapp) { %>
+                <a
+                    href="<%= _annWhatsappUrl %>"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-analytics-event="social_media_click"
+                    data-analytics-from="announcement_banner"
+                    class="<%= _annPhoneLinkClass %>"
+                    aria-label="Call us on WhatsApp"
+                    title="Phone"
+                >
+                    <span class="announcement-banner-icon announcement-banner-icon-phone shrink-0" aria-hidden="true"></span>
+                    <span class="truncate max-w-[140px] sm:max-w-none"><%= _annWhatsappDisplay %></span>
+                </a>
+                <% } %>
+            </div>
+        </div>
+    </div>
+    <% } %>
+    <div class="max-w-[1600px] mx-auto bg-surface sm:px-6 lg:px-12 pt-3 pb-0 md:py-4">
+        <!-- Desktop Layout -->
+        <div class="hidden md:flex items-center justify-between mt-2 mb-6 md:my-0">
+            <!-- Left side - Logo and Menu Button -->
+            <div class="flex items-center gap-3">
+                <!-- Menu Button for Medium Screens -->
+                <button class="md:flex lg:hidden p-1 text-muted hover:text-foreground" id="desktopMenuToggle" aria-label="Toggle menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 17.658 13.045" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" class="w-6 h-6">
+                        <g id="menu-svgrepo-com" transform="translate(-5.25 -7.75)">
+                            <path id="Path_28005" data-name="Path 28005" d="M6,12H22.158" transform="translate(0 2.272)" />
+                            <path id="Path_28006" data-name="Path 28006" d="M6,15.5H22.158" transform="translate(0 4.545)" />
+                            <path id="Path_28007" data-name="Path 28007" d="M6,8.5H22.158" />
+                        </g>
+                    </svg>
+                </button>
+                <a href="/" class="cursor-pointer">
+                    <div class="h-16 bg-background flex items-center justify-start overflow-hidden">
+                        <%
+                            const logoUrl = header?.logoUrl || '/public/images/logo-placeholder.png';
+                            const logoSize = header?.logo?.size || 'medium';
+                            const logoHeightClass = logoSize === 'small' ? 'h-6' : logoSize === 'large' ? 'h-16' : 'h-10';
+                        %>
+                        <img
+                            src="<%= logoUrl %>"
+                            alt="Company Logo"
+                            class="w-auto max-h-full <%= logoHeightClass %>"
+                        />
+                    </div>
+                </a>
+            </div>
+
+            <!-- Center - Search Bar with Track Order -->
+            <div class="flex-1 max-w-[800px] mx-6">
+                <div class="flex items-center gap-3">
+                    <div class="flex-1 relative">
+                        <form class="relative" onsubmit="event.preventDefault(); return false;">
+                            <div class="relative">
+                                <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2" style="color: #FFFFFF; width: 13px; height: 13px; font-size: 13px;"></i>
+                                <input
+                                    type="text"
+                                    id="searchInput"
+                                    data-search-input
+                                    data-analytics-event="search_input"
+                                    data-analytics-from="header"
+                                    placeholder="Search products..."
+                                    class="w-full pl-10 pr-4 py-3 text-[13px] text-foreground placeholder-muted-foreground rounded-[7px] focus:outline-none focus:bg-surface transition-all duration-200"
+                                    style="font-size: 13px !important; font-family: var(--font-ibm-plex-sans-base); font-weight: normal; background-color: #2F2F2F;"
+                                    onkeydown="if(event.key === 'Enter') { event.preventDefault(); return false; }"
+                                />
+                            </div>
+                            <!-- Search Suggestions Dropdown -->
+                            <div id="searchSuggestions" 
+                                 data-search-results
+                                 class="hidden absolute top-full left-0 right-0 mt-1 bg-surface border border-border rounded-lg shadow-lg z-50 max-h-80 lg:max-h-96 overflow-y-auto"
+                                 style="z-index: 1000;">
+                                <!-- Loading State for Desktop -->
+                                <div data-search-loading class="hidden absolute inset-0 flex items-center justify-center bg-surface rounded-lg z-10 md:min-h-[280px] lg:min-h-[320px]">
+                                    <div class="text-center">
+                                        <div class="inline-block animate-spin rounded-full h-6 w-6 border-3 border-border border-t-primary mb-2"></div>
+                                        <p class="text-xs text-muted">Searching...</p>
+                                    </div>
+                                </div>
+                                <!-- Suggestions will be populated here -->
+                            </div>
+                        </form>
+                    </div>
+                    <!-- Track Order Button -->
+                    <button data-track-order-open data-analytics-event="track_order_click" data-analytics-from="header" class="inline-flex h-[42px] items-center gap-2 rounded-[7px] border border-border bg-[#2F2F2F] px-4 text-[13px] font-ibm-plex-sans font-normal text-foreground transition-colors hover:bg-get-direction-btn-hover cursor-pointer whitespace-nowrap">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 15 18" class="w-4 h-4" style="fill: currentColor;">
+                            <path d="M12.285,18.993c-.128.094-.247.179-.357.256-.116-.077-.245-.166-.385-.266a18.008,18.008,0,0,1-2.359-2.03C7.454,15.179,6,12.915,6,10.5a6,6,0,0,1,12,0c0,2.389-1.518,4.647-3.311,6.439A21.041,21.041,0,0,1,12.285,18.993ZM19.5,10.5C19.5,16.5,12,21,12,21c-.375,0-7.5-4.5-7.5-10.5a7.5,7.5,0,0,1,15,0Zm-6,0A1.5,1.5,0,1,1,12,9,1.5,1.5,0,0,1,13.5,10.5Zm1.5,0a3,3,0,1,1-3-3A3,3,0,0,1,15,10.5Z" transform="translate(-4.5 -3)" fill-rule="evenodd"/>
+                        </svg>
+                        <span class="hidden sm:inline font-ibm-plex-sans font-normal">Track Order</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right side - Actions -->
+            <div class="flex items-center space-x-4">
+
+                <!-- Call Button -->
+                <!-- <a href="tel:+1234567890" class="inline-flex h-11 items-center gap-2 rounded-[7px] bg-primary px-5 text-[15px] font-ibm-plex-sans font-medium text-white shadow-sm transition-colors hover:bg-green-700 cursor-pointer">
+                    <i class="fas fa-phone w-4 h-4 text-white"></i>
+                    <span class="font-ibm-plex-sans font-medium text-white">Call</span>
+                </a> -->
+
+                <!-- Cart -->
+                <a href="/cart" data-analytics-event="cart_click" data-analytics-from="header" class="relative p-2 text-muted hover:text-foreground cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 19.5 22.071" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" class="w-6 h-6">
+                        <g transform="translate(-4.25 -3.25)">
+                            <path d="M5,7H23V19.857a3.857,3.857,0,0,1-3.857,3.857H8.857A3.857,3.857,0,0,1,5,19.857Z" transform="translate(0 0.857)" />
+                            <path d="M9,10v1.286a3.857,3.857,0,0,0,3.857,3.857h0a3.857,3.857,0,0,0,3.857-3.857V10" transform="translate(1.143 1.714)" />
+                            <path d="M7.571,4H20.429L23,7.857H5Z" />
+                        </g>
+                    </svg>
+                    <span class="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-ibm-plex-sans font-medium hidden" data-cart-count>0</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Mobile Layout -->
+        <div class="md:hidden px-4 pb-3" data-mobile-header>
+            <div class="relative min-h-12">
+                <!-- Normal: menu + logo + search icon + cart -->
+                <div data-mobile-header-chrome class="grid grid-cols-[1fr_auto_1fr] items-center transition-all duration-300 ease-out">
+                    <button class="p-1 text-muted hover:text-foreground justify-self-start" id="mobileMenuToggle" aria-label="Toggle mobile menu">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 17.658 13.045" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" class="w-5 h-6">
+                            <g id="menu-svgrepo-com" transform="translate(-5.25 -7.75)">
+                                <path id="Path_28005" data-name="Path 28005" d="M6,12H22.158" transform="translate(0 2.272)" />
+                                <path id="Path_28006" data-name="Path 28006" d="M6,15.5H22.158" transform="translate(0 4.545)" />
+                                <path id="Path_28007" data-name="Path 28007" d="M6,8.5H22.158" />
+                            </g>
+                        </svg>
+                    </button>
+
+                    <a href="/" class="cursor-pointer justify-self-center">
+                        <div class="h-12 bg-background flex items-center justify-center overflow-hidden">
+                            <%
+                                const mobileLogoUrl = header?.logoUrl || '/public/images/logo-placeholder.png';
+                                const mobileLogoSize = header?.logo?.size || 'medium';
+                                const mobileLogoHeightClass = mobileLogoSize === 'small' ? 'h-5' : mobileLogoSize === 'large' ? 'h-12' : 'h-[34px]';
+                            %>
+                            <img
+                                src="<%= mobileLogoUrl %>"
+                                alt="Company Logo"
+                                class="w-auto max-h-full <%= mobileLogoHeightClass %>"
+                            />
+                        </div>
+                    </a>
+
+                    <div class="flex items-center space-x-1 justify-self-end">
+                        <button type="button" id="mobileSearchToggle" class="p-2 text-muted hover:text-foreground cursor-pointer" aria-label="Search" aria-expanded="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" class="w-6 h-6" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="m20 20-3.5-3.5" />
+                            </svg>
+                        </button>
+                        <a href="/cart" data-analytics-event="cart_click" data-analytics-from="header" class="relative p-2 text-muted hover:text-foreground cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 19.5 22.071" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" class="w-5 h-5">
+                                <g transform="translate(-4.25 -3.25)">
+                                    <path d="M5,7H23V19.857a3.857,3.857,0,0,1-3.857,3.857H8.857A3.857,3.857,0,0,1,5,19.857Z" transform="translate(0 0.857)" />
+                                    <path d="M9,10v1.286a3.857,3.857,0,0,0,3.857,3.857h0a3.857,3.857,0,0,0,3.857-3.857V10" transform="translate(1.143 1.714)" />
+                                    <path d="M7.571,4H20.429L23,7.857H5Z" />
+                                </g>
+                            </svg>
+                            <span class="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-ibm-plex-sans font-medium hidden" data-cart-count>0</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Expanded: full-width search (hides chrome) -->
+                <div data-mobile-search-panel class="absolute inset-0 flex items-center opacity-0 pointer-events-none translate-x-3 transition-all duration-300 ease-out" style="overflow: visible;">
+                    <div class="relative w-full" style="overflow: visible;">
+                        <form class="relative" onsubmit="event.preventDefault(); return false;">
+                            <div class="relative">
+                                <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2" style="color: #FFFFFF; width: 13px; height: 13px; font-size: 13px;" aria-hidden="true"></i>
+                                <input
+                                    type="text"
+                                    id="mobileSearchInput"
+                                    data-search-input
+                                    placeholder="Search products..."
+                                    class="w-full pl-10 pr-11 py-3 text-[13px] text-foreground placeholder-muted-foreground border max-sm:border-0 rounded-[7px] transition-all duration-200"
+                                    style="font-size: 13px !important; font-family: var(--font-ibm-plex-sans-base); font-weight: normal; background-color: #2F2F2F; border-color: #404040;"
+                                    onkeydown="if(event.key === 'Enter') { event.preventDefault(); return false; }"
+                                />
+                                <button type="button" data-mobile-search-close class="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 text-muted hover:text-foreground cursor-pointer" aria-label="Close search">
+                                    <i class="fas fa-times text-[15px]" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </form>
+                        <div id="mobileSearchSuggestions"
+                             data-search-results
+                             class="hidden absolute top-full left-0 right-0 mt-1 bg-surface border border-border rounded-lg shadow-lg z-50 max-h-60 max-sm:max-h-80 overflow-y-auto"
+                             style="z-index: 1000;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <style>
+            [data-mobile-header].is-search-open [data-mobile-header-chrome] {
+                opacity: 0;
+                pointer-events: none;
+                transform: translateX(-8px);
+            }
+            [data-mobile-header].is-search-open [data-mobile-search-panel] {
+                opacity: 1;
+                pointer-events: auto;
+                transform: translateX(0);
+                z-index: 20;
+            }
+        </style>
+    </div>
+
+    <!-- TabHeader Navigation -->
+    <div class="w-full border-t" style="border-color: #343434;">
+        <div class=" hidden lg:block" style="overflow: visible;">
+            <div class="max-w-[1600px] mx-auto ">
+                    <div class="flex items-center justify-start sm:justify-center space-x-6 md:space-x-8 h-12 md:h-14" style="overflow: visible;">
+                            <%
+                                const maxVisibleTabs = 5;
+                                const visibleLinks = header.links.slice(0, maxVisibleTabs);
+                                const hiddenLinks = header.links.slice(maxVisibleTabs);
+                                const hasMoreTabs = hiddenLinks.length > 0;
+                                const getNavLinkHref = (link) => link.href || link.url || '#';
+                                const getNavLinkAttributes = (link) => {
+                                    const opensNewTab = link.openInNewTab === true || link.target === '_blank';
+                                    return opensNewTab ? 'target="_blank" rel="noopener noreferrer"' : '';
+                                };
+                            %>
+                            <% visibleLinks.forEach((link, index) => { %>
+                                <%
+                                    const linkHref = getNavLinkHref(link);
+                                    const linkAttributes = getNavLinkAttributes(link);
+                                %>
+                                <a href="<%= linkHref %>" class="nav-link relative font-ibm-plex-sans font-normal transition-colors py-3.5 sm:py-2 md:py-2 lg:py-[17px] whitespace-nowrap capitalize <%= index === 0 ? 'ml-0' : '' %>" data-nav-url="<%= linkHref %>" style="font-size: 15px; color: #8D8D8D; letter-spacing: -0.01em;" <%= linkAttributes %>>
+                                    <%= link.label %>
+                                </a>
+                            <% }); %>
+                            
+                            <% if (hasMoreTabs) { %>
+                                <div class="relative" id="moreTabsContainer" style="overflow: visible;">
+                                    <button 
+                                        id="moreTabsButton" 
+                                        class="relative font-ibm-plex-sans font-normal transition-colors py-3.5 sm:py-2 md:py-2 lg:py-4 whitespace-nowrap flex items-center gap-1"
+                                        style="font-size: 15px; color: #8D8D8D; letter-spacing: -0.01em;"
+                                        aria-label="More menu"
+                                        aria-expanded="false"
+                                    >
+                                        More
+                                        <i class="fas fa-chevron-down text-[10px] transition-transform duration-200" id="moreTabsIcon"></i>
+                                    </button>
+                                    
+                                    <!-- Dropdown Menu -->
+                                    <div 
+                                        id="moreTabsDropdown" 
+                                        class="hidden absolute top-full left-0 mt-2 bg-surface border border-border rounded-lg shadow-lg min-w-[200px] py-2"
+                                        style="z-index: 9999;"
+                                    >
+                                        <% hiddenLinks.forEach((link) => { %>
+                                            <%
+                                                const linkHref = getNavLinkHref(link);
+                                                const linkAttributes = getNavLinkAttributes(link);
+                                            %>
+                                            <a 
+                                                href="<%= linkHref %>" 
+                                                class="nav-link block px-4 py-2 text-sm font-ibm-plex-sans font-normal text-foreground hover:bg-surface-hover transition-colors capitalize" 
+                                                data-nav-url="<%= linkHref %>" 
+                                                <%= linkAttributes %>
+                                            >
+                                                <%= link.label %>
+                                            </a>
+                                        <% }); %>
+                                    </div>
+                                </div>
+                            <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+</header>
+
+<!-- Mobile Sidebar Overlay -->
+<div id="mobileMenuBackdrop" class="hidden lg:hidden fixed inset-0 bg-black/50 z-[11000] transition-opacity duration-300"></div>
+
+<!-- Mobile Sidebar -->
+<div id="mobileMenu" class="hidden lg:hidden fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-surface border-r border-border z-[11001] transform transition-transform duration-300 ease-in-out -translate-x-full">
+    <div class="flex flex-col h-full">
+        <!-- Sidebar Header -->
+        <div class="flex items-center justify-between p-4 border-b border-border max-sm:border-b-0 flex-shrink-0 max-sm:justify-end">
+            <h2 class="text-lg font-ibm-plex-sans font-semibold text-foreground max-sm:hidden">Menu</h2>
+            <button id="closeMobileMenu" class="p-2 text-muted hover:text-foreground" aria-label="Close menu">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" class="w-7 h-7">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Drawer Content -->
+        <div class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+            <% if (header.links && header.links.length > 0) { %>
+                <%
+                    const getNavLinkHref = (link) => link.href || link.url || '#';
+                    const getNavLinkAttributes = (link) => {
+                        const opensNewTab = link.openInNewTab === true || link.target === '_blank';
+                        return opensNewTab ? 'target="_blank" rel="noopener noreferrer"' : '';
+                    };
+                %>
+                <% header.links.forEach((link, index) => { %>
+                    <%
+                        const linkHref = getNavLinkHref(link);
+                        const linkAttributes = getNavLinkAttributes(link);
+                    %>
+                    <a href="<%= linkHref %>" class="nav-link block text-sm font-ibm-plex-sans font-normal text-muted hover:text-foreground transition-colors tracking-wide py-2 capitalize" data-nav-url="<%= linkHref %>" <%= linkAttributes %>>
+                        <%= link.label %><% if (index < header.links.length - 1) %>
+                    </a>
+                <% }); %>
+            <% } %>
+        </div>
+
+        <!-- Action Buttons Section - Fixed at Bottom -->
+        <div class="px-4 py-4 space-y-3 border-t border-border flex-shrink-0 bg-surface">
+            <button data-track-order-open data-analytics-event="track_order_click" data-analytics-from="header" class="w-full inline-flex h-12 items-center justify-center gap-3 rounded-[30px] border border-border bg-surface px-4 text-[13px] font-ibm-plex-sans font-normal text-foreground transition-colors hover:bg-surface-hover cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 15 18" class="w-5 h-5" style="fill: currentColor;">
+                    <path d="M12.285,18.993c-.128.094-.247.179-.357.256-.116-.077-.245-.166-.385-.266a18.008,18.008,0,0,1-2.359-2.03C7.454,15.179,6,12.915,6,10.5a6,6,0,0,1,12,0c0,2.389-1.518,4.647-3.311,6.439A21.041,21.041,0,0,1,12.285,18.993ZM19.5,10.5C19.5,16.5,12,21,12,21c-.375,0-7.5-4.5-7.5-10.5a7.5,7.5,0,0,1,15,0Zm-6,0A1.5,1.5,0,1,1,12,9,1.5,1.5,0,0,1,13.5,10.5Zm1.5,0a3,3,0,1,1-3-3A3,3,0,0,1,15,10.5Z" transform="translate(-4.5 -3)" fill-rule="evenodd"/>
+                </svg>
+                <span class="font-ibm-plex-sans font-normal">Track Order</span>
+            </button>
+            
+            <!-- <a href="tel:+1234567890" class="w-full inline-flex h-12 items-center justify-center gap-3 rounded-[30px] bg-green-600 px-4 text-[14px] font-ibm-plex-sans font-medium text-white shadow-sm transition-colors hover:bg-green-700 cursor-pointer">
+                <i class="fas fa-phone w-5 h-5 text-white"></i>
+                <span class="font-ibm-plex-sans font-medium text-white">Call Us</span>
+            </a> -->
+        </div>
+    </div>
+</div>
+
+<!-- Full Screen Mobile Search (Legacy - kept for compatibility) -->
+<div id="mobileSearch" class="hidden md:hidden fixed inset-0 bg-background z-50 flex flex-col">
+    <!-- Search Header -->
+    <div class="flex items-center gap-4 px-4 py-4 border-b border-border">
+        <button id="closeMobileSearch" class="text-foreground hover:text-muted transition" aria-label="Close search">
+            <i class="fas fa-arrow-left text-xl"></i>
+        </button>
+        <div class="flex-1 relative">
+            <input 
+                type="text" 
+                id="mobileSearchInputFull"
+                data-search-input
+                placeholder="Search products..." 
+                class="w-full pl-10 pr-4 py-3 bg-input-bg border border-border rounded-full focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary text-base transition-all text-foreground placeholder-muted-foreground"
+                onkeydown="if(event.key === 'Enter') { event.preventDefault(); return false; }"
+            >
+            <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-muted"></i>
+        </div>
+    </div>
+    <!-- Search Results - Takes full remaining space -->
+    <div class="flex-1 overflow-y-auto relative">
+        <!-- Loading State -->
+        <div id="mobileSearchLoading" class="hidden absolute inset-0 flex items-center justify-center">
+            <div class="text-center">
+                <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-border-strong border-t-primary mb-3"></div>
+                <p class="text-sm text-muted">Searching...</p>
+            </div>
+        </div>
+        <!-- Search Results Container -->
+        <div id="mobileSearchSuggestionsFull" 
+             data-search-results
+             class="w-full">
+            <!-- Mobile search results will be populated here -->
+        </div>
+    </div>
+</div>
+
+<!-- Search Templates -->
+<template id="searchResultTemplate">
+    <a data-search-result-link href="#" class="block hover:bg-surface-hover transition-colors">
+        <div class="p-4 flex items-center space-x-4 border-b border-border last:border-b-0">
+            <div class="w-16 h-16 bg-surface-hover rounded flex items-center justify-center flex-shrink-0 overflow-hidden">
+                <img
+                    data-search-result-image
+                    src=""
+                    alt=""
+                    loading="lazy"
+                    class="w-full h-full object-cover hidden"
+                />
+                <!-- <i data-search-result-icon class="fas fa-box text-xl text-gray-400"></i> -->
+            </div>
+            <div class="flex-1 min-w-0">
+                <h4 data-search-result-name class="font-ibm-plex-sans font-normal text-foreground truncate text-sm"></h4>
+            </div>
+            <div class="text-right flex-shrink-0" data-search-result-price-row>
+                <div data-search-result-price class="font-inter font-medium text-foreground text-xs"></div>
+                <div data-search-result-original-price class="text-xs text-muted line-through hidden"></div>
+            </div>
+        </div>
+    </a>
+</template>
+
+<template id="searchEmptyTemplate">
+    <div class="p-8 text-center text-muted">
+        <i class="fas fa-search text-3xl mb-3 opacity-50"></i>
+        <p data-search-empty-message class="text-sm font-inter font-medium">No products found</p>
+    </div>
+</template>
+
+<template id="searchViewAllTemplate">
+    <div class="p-4 bg-surface-hover border-t border-border sticky bottom-0 z-10 mt-4">
+        <a data-search-view-all-link href="#" class="block text-center text-foreground hover:text-muted font-ibm-plex-sans font-normal text-xs uppercase tracking-wide transition-colors">
+            View All Results <i class="fas fa-arrow-right ml-2 text-xs"></i>
+        </a>
+    </div>
+</template>
+
+<!-- Track Order Modal Backdrop -->
+<div id="trackOrderBackdrop" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-[200] transition-opacity duration-300"></div>
+
+<!-- Track Order Modal -->
+<div id="trackOrderModal" class="hidden fixed inset-0 z-[201] flex items-center justify-center p-4" data-site-id="<%= header?.siteId || siteId || '' %>">
+    <div class="bg-[#0b0b0b] shadow-xl w-full max-w-md relative border border-border">
+        <!-- Modal Header -->
+        <div class="flex items-center bg-[#0b0b0b] p-6 pb-4 pr-14 border-b border-checkout-border">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-box text-primary text-lg"></i>
+                </div>
+                <div>
+                    <h2 class="text-xl font-semibold font-ibm-plex-sans text-foreground">Track Order</h2>
+                    <p class="text-sm text-muted font-ibm-plex-sans font-normal mt-0.5">Enter your order details</p>
+                </div>
+            </div>
+            <button data-track-order-close class="absolute top-4 right-4 p-2.5 text-muted hover:text-foreground transition-colors z-10" aria-label="Close modal">
+                <i class="fas fa-times w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Modal Body -->
+        <form data-track-order-form class="p-6 bg-[#0b0b0b]">
+            <!-- Error Message -->
+            <div id="trackOrderError" class="hidden mb-4 p-3 bg-surface border border-border rounded-lg">
+                <p class="text-destructive text-sm font-ibm-plex-sans font-normal"></p>
+            </div>
+
+            <!-- Order ID Input -->
+            <div class="mb-6">
+                <label for="trackOrderId" class="block text-sm font-semibold font-ibm-plex-sans text-foreground mb-2">
+                    Order ID
+                </label>
+                <input
+                    type="text"
+                    id="trackOrderId"
+                    data-track-order-id
+                    placeholder="Enter your order ID"
+                    class="w-full px-4 py-3 bg-input-bg border border-border rounded-lg text-sm font-ibm-plex-sans font-normal text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+                />
+                <p class="text-xs text-muted font-ibm-plex-sans font-normal mt-1.5">
+                    You can find this in your order confirmation email
+                </p>
+            </div>
+
+            <!-- Toggle between Email and Phone -->
+            <div class="mb-4">
+                <div class="flex items-center gap-4 border border-border rounded-lg p-1 bg-surface-hover">
+                    <button
+                        type="button"
+                        data-track-order-toggle="email"
+                        class="flex-1 px-4 py-2 text-sm font-ibm-plex-sans font-medium rounded-md transition-all data-active:bg-primary data-active:text-white data-inactive:text-foreground data-inactive:hover:bg-surface"
+                    >
+                        <i class="fas fa-envelope mr-2"></i>
+                        Email
+                    </button>
+                    <button
+                        type="button"
+                        data-track-order-toggle="phone"
+                        class="flex-1 px-4 py-2 text-sm font-ibm-plex-sans font-medium rounded-md transition-all data-active:bg-primary data-active:text-white data-inactive:text-foreground data-inactive:hover:bg-surface"
+                    >
+                        <i class="fas fa-phone mr-2"></i>
+                        Phone
+                    </button>
+                </div>
+            </div>
+
+            <!-- Email Address Input -->
+            <div class="mb-6" data-track-order-email-section>
+                <label for="trackOrderEmail" class="block text-sm font-semibold font-ibm-plex-sans text-foreground mb-2">
+                    Email Address
+                </label>
+                <div class="relative">
+                    <i class="fas fa-envelope absolute left-4 top-1/2 transform -translate-y-1/2 text-muted w-4 h-4"></i>
+                    <input
+                        type="email"
+                        id="trackOrderEmail"
+                        data-track-order-email
+                        placeholder="Enter your email address"
+                        class="w-full pl-11 pr-4 py-3 bg-input-bg border border-border rounded-lg text-sm font-ibm-plex-sans font-normal text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+                    />
+                </div>
+                <p class="text-xs text-muted font-ibm-plex-sans font-normal mt-1.5">
+                    The email address used when placing the order
+                </p>
+            </div>
+
+            <!-- Phone Number Input -->
+            <div class="mb-6 hidden" data-track-order-phone-section>
+                <label for="trackOrderPhone" class="block text-sm font-semibold font-ibm-plex-sans text-foreground mb-2">
+                    Phone Number
+                </label>
+                <div class="relative">
+                    <i class="fas fa-phone absolute left-4 top-1/2 transform -translate-y-1/2 text-muted w-4 h-4"></i>
+                    <input
+                        type="tel"
+                        id="trackOrderPhone"
+                        data-track-order-phone
+                        placeholder="Enter 10-digit phone number"
+                        class="w-full pl-11 pr-4 py-3 bg-input-bg border border-border rounded-lg text-sm font-ibm-plex-sans font-normal text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all"
+                    />
+                </div>
+                <p class="text-xs text-muted font-ibm-plex-sans font-normal mt-1.5">
+                    Enter your 10-digit phone number 
+                </p>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="flex items-center justify-end gap-3 pt-4 border-t border-border">
+                <button
+                    type="button"
+                    data-track-order-cancel
+                    class="px-6 py-2.5 rounded-lg border border-border bg-surface text-foreground text-sm font-ibm-plex-sans font-normal hover:bg-surface-hover transition-colors"
+                >
+                    Cancel
+                </button>
+                <button
+                    type="submit"
+                    data-track-order-submit
+                    class="px-6 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-ibm-plex-sans font-semibold hover:bg-primary/80 transition-colors"
+                >
+                    Track Order
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Ensure fixed header doesn't overlap page content
+    (function() {
+        const header = document.querySelector('header[data-hero-section]');
+        if (!header) return;
+
+        const setHeaderOffset = () => {
+            const height = Math.ceil(header.getBoundingClientRect().height);
+            document.documentElement.style.setProperty('--site-header-offset', `${height}px`);
+        };
+
+        setHeaderOffset();
+        window.addEventListener('resize', setHeaderOffset);
+        window.addEventListener('load', setHeaderOffset);
+    })();
+
+    // Mobile Search Toggle
+    (function() {
+        const mobileSearchToggle = document.getElementById('mobileSearchToggle');
+        const mobileHeader = document.querySelector('[data-mobile-header]');
+        const mobileSearchCloseButtons = document.querySelectorAll('[data-mobile-search-close], #closeMobileSearch');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
+        
+        // Prevent body scroll when mobile menu is open
+        function preventBodyScroll() {
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function allowBodyScroll() {
+            document.body.style.overflow = '';
+        }
+        
+        // Make these functions globally accessible
+        window.preventBodyScroll = preventBodyScroll;
+        window.allowBodyScroll = allowBodyScroll;
+
+        function isMobileSearchOpen() {
+            return !!(mobileHeader && mobileHeader.classList.contains('is-search-open'));
+        }
+        
+        // Open mobile search (inline expand on sm and below)
+        function openMobileSearch() {
+            if (!mobileHeader) return;
+            mobileHeader.classList.add('is-search-open');
+            if (mobileSearchToggle) {
+                mobileSearchToggle.setAttribute('aria-expanded', 'true');
+            }
+            const searchInput = document.getElementById('mobileSearchInput');
+            if (searchInput) {
+                setTimeout(() => searchInput.focus(), 180);
+            }
+            closeMobileMenuDrawer();
+        }
+        
+        // Close mobile search
+        function closeMobileSearchDrawer() {
+            if (!mobileHeader) return;
+            mobileHeader.classList.remove('is-search-open');
+            if (mobileSearchToggle) {
+                mobileSearchToggle.setAttribute('aria-expanded', 'false');
+            }
+            const searchInput = document.getElementById('mobileSearchInput');
+            if (searchInput) {
+                searchInput.value = '';
+                searchInput.blur();
+            }
+            const suggestions = document.getElementById('mobileSearchSuggestions');
+            if (suggestions) {
+                suggestions.classList.add('hidden');
+                suggestions.innerHTML = '';
+            }
+        }
+        
+        // Open mobile menu drawer
+        function openMobileMenuDrawer() {
+            if (mobileMenu) {
+                mobileMenu.classList.remove('hidden');
+                setTimeout(() => {
+                    mobileMenu.classList.remove('-translate-x-full');
+                }, 10);
+                if (mobileMenuBackdrop) {
+                    mobileMenuBackdrop.classList.remove('hidden');
+                }
+                preventBodyScroll();
+            }
+            // Close mobile search if open
+            closeMobileSearchDrawer();
+        }
+        
+        // Close mobile menu drawer
+        function closeMobileMenuDrawer() {
+            if (mobileMenu) {
+                mobileMenu.classList.add('-translate-x-full');
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                }, 300);
+                if (mobileMenuBackdrop) {
+                    mobileMenuBackdrop.classList.add('hidden');
+                }
+                allowBodyScroll();
+            }
+        }
+        
+        // Mobile Search Toggle Button
+        if (mobileSearchToggle) {
+            mobileSearchToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                openMobileSearch();
+            });
+        }
+        
+        // Close Mobile Search Button(s)
+        mobileSearchCloseButtons.forEach(function(closeBtn) {
+            closeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                closeMobileSearchDrawer();
+            });
+        });
+        
+        // Mobile Menu Toggle Button
+        if (mobileMenuToggle) {
+            mobileMenuToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                openMobileMenuDrawer();
+            });
+        }
+        
+        // Desktop Menu Toggle Button (for medium screens)
+        const desktopMenuToggle = document.getElementById('desktopMenuToggle');
+        if (desktopMenuToggle) {
+            desktopMenuToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                openMobileMenuDrawer();
+            });
+        }
+        
+        // Close Mobile Menu Button
+        if (closeMobileMenu) {
+            closeMobileMenu.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                closeMobileMenuDrawer();
+            });
+        }
+        
+        // Close menu when clicking backdrop
+        if (mobileMenuBackdrop) {
+            mobileMenuBackdrop.addEventListener('click', function() {
+                closeMobileMenuDrawer();
+            });
+        }
+        
+        // Close mobile menu when clicking a link or Track Order
+        if (mobileMenu) {
+            const menuLinks = mobileMenu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    closeMobileMenuDrawer();
+                });
+            });
+
+            const sidebarTrackOrder = mobileMenu.querySelector('[data-track-order-open]');
+            if (sidebarTrackOrder) {
+                sidebarTrackOrder.addEventListener('click', function() {
+                    closeMobileMenuDrawer();
+                });
+            }
+        }
+        
+        // Close on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (isMobileSearchOpen()) {
+                    closeMobileSearchDrawer();
+                }
+                if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                    closeMobileMenuDrawer();
+                }
+            }
+        });
+        
+        // Active Navigation Link Highlighting
+        function updateActiveNavLink() {
+            const currentPath = window.location.pathname;
+            const currentSearch = window.location.search;
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                // Skip the "More" button itself - it's not a navigation link (dropdown links should still be processed)
+                if (link.id === 'moreTabsButton') {
+                    return;
+                }
+                
+                const url = link.getAttribute('data-nav-url') || '';
+                const href = link.getAttribute('href') || '';
+                const existingIndicator = link.querySelector('.bg-primary');
+                
+                // Remove existing indicator
+                if (existingIndicator) {
+                    existingIndicator.remove();
+                }
+                link.classList.remove('active-nav-link');
+                
+                // Check if this link is active
+                let isActive = false;
+                
+                // Extract category from href if it exists
+                const hrefHasCategory = href.includes('category=');
+                const hrefCategory = hrefHasCategory ? new URLSearchParams(href.split('?')[1] || '').get('category') : null;
+                const currentCategory = currentSearch.includes('category=') ? new URLSearchParams(currentSearch).get('category') : null;
+                
+                // Exact match for home page
+                if (url === '/' && currentPath === '/' && !currentSearch) {
+                    isActive = true;
+                }
+                // Special handling for product category links - must match exact category
+                else if (hrefHasCategory && currentCategory) {
+                    if (hrefCategory === currentCategory && currentPath.startsWith('/products')) {
+                        isActive = true;
+                    }
+                }
+                // For non-category links, check exact path match (like /more)
+                else if (!hrefHasCategory && url !== '/' && url !== '#') {
+                    // Check if path matches exactly (not just starts with)
+                    if (currentPath === url || currentPath.startsWith(url + '/')) {
+                        // Only activate if there's no category in current URL (to avoid conflicts)
+                        if (!currentCategory) {
+                            isActive = true;
+                        }
+                    }
+                }
+                // Fallback: exact href match
+                else if (href && (currentPath + currentSearch === href)) {
+                    isActive = true;
+                }
+                
+                if (isActive) {
+                    link.classList.add('active-nav-link');
+                    // Selected tab should be medium, others regular
+                    link.classList.add('font-medium');
+                    link.classList.remove('font-normal');
+                    const indicator = document.createElement('span');
+                    indicator.className = 'bg-primary';
+                    indicator.style.cssText = 'position: absolute; bottom: 0; left: 0; right: 0; height: 2px; z-index: 10;';
+                    link.appendChild(indicator);
+                } else {
+                    link.classList.remove('font-medium');
+                    link.classList.add('font-normal');
+                }
+            });
+        }
+        
+        // Update active link on page load
+        updateActiveNavLink();
+        
+        // Update active link when navigating (for SPA-like behavior)
+        window.addEventListener('popstate', updateActiveNavLink);
+        
+    })();
+
+    // More Tabs Dropdown Toggle
+    (function() {
+        const moreTabsButton = document.getElementById('moreTabsButton');
+        const moreTabsDropdown = document.getElementById('moreTabsDropdown');
+        const moreTabsIcon = document.getElementById('moreTabsIcon');
+        const moreTabsContainer = document.getElementById('moreTabsContainer');
+        
+        if (!moreTabsButton || !moreTabsDropdown || !moreTabsIcon) return;
+        
+        let isDropdownOpen = false;
+        
+        function toggleDropdown() {
+            isDropdownOpen = !isDropdownOpen;
+            
+            if (isDropdownOpen) {
+                moreTabsDropdown.classList.remove('hidden');
+                moreTabsIcon.style.transform = 'rotate(180deg)';
+                moreTabsButton.setAttribute('aria-expanded', 'true');
+            } else {
+                moreTabsDropdown.classList.add('hidden');
+                moreTabsIcon.style.transform = 'rotate(0deg)';
+                moreTabsButton.setAttribute('aria-expanded', 'false');
+            }
+        }
+        
+        function closeDropdown() {
+            if (isDropdownOpen) {
+                isDropdownOpen = false;
+                moreTabsDropdown.classList.add('hidden');
+                moreTabsIcon.style.transform = 'rotate(0deg)';
+                moreTabsButton.setAttribute('aria-expanded', 'false');
+            }
+        }
+        
+        // Toggle dropdown on button click
+        moreTabsButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleDropdown();
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (moreTabsContainer && !moreTabsContainer.contains(e.target)) {
+                closeDropdown();
+            }
+        });
+        
+        // Close dropdown when clicking on a link inside
+        const dropdownLinks = moreTabsDropdown.querySelectorAll('a');
+        dropdownLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                closeDropdown();
+            });
+        });
+        
+        // Close dropdown on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && isDropdownOpen) {
+                closeDropdown();
+            }
+        });
+    })();
+</script>
+
+<!-- Header Styles -->
+<style>
+    /* Ensure sticky header works properly */
+    /* header[data-hero-section] {
+        position: sticky !important;
+        top: 0 !important;
+        width: 100% !important;
+        z-index: 50 !important;
+    } */
+    
+    /* Ensure parent containers don't interfere with sticky */
+    body {
+        overflow-x: hidden;
+    }
+    
+    /* Force search input font size */
+    #searchInput,
+    #mobileSearchInput {
+        font-size: 13px !important;
+    }
+    
+    /* Placeholder color - dark mode */
+    #searchInput::placeholder,
+    #mobileSearchInput::placeholder {
+        color: #9CA3AF !important;
+    }
+    
+    /* Focus border - #585858 for mobile search only */
+    #searchInput:focus {
+        border: none !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
+
+    #mobileSearchInput:focus {
+        border: 0.8px solid #585858 !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }
+
+    @media (max-width: 640px) {
+        #mobileSearchInput,
+        #mobileSearchInput:focus {
+            border: none !important;
+            padding-top: 12px !important;
+            padding-bottom: 12px !important;
+        }
+    }
+    
+    .nav-link {
+        position: relative;
+        box-shadow: none !important;
+    }
+    
+    .nav-link .bg-primary {
+        box-shadow: none !important;
+    }
+    
+    /* Remove box shadow from tab navigation area */
+    header[data-hero-section] .flex.items-center {
+        box-shadow: none !important;
+    }
+    
+    .nav-link.active-nav-link {
+        color: #FFFFFF !important;
+    }
+    
+    .nav-link:hover {
+        color: #FFFFFF !important;
+    }
+    
+    #moreTabsButton:hover {
+        color: #FFFFFF !important;
+    }
+    
+    /* Primary color for active indicator - fallback if bg-primary is not defined */
+    .bg-primary {
+        background-color: var(--primary, #2BA26F) !important;
+    }
+    
+    /* Ensure active border indicator is visible on all screen sizes */
+    .nav-link .bg-primary {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        z-index: 10;
+    }
+    
+    /* Ensure navigation container allows border to be visible */
+    .border-b {
+        position: relative;
+        overflow: visible;
+    }
+    
+    /* Ensure navigation links container doesn't clip the border */
+    .overflow-x-auto {
+        overflow-x: auto;
+        overflow-y: visible;
+    }
+    
+    /* Hide scrollbar for navigation but allow scrolling on mobile */
+    .overflow-x-auto::-webkit-scrollbar {
+        height: 0;
+        width: 0;
+    }
+    
+    .overflow-x-auto {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    
+    /* Ensure border is visible on small screens */
+    @media (max-width: 640px) {
+        .nav-link .bg-primary {
+            height: 2px;
+            bottom: -1px;
+        }
+        
+        header[data-hero-section].border-b {
+            padding-bottom: 0;
+        }
+    }
+    
+    /* More Tabs Dropdown Styles */
+    #moreTabsContainer {
+        overflow: visible !important;
+        z-index: 100;
+    }
+    
+    #moreTabsDropdown {
+        animation: fadeInDown 0.2s ease-out;
+        position: absolute;
+        visibility: visible;
+    }
+    
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    #moreTabsButton:hover {
+        cursor: pointer;
+    }
+    
+    #moreTabsDropdown a {
+        display: block;
+        text-decoration: none;
+    }
+
+    /* Hide Made With Xpress.Site badge while mobile menu drawer is open */
+    body:has(#mobileMenu:not(.hidden)) #xpress-brand-badge {
+        display: none !important;
+    }
+</style>
+
+<!-- Track Order Modal Styles -->
+<style>
+    /* Track Order Modal Backdrop */
+    #trackOrderBackdrop {
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+    }
+
+    /* Track Order Modal Container */
+    #trackOrderModal {
+        animation: fadeIn 0.2s ease-out;
+    }
+
+    #trackOrderModal .bg-modal-bg {
+        animation: slideUp 0.3s ease-out;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    /* Toggle Button Styles */
+    button[data-track-order-toggle] {
+        position: relative;
+        transition: all 0.2s ease;
+    }
+
+    button[data-track-order-toggle][data-active] {
+        background-color: var(--primary, #2BA26F) !important;
+        color: var(--primary-foreground, #06221f) !important;
+        font-weight: 500;
+    }
+
+    button[data-track-order-toggle][data-active]:hover {
+        background-color: var(--primary, #2BA26F) !important;
+        opacity: 0.9;
+    }
+
+    button[data-track-order-toggle][data-inactive] {
+        background-color: transparent !important;
+        color: var(--foreground, #ededed) !important;
+        font-weight: 400;
+    }
+
+    button[data-track-order-toggle][data-inactive]:hover {
+        background-color: var(--surface, #0b0b0b) !important;
+    }
+
+    /* Input Focus States */
+    #trackOrderModal input:focus {
+        outline: none;
+        border-color: var(--primary, #2BA26F);
+        box-shadow: 0 0 0 2px rgba(43, 162, 111, 0.2);
+    }
+
+    /* Submit Button Styles */
+    button[data-track-order-submit] {
+        transition: all 0.2s ease;
+    }
+
+    button[data-track-order-submit]:hover:not(:disabled) {
+        background-color: var(--primary, #2BA26F) !important;
+        opacity: 0.9;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 4px rgba(43, 162, 111, 0.2);
+    }
+
+    button[data-track-order-submit]:active:not(:disabled) {
+        transform: translateY(0);
+    }
+
+    button[data-track-order-submit][data-loading] {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+
+    /* Cancel Button Styles */
+    button[data-track-order-cancel]:hover {
+        background-color: var(--surface-hover, #111111) !important;
+    }
+
+    /* Error Message Styles */
+    #trackOrderError {
+        animation: shake 0.3s ease;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes shake {
+        0%, 100% {
+            transform: translateX(0);
+        }
+        25% {
+            transform: translateX(-10px);
+        }
+        75% {
+            transform: translateX(10px);
+        }
+    }
+
+    /* Modal Responsive Styles */
+    @media (max-width: 640px) {
+        #trackOrderModal {
+            padding: 1rem;
+        }
+
+        #trackOrderModal .bg-modal-bg {
+            max-width: 100%;
+        }
+
+        button[data-track-order-toggle] {
+            font-size: 0.875rem;
+            padding: 0.5rem 0.75rem;
+        }
+    }
+</style>

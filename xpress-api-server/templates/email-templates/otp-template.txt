@@ -1,0 +1,16 @@
+OTP Verification - Xpress Sites
+
+Hello,
+
+You have requested an OTP (One-Time Password) for your Xpress Sites account.
+
+Your verification code is: <%= otp %>
+
+IMPORTANT: This OTP is valid for <%= expiry %> only. Do not share this code with anyone. Xpress Sites will never ask for your OTP via phone or email.
+
+If you didn't request this OTP, please ignore this email or contact our support team immediately.
+
+---
+This email was sent by Xpress Sites
+For support, contact us at support@xpresssites.com
+© 2024 Xpress Sites. All rights reserved.

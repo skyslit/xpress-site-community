@@ -1,0 +1,20 @@
+node_modules/
+.expo/
+.next/
+dist/
+build/
+.env
+razorpay-payments/
+.DS_Store
+tmp
+artifacts.yaml
+*.drawio.bkp
+git-commit.txt
+.pat.txt
+ca-org.crt
+Dockerfile
+dockerfile
+.npmrc
+user.npmrc
+# Copied in at build time
+/xpress-standalone/

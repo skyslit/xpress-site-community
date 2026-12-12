@@ -1,0 +1,395 @@
+<!-- Featured Products -->
+<style>
+    .featured-products-btn {
+        border-color: #171717 !important;
+    }
+    .featured-products-btn:hover {
+        border-color: rgba(23, 23, 23, 0.9) !important;
+        background-color: rgba(0, 0, 0, 0.1) !important;
+    }
+    .catalog-empty-state {
+        min-height: 140px;
+        border-width: 2px;
+        border-style: dashed;
+        background-color: #fafafa;
+        border-color: #e8e8e8;
+    }
+    @media (min-width: 768px) {
+        .catalog-empty-state {
+            min-height: 160px;
+        }
+    }
+    .catalog-empty-state-icon-bg {
+        fill: #f0f0f0;
+        stroke: #e8e8e8;
+    }
+    .catalog-empty-state-icon-stroke {
+        stroke: #676767;
+    }
+    .featured-product-badges span {
+        font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-weight: 600 !important;
+    }
+</style>
+<%
+    const hasProducts = block.data.products && block.data.products.length > 0;
+    const sectionTitle = block.data.title || 'Featured Products';
+    const titleFontFamily = getTemplatedValue(block.data.title_fontFamily);
+    const titleFontColor = getTemplatedValue(block.data.title_fontColor);
+    let titleDropShadow = getTemplatedValue(block.data.title_dropShadow);
+
+    if (titleDropShadow === 'on') {
+        titleDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+    }
+
+    const titleStyle = {};
+    if (titleFontFamily) titleStyle.fontFamily = titleFontFamily;
+    if (titleFontColor) titleStyle.color = titleFontColor;
+    if (titleDropShadow) titleStyle['text-shadow'] = titleDropShadow;
+
+    const titleStyleString = Object.entries(titleStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+    const titleTitle = (typeof sectionTitle === 'string' ? sectionTitle.replace(/"/g, '&quot;') : sectionTitle);
+%>
+<section class="bg-background">
+    <div class="mx-auto max-w-[1600px] px-4 pt-[50px] pb-[50px] md:px-8 md:pt-[65px] md:pb-[65px] lg:px-12 lg:pt-[80px] lg:pb-[90px] xl:pb-[115px]">
+        <!-- Mobile: Centered title -->
+        <h2
+            class="text-[25px] font-urbanist font-medium leading-tight text-foreground mb-[40px] text-center sm:hidden line-clamp-2 max-w-[280px] min-w-0 mx-auto"
+            title="<%= titleTitle %>"
+            <% if (titleStyleString) { %>style="<%= titleStyleString %>"<% } %>
+        ><%= sectionTitle %></h2>
+
+        <!-- Desktop: Title with View All link -->
+        <div class="hidden sm:flex items-center justify-between lg:mb-[55px] mb-[50px]">
+            <h2
+                class="font-urbanist flex-1 min-w-0 pr-4 text-[25px] md:text-[35px] lg:text-[36px] xl:text-[40px] font-medium leading-tight text-foreground line-clamp-2 lg:line-clamp-1"
+                title="<%= titleTitle %>"
+                <% if (titleStyleString) { %>style="<%= titleStyleString %>"<% } %>
+            >
+                <%= sectionTitle %>
+            </h2>
+            <% if (hasProducts) { %>
+            <a
+                href="/products"
+                class="featured-products-btn inline-flex w-max max-w-full min-w-0 items-center justify-center gap-1.5 overflow-hidden rounded-full border bg-transparent px-7 py-4 font-ibm-plex-sans text-[14px] md:text-[17px] lg:text-[15px] font-medium leading-none text-[#171717] no-underline transition-[background-color,border-color,transform] duration-200 active:scale-[0.98]"
+            >
+                <span class="min-w-0 truncate">View All</span>
+                <svg
+                    class="shrink-0"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M6 4L10 8L6 12"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+            </a>
+            <% } %>
+        </div>
+
+        <% if (hasProducts) { %>
+        <!-- Mobile: 2-column grid -->
+        <div class="grid grid-cols-2 gap-3 sm:hidden mb-6">
+                <% block.data.products.forEach((product, index) => { %>
+                    <%
+                        const productId = product._id?.$oid || product._id?.toString() || product._id;
+                        const productSlug = product.slug || '';
+                        const productName = product.name || 'Product';
+                        const productBrand = product.brand || '';
+                        const price = parseFloat(product.price) || 0;
+                        const originalPrice = product.originalPrice ? parseFloat(product.originalPrice) : null;
+                        // imageUrls is now enriched at fetch time by repository
+                        const productImages = (product.imageUrls || []).slice(0, 2).map((img) => typeof img === 'string' ? { url: img, fitMode: 'cover' } : img || {});
+                        const productImage = productImages.length > 0 ? productImages[0] : null;
+                        const hasMultipleImages = productImages.length > 1;
+                        const inStock = product.inStock !== false;
+                        const hideProductPrice = product.hideProductPrice;
+                        const isOnSale = product.isOnSale === true;
+                        const isNew = product.isNew === true;
+                        const isCustomisable = product.isCustomisable === true;
+                        const isDigital = product.isDigital === true;
+                        // discountPercentage is now enriched at fetch time by repository
+                        const discountPercentage = product.discountPercentage ?? 0;
+                        const avgRating = product.customerRatings?.avgRating || 0;
+                        const totalReviews = product.customerRatings?.totalReviews || 0;
+                    %>
+                    <a href="/store/product/details?p=<%= productSlug %>" class="bg-white overflow-hidden transition-opacity duration-200 cursor-pointer block <%= inStock ? 'hover:opacity-90' : '' %>" data-product-card>
+                        <div class="relative bg-gray-50 overflow-hidden">
+                            <% if (productImage && productImage.url) { %>
+                                <div class="relative w-full h-[220px] overflow-hidden product-image-container">
+                                    <% productImages.forEach((img, imgIndex) => { 
+                                        const objectClass = img && img.fitMode === 'fit' ? 'object-contain' : 'object-cover';
+                                    %>
+                                        <img 
+                                            src="<%= img.url %>" 
+                                            alt="<%= productName %>" 
+                                            class="product-image absolute inset-0 w-full h-[220px] <%= objectClass %> transition-transform duration-300 ease-in-out <%= imgIndex === 0 ? 'translate-x-0' : 'translate-x-full' %>"
+                                            data-image-index="<%= imgIndex %>"
+                                        >
+                                    <% }); %>
+                                </div>
+                            <% } else { %>
+                                <div class="w-full h-[220px] bg-gray-50 flex items-center justify-center">
+                                    <i class="fas fa-box text-5xl text-gray-300"></i>
+                                </div>
+                            <% } %>
+                            <div class="absolute top-2 left-2 flex flex-wrap gap-1.5 max-w-[calc(100%-1rem)] featured-product-badges font-ibm-plex-sans font-semibold">
+                                <% if (isDigital) { %>
+                                    <span class="bg-[#2563EB] text-white text-[10px] font-ibm-plex-sans font-semibold uppercase px-1 py-1">DIGITAL</span>
+                                <% } %>
+                                <% if (isOnSale && inStock) { %>
+                                    <span class="bg-red-500 text-white text-[10px] font-ibm-plex-sans font-semibold uppercase px-1 py-1">SALE</span>
+                                <% } else if (originalPrice && originalPrice > price && inStock && discountPercentage > 0) { %>
+                                    <span class="bg-red-600 text-white text-[10px] font-ibm-plex-sans font-semibold uppercase px-1 py-1"><%= discountPercentage %>% OFF</span>
+                                <% } %>
+                                <% if (isNew && inStock) { %>
+                                    <span class="bg-[#daff0f] text-[#2c2c2c] text-[10px] font-ibm-plex-sans font-semibold uppercase px-1 py-1">NEW!</span>
+                                <% } %>
+                                <% if (isCustomisable && inStock) { %>
+                                    <span class="bg-[#985AED] text-white text-[10px] font-ibm-plex-sans font-semibold uppercase px-1 py-1">CUSTOMISABLE</span>
+                                <% } %>
+                            </div>
+                            <% if (totalReviews > 0) { %>
+                            <div class="absolute bottom-2 left-2 flex items-center gap-1 rounded px-1.5 py-0.5 bg-black/65 text-white text-[10px] font-ibm-plex-sans font-medium">
+                                <span><%= avgRating %></span>
+                                <i class="fas fa-star text-[9px] text-[#DEAA1B]"></i>
+                                (<%= totalReviews %> reviews)
+                            </div>
+                            <% } %>
+                        </div>
+                        <div class="py-[18px] px-[14px] border border-gray-200 flex flex-col">
+                            <h3 class="font-ibm-plex-sans font-regular text-black text-[12px] sm:text-[13px] mb-1 max-w-full min-w-0 line-clamp-2">
+                                <%= productName %>
+                            </h3>
+                            <% if (productBrand) { %>
+                                <p class="hidden sm:block text-[12px] text-gray-500 font-ibm-plex-sans font-normal mb-2">
+                                    <%= productBrand %>
+                                </p>
+                            <% } %>
+                            <% if (inStock && !hideProductPrice) { %>
+                            <div class="flex items-center space-x-2 mt-2 sm:mt-auto">
+                                <span class="font-inter font-semibold text-[12px] text-black">
+                                    <%= currencySymbol %><%= price.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 }) %>
+                                </span>
+                                <% if (originalPrice && originalPrice > price) { %>
+                                    <span class="text-[11px] line-through font-urbanist font-normal" style="color: #6E6E6E;">
+                                        <%= currencySymbol %><%= originalPrice.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 }) %>
+                                    </span>
+                                <% } %>
+                            </div>
+                            <% } else if (!inStock) { %>
+                            <div class="mt-2 sm:mt-auto">
+                                <span class="font-ibm-plex-sans font-medium text-[10px] uppercase" style="color: #C31616;"><%= isDigital ? 'PRODUCT UNAVAILABLE' : 'OUT OF STOCK' %></span>
+                            </div>
+                            <% } %>
+                        </div>
+                    </a>
+                <% }) %>
+        </div>
+
+        <!-- Mobile: View All button -->
+        <div class="flex justify-center sm:hidden mt-8 mb-6">
+            <a
+                href="/products"
+                class="featured-products-btn inline-flex w-max max-w-full min-w-0 items-center justify-center gap-1.5 overflow-hidden rounded-full border bg-transparent px-7 py-4 font-ibm-plex-sans text-[14px] md:text-[17px] lg:text-[15px] font-medium leading-none text-[#171717] no-underline transition-[background-color,border-color,transform] duration-200 active:scale-[0.98]"
+            >
+                <span class="min-w-0 truncate">View All</span>
+                <svg
+                    class="shrink-0"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M6 4L10 8L6 12"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+            </a>
+        </div>
+
+        <!-- Desktop: Grid layout -->
+        <div class="hidden sm:grid sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6 md:mb-12">
+                <% block.data.products.forEach((product, index) => { %>
+                    <%
+                        const productId = product._id?.$oid || product._id?.toString() || product._id;
+                        const productSlug = product.slug || '';
+                        const productName = product.name || 'Product';
+                        const productBrand = product.brand || '';
+                        const price = parseFloat(product.price) || 0;
+                        const originalPrice = product.originalPrice ? parseFloat(product.originalPrice) : null;
+                        // imageUrls is now enriched at fetch time by repository
+                        const productImages = (product.imageUrls || []).slice(0, 2).map((img) => typeof img === 'string' ? { url: img, fitMode: 'cover' } : img || {});
+                        const productImage = productImages.length > 0 ? productImages[0] : null;
+                        const hasMultipleImages = productImages.length > 1;
+                        const inStock = product.inStock !== false;
+                        const hideProductPrice = product.hideProductPrice;
+                        const isOnSale = product.isOnSale === true;
+                        const isNew = product.isNew === true;
+                        const isCustomisable = product.isCustomisable === true;
+                        const isDigital = product.isDigital === true;
+                        // discountPercentage is now enriched at fetch time by repository
+                        const discountPercentage = product.discountPercentage ?? 0;
+                        const avgRating = product.customerRatings?.avgRating || 0;
+                        const totalReviews = product.customerRatings?.totalReviews || 0;
+                    %>
+                    <a href="/store/product/details?p=<%= productSlug %>" class="bg-white overflow-hidden transition-opacity duration-200 cursor-pointer flex flex-col border border-gray-200 min-w-0 w-full <%= inStock ? 'hover:opacity-90' : '' %>" data-product-card>
+                        <div class="relative bg-gray-50 flex-shrink-0 overflow-hidden">
+                            <% if (productImage && productImage.url) { %>
+                                <div class="relative w-full h-[220px] md:h-[380px] lg:h-[350px] xl:h-[400px] overflow-hidden product-image-container">
+                                    <% productImages.forEach((img, imgIndex) => { 
+                                        const objectClass = img && img.fitMode === 'fit' ? 'object-contain' : 'object-cover';
+                                    %>
+                                        <img 
+                                            src="<%= img.url %>" 
+                                            alt="<%= productName %>" 
+                                            class="product-image absolute inset-0 w-full h-[220px] md:h-[380px] lg:h-[350px] xl:h-[400px] <%= objectClass %> transition-transform duration-300 ease-in-out <%= imgIndex === 0 ? 'translate-x-0' : 'translate-x-full' %>"
+                                            data-image-index="<%= imgIndex %>"
+                                        >
+                                    <% }); %>
+                                </div>
+                            <% } else { %>
+                                <div class="w-full h-[220px] md:h-[380px] lg:h-[350px] xl:h-[400px] bg-gray-50 flex items-center justify-center">
+                                    <i class="fas fa-box text-6xl text-gray-300"></i>
+                                </div>
+                            <% } %>
+                            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 max-w-[calc(100%-1rem)] featured-product-badges font-ibm-plex-sans font-semibold">
+                                <% if (isDigital) { %>
+                                    <span class="bg-[#2563EB] text-white text-[10px] md:text-[12px] lg:text-xs font-ibm-plex-sans font-semibold uppercase px-1 lg:px-2 py-1">DIGITAL</span>
+                                <% } %>
+                                <% if (isOnSale && inStock) { %>
+                                    <span class="bg-red-500 text-white text-[10px] md:text-[12px] lg:text-xs font-ibm-plex-sans font-semibold uppercase px-1 lg:px-2 py-1">SALE</span>
+                                <% } else if (originalPrice && originalPrice > price && inStock && discountPercentage > 0) { %>
+                                    <span class="bg-red-600 text-white text-[10px] md:text-[12px] lg:text-xs font-ibm-plex-sans font-semibold uppercase px-1 lg:px-2 py-1"><%= discountPercentage %>% OFF</span>
+                                <% } %>
+                                <% if (isNew && inStock) { %>
+                                    <span class="bg-[#daff0f] text-[#2c2c2c] text-[10px] md:text-[12px] lg:text-xs font-ibm-plex-sans font-semibold uppercase px-1 lg:px-2 py-1">NEW!</span>
+                                <% } %>
+                                <% if (isCustomisable && inStock) { %>
+                                    <span class="bg-[#985AED] text-white text-[10px] md:text-[12px] lg:text-xs font-ibm-plex-sans font-semibold uppercase px-1 lg:px-2 py-1">CUSTOMISABLE</span>
+                                <% } %>
+                            </div>
+                            <% if (totalReviews > 0) { %>
+                            <div class="absolute bottom-2 left-2 flex items-center gap-1 rounded px-1.5 py-0.5 bg-black/65 text-white text-[10px] lg:text-[11px] font-ibm-plex-sans font-medium">
+                                <span><%= avgRating %></span>
+                                <i class="fas fa-star text-[9px] lg:text-[10px] text-[#DEAA1B]"></i>
+                                (<%= totalReviews %> reviews)
+                            </div>
+                            <% } %>
+                        </div>
+                        <div class="p-[25px] pb-[12px] border-t border-gray-200 h-[130px] justify-between flex flex-col">
+                            <div class="flex flex-col items-start">
+                                <h3 class="font-ibm-plex-sans font-regular text-black text-[14px] md:text-[17px] lg:text-[16px] mb-2 max-w-full min-w-0 line-clamp-2 lg:line-clamp-1">
+                                    <%= productName %>
+                                </h3>
+                                <% if (productBrand) { %>
+                                    <p class="text-[13px] md:text-[15px] lg:text-[13px] text-gray-500 font-ibm-plex-sans font-normal mb-1 line-clamp-1">
+                                        <%= productBrand %>
+                                    </p>
+                                <% } %>
+                            </div>
+                            <% if (inStock && !hideProductPrice) { %>
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-inter font-medium text-[12px] md:text-[17px] lg:text-[16px] text-black">
+                                        <%= currencySymbol %><%= price.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 }) %>
+                                    </span>
+                                    <% if (originalPrice && originalPrice > price) { %>
+                                        <span class="text-[11px] md:text-[15px] lg:text-[13px] line-through font-inter font-normal" style="color: #6E6E6E;">
+                                            <%= currencySymbol %><%= originalPrice.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 }) %>
+                                        </span>
+                                    <% } %>
+                                </div>
+                            </div>
+                            <% } else if (!inStock) { %>
+                            <div class="mb-2">
+                                <span class="font-ibm-plex-sans font-medium text-[10px] md:text-[12px] lg:text-[12px] uppercase" style="color: #C31616;"><%= isDigital ? 'PRODUCT UNAVAILABLE' : 'OUT OF STOCK' %></span>
+                            </div>
+                            <% } %>
+                        </div>
+                    </a>
+                <% }) %>
+        </div>
+        <% } else { %>
+        <div
+            class="catalog-empty-state flex w-full flex-col items-center justify-center rounded-2xl px-6 py-10 text-center md:py-12"
+            role="status"
+            aria-label="No products"
+        >
+            <svg class="catalog-empty-state-icon mb-3 h-12 w-12 shrink-0" viewBox="0 0 66 66" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle class="catalog-empty-state-icon-bg" cx="33" cy="33" r="32.5" stroke-width="1"/>
+                <g transform="translate(17.472 17.789)">
+                    <path class="catalog-empty-state-icon-stroke" d="M18.508,14.022h3.006q4.508,0,4.508-4.508V6.508Q26.022,2,21.514,2H18.508Q14,2,14,6.508V9.514Q14,14.022,18.508,14.022Z" transform="translate(4.034 -2)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="catalog-empty-state-icon-stroke" d="M6.508,26.022H9.514q4.508,0,4.508-4.508V18.508Q14.022,14,9.514,14H6.508Q2,14,2,18.508v3.006Q2,26.022,6.508,26.022Z" transform="translate(-2 4.034)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="catalog-empty-state-icon-stroke" d="M8.011,14.022A6.011,6.011,0,1,0,2,8.011,6.011,6.011,0,0,0,8.011,14.022Z" transform="translate(-2 -2)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.34"/>
+                    <path class="catalog-empty-state-icon-stroke" d="M20.011,26.022A6.011,6.011,0,1,0,14,20.011,6.011,6.011,0,0,0,20.011,26.022Z" transform="translate(4.034 4.034)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.34"/>
+                </g>
+            </svg>
+            <p class="m-0 font-ibm-plex-sans text-[15px] font-normal leading-snug text-gray-600 md:text-[16px]">
+                Add products to show up here
+            </p>
+        </div>
+        <% } %>
+    </div>
+</section>
+
+<script>
+(function() {
+    // Only enable image swipe on screens larger than sm (640px)
+    const isLargeScreen = () => window.innerWidth > 640;
+    
+    // Product image hover behavior - single swipe to 2nd image (max 2 images)
+    const productCards = document.querySelectorAll('[data-product-card]');
+    
+    productCards.forEach(card => {
+        const imageContainer = card.querySelector('.product-image-container');
+        if (!imageContainer) return;
+        
+        const images = Array.from(imageContainer.querySelectorAll('.product-image')).slice(0, 2);
+        if (images.length <= 1) return;
+        
+        let currentIndex = 0;
+        
+        const showImage = (index) => {
+            images.forEach((img, i) => {
+                if (i === index) {
+                    img.style.transform = 'translateX(0)';
+                } else if (i < index) {
+                    img.style.transform = 'translateX(-100%)';
+                } else {
+                    img.style.transform = 'translateX(100%)';
+                }
+            });
+        };
+        
+        const onHoverStart = () => {
+            if (!isLargeScreen()) return;
+            if (currentIndex !== 0) return;
+            currentIndex = 1;
+            showImage(1);
+        };
+        
+        const onHoverEnd = () => {
+            currentIndex = 0;
+            showImage(0);
+        };
+        
+        card.addEventListener('mouseenter', onHoverStart);
+        card.addEventListener('mouseleave', onHoverEnd);
+    });
+})();
+</script>

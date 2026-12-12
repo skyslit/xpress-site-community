@@ -1,0 +1,19 @@
+{{companyName}} - Cancellation request update
+
+Dear {{customerName}},
+
+{{introMessage}}
+
+Reason: {{rejectionReason}}
+
+{{closingMessage}}
+
+Order number: {{orderNumber}}
+Order date: {{orderDate}}
+Current status: {{orderStatus}}
+Payment status: {{paymentStatus}}
+Order total: {{currencySymbol}}{{total}}
+
+View your order: {{orderUrl}}
+
+Questions? Contact us at {{contactEmail}}

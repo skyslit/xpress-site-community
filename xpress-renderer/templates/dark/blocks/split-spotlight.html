@@ -1,0 +1,192 @@
+<!-- Split Spotlight (Dark) -->
+<%
+    const overline = block.data.overline || '';
+    const headline = block.data.headline || '';
+    const subheading = block.data.subheading || '';
+    const buttonText = block.data.buttonText || '';
+    const showButton = block.data.showButton !== false;
+    const videoRender = block.data.videoRender || null;
+    const imageSrcs = block.data.imageSrcs || null;
+    const buttonHref = resolveButtonHref(block.data.buttonAction);
+    const hasButtonLink = block.data.buttonAction && block.data.buttonAction.type && block.data.buttonAction.type !== 'no-link' && buttonHref && buttonHref !== '#';
+    const openInNewTab = hasButtonLink && (block.data.buttonAction.type === 'external' || block.data.buttonAction.type === 'link') && block.data.buttonAction.openInNewTab !== false;
+
+    const overlineFontFamily = getTemplatedValue(block.data.overline_fontFamily);
+    const headlineFontFamily = getTemplatedValue(block.data.headline_fontFamily);
+    const subheadingFontFamily = getTemplatedValue(block.data.subheading_fontFamily);
+    const overlineFontColor = getTemplatedValue(block.data.overline_fontColor);
+    const headlineFontColor = getTemplatedValue(block.data.headline_fontColor);
+    const subheadingFontColor = getTemplatedValue(block.data.subheading_fontColor);
+    let overlineDropShadow = getTemplatedValue(block.data.overline_dropShadow);
+    let headlineDropShadow = getTemplatedValue(block.data.headline_dropShadow);
+    let subheadingDropShadow = getTemplatedValue(block.data.subheading_dropShadow);
+
+    if (overlineDropShadow === 'on') {
+        overlineDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+    }
+    if (headlineDropShadow === 'on') {
+        headlineDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+    }
+    if (subheadingDropShadow === 'on') {
+        subheadingDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+    }
+
+    const overlineStyle = {};
+    const headlineStyle = {};
+    const subheadingStyle = {};
+
+    if (overlineFontFamily) overlineStyle.fontFamily = overlineFontFamily;
+    if (headlineFontFamily) headlineStyle.fontFamily = headlineFontFamily;
+    if (subheadingFontFamily) subheadingStyle.fontFamily = subheadingFontFamily;
+    if (overlineFontColor) overlineStyle.color = overlineFontColor;
+    if (headlineFontColor) headlineStyle.color = headlineFontColor;
+    if (subheadingFontColor) subheadingStyle.color = subheadingFontColor;
+    if (overlineDropShadow) overlineStyle['text-shadow'] = overlineDropShadow;
+    if (headlineDropShadow) headlineStyle['text-shadow'] = headlineDropShadow;
+    if (subheadingDropShadow) subheadingStyle['text-shadow'] = subheadingDropShadow;
+
+    const overlineStyleString = Object.entries(overlineStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+    const headlineStyleString = Object.entries(headlineStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+    const subheadingStyleString = Object.entries(subheadingStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+    const overlineTitle = (typeof overline === 'string' ? overline.replace(/"/g, '&quot;') : overline);
+    const headlineTitle = (typeof headline === 'string' ? headline.replace(/"/g, '&quot;') : headline);
+    const subheadingTitle = (typeof subheading === 'string' ? subheading.replace(/"/g, '&quot;') : subheading);
+    const buttonTextTitle = (typeof buttonText === 'string' ? buttonText.replace(/"/g, '&quot;') : buttonText);
+
+    const buttonShape = getTemplatedValue(block.data.button_shape);
+    const buttonFontColor = getTemplatedValue(block.data.button_fontColor);
+    const buttonBorder = getTemplatedValue(block.data.button_border);
+    const buttonBorderColor = getTemplatedValue(block.data.button_borderColor);
+
+    let buttonRadiusClass = 'rounded-full';
+    if (buttonShape === 'rectangle') {
+        buttonRadiusClass = 'rounded-none';
+    } else if (buttonShape === 'rounded') {
+        buttonRadiusClass = 'rounded-xl';
+    }
+
+    let buttonBorderClass = 'border border-border';
+    if (buttonBorder === 'off') {
+        buttonBorderClass = 'border-0';
+    } else if (buttonBorderColor) {
+        buttonBorderClass = 'border';
+    }
+
+    const buttonStyle = {};
+    if (buttonFontColor) buttonStyle.color = buttonFontColor;
+    if (buttonBorderColor && buttonBorder !== 'off') {
+        buttonStyle['border-color'] = buttonBorderColor;
+    }
+    const buttonStyleString = Object.entries(buttonStyle)
+        .map(([k, v]) => `${k}: ${v} !important`)
+        .join(';');
+    const buttonTextColorClass = buttonFontColor ? '' : 'text-foreground';
+    const buttonClass = [
+        'split-spotlight-btn inline-flex mt-8 w-max max-w-full min-w-0 items-center justify-center gap-1.5 overflow-hidden bg-transparent px-7 py-4 font-ibm-plex-sans text-[14px] md:text-[17px] lg:text-[15px] font-medium leading-none no-underline transition-[background-color,border-color,transform] duration-200 active:scale-[0.98]',
+        buttonRadiusClass,
+        buttonBorderClass,
+        buttonTextColorClass,
+    ].filter(Boolean).join(' ');
+%>
+<style>
+    .split-spotlight-headline,
+    .split-spotlight-subheading {
+        min-width: 0;
+        width: 100%;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .split-spotlight-headline {
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+    .split-spotlight-subheading {
+        -webkit-line-clamp: 6;
+        line-clamp: 6;
+    }
+    .split-spotlight-btn:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-color: rgba(237, 237, 237, 0.9);
+    }
+</style>
+<section class="w-full bg-background">
+    <div class="grid grid-cols-1 lg:grid-cols-2 lg:min-h-[680px]">
+        <div class="relative min-h-[340px] sm:min-h-[380px] md:min-h-[420px] lg:min-h-full overflow-hidden">
+            <% if (videoRender) { %>
+                <%- renderMutedSiteVideo({
+                    video: videoRender,
+                    className: 'absolute inset-0 w-full h-full object-cover'
+                }) %>
+            <% } else if (imageSrcs && (imageSrcs.lg || imageSrcs.md || imageSrcs.sm)) { %>
+                <%- renderResponsiveImage({
+                    srcs: imageSrcs,
+                    alt: headline,
+                    className: 'absolute inset-0 w-full h-full object-cover'
+                }) %>
+            <% } else { %>
+                <div
+                    class="absolute inset-0 flex items-center justify-center bg-[linear-gradient(160deg,#1a2332_0%,#0d1117_45%,#1f2937_100%)]"
+                    aria-hidden="true"
+                >
+                    <i class="fas fa-image text-5xl text-muted"></i>
+                </div>
+            <% } %>
+        </div>
+
+        <div class="flex flex-col justify-center bg-surface px-[35px] pt-[50px] pb-[60px] sm:px-10 sm:pt-12 sm:pb-12 md:px-[60px] md:pt-14 md:pb-[60px] lg:py-16 lg:pl-20 lg:pr-14 xl:pl-24 xl:pr-16 border-t border-border lg:border-t-0 lg:border-l">
+            <% if (overline) { %>
+                <p
+                    class="m-0 mb-3 w-full min-w-0 truncate font-ibm-plex-sans text-[11px] md:text-[13px] font-medium uppercase tracking-[0.2em] text-muted-foreground"
+                    title="<%= overlineTitle %>"
+                    <% if (overlineStyleString) { %>style="<%= overlineStyleString %>"<% } %>
+                >
+                    <%= overline %>
+                </p>
+            <% } %>
+            <h2
+                class="split-spotlight-headline m-0 mb-4 line-clamp-3 w-full min-w-0 max-w-none font-urbanist text-[32px] font-semibold leading-[1.1] text-foreground md:text-[41px] md:max-w-3xl lg:text-[52px] lg:max-w-lg"
+                title="<%= headlineTitle %>"
+                <% if (headlineStyleString) { %>style="<%= headlineStyleString %>"<% } %>
+            >
+                <%= headline %>
+            </h2>
+            <% if (subheading) { %>
+                <p
+                    class="split-spotlight-subheading m-0 line-clamp-6 w-full min-w-0 max-w-md font-ibm-plex-sans text-[15px] md:text-[17px] font-normal leading-relaxed text-muted-foreground md:max-w-3xl lg:max-w-md"
+                    title="<%= subheadingTitle %>"
+                    <% if (subheadingStyleString) { %>style="<%= subheadingStyleString %>"<% } %>
+                >
+                    <%= subheading %>
+                </p>
+            <% } %>
+            <% if (showButton && buttonText && hasButtonLink) { %>
+                <a
+                    href="<%= buttonHref %>"
+                    class="<%= buttonClass %>"
+                    <% if (buttonStyleString) { %>style="<%= buttonStyleString %>"<% } %>
+                    <% if (openInNewTab) { %>target="_blank" rel="noopener noreferrer"<% } %>
+                >
+                    <span class="min-w-0 truncate" title="<%= buttonTextTitle %>"><%= buttonText %></span>
+                    <svg
+                        class="shrink-0"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M6 4L10 8L6 12"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+                </a>
+            <% } %>
+        </div>
+    </div>
+</section>

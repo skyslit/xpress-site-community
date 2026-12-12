@@ -1,0 +1,54 @@
+<!-- Simple Statement -->
+<%
+    const statement =
+        block.data.statement ||
+        '';
+    const attribution = block.data.attribution || '';
+
+    const statementFontFamily = getTemplatedValue(block.data.statement_fontFamily);
+    const statementFontColor = getTemplatedValue(block.data.statement_fontColor);
+    let statementDropShadow = getTemplatedValue(block.data.statement_dropShadow);
+    const attributionFontFamily = getTemplatedValue(block.data.attribution_fontFamily);
+    const attributionFontColor = getTemplatedValue(block.data.attribution_fontColor);
+    let attributionDropShadow = getTemplatedValue(block.data.attribution_dropShadow);
+
+    if (statementDropShadow === 'on') {
+        statementDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+    }
+    if (attributionDropShadow === 'on') {
+        attributionDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+    }
+
+    const statementStyle = {};
+    const attributionStyle = {};
+
+    if (statementFontFamily) statementStyle.fontFamily = statementFontFamily;
+    if (statementFontColor) statementStyle.color = statementFontColor;
+    if (statementDropShadow) statementStyle['text-shadow'] = statementDropShadow;
+    if (attributionFontFamily) attributionStyle.fontFamily = attributionFontFamily;
+    if (attributionFontColor) attributionStyle.color = attributionFontColor;
+    if (attributionDropShadow) attributionStyle['text-shadow'] = attributionDropShadow;
+
+    const statementStyleString = Object.entries(statementStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+    const attributionStyleString = Object.entries(attributionStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+%>
+<section class="bg-background py-14 md:py-16 lg:py-20">
+    <div class="mx-auto max-w-[1600px] px-[35px] md:px-8 lg:px-12">
+        <div class="mx-auto max-w-3xl md:max-w-xl lg:max-w-3xl text-center">
+            <p
+                class="font-ibm-plex-sans text-[20px] md:text-[22px] font-normal leading-relaxed text-foreground"
+                <% if (statementStyleString) { %>style="<%= statementStyleString %>"<% } %>
+            >
+                <%= statement %>
+            </p>
+            <% if (attribution) { %>
+                <p
+                    class="mt-5 md:mt-6 font-ibm-plex-sans text-[14px] md:text-[15px] font-normal leading-relaxed text-muted-foreground"
+                    <% if (attributionStyleString) { %>style="<%= attributionStyleString %>"<% } %>
+                >
+                    <%= attribution %>
+                </p>
+            <% } %>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,76 @@
+<% 
+  const title = page?.policyTitle || 'Policy';
+  const content = page?.policyContentHtml || page?.policyContent || '';
+  const lastUpdated = page?.lastUpdated || '';
+%>
+
+<style>
+  .policy-content p,
+  .policy-content ul,
+  .policy-content ol,
+  .policy-content li {
+    font-weight: 400 !important;
+  }
+
+  .policy-content h1 {
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    font-weight: 500 !important;
+  }
+
+  .policy-content strong,
+  .policy-content b {
+    font-weight: 700 !important;
+  }
+
+  .policy-content h2,
+  .policy-content h3,
+  .policy-content h4,
+  .policy-content h5,
+  .policy-content h6,
+  .policy-content p,
+  .policy-content a,
+  .policy-content ul,
+  .policy-content ol,
+  .policy-content li,
+  .policy-content strong,
+  .policy-content b,
+  .policy-content blockquote,
+  .policy-content code,
+  .policy-content pre,
+  .policy-content div {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  }
+</style>
+
+<div class="max-w-[1600px] mx-auto px-6 sm:px-10 md:px-24 lg:px-36 xl:px-48 pt-10 pb-10 md:pt-16 lg:pt-16 items-center justify-center min-h-screen">
+
+    <!-- Main Content -->
+    <div class="flex flex-col lg:flex-row items-center justify-center gap-8">
+      <div class="flex-1 lg:w-3/5">
+        <% if (content && content.trim()) { %>
+          <div class="policy-content
+            [&_p]:text-gray-700 [&_p]:mb-5 [&_p]:leading-6 [&_p]:text-[13px] [&_p]:sm:text-[16px] [&_p]:font-normal
+            [&_a]:text-blue-600 [&_a]:underline
+            [&_h1]:text-left [&_h1]:lg:text-center [&_h1]:text-[27px] [&_h1]:sm:text-4xl [&_h1]:md:text-[34px] [&_h1]:lg:text-[38px] [&_h1]:font-medium [&_h1]:text-gray-900 [&_h1]:mb-6 [&_h1]:md:mb-8
+            [&_h2]:text-[17px] [&_h2]:sm:text-lg [&_h2]:md:text-xl [&_h2]:font-semibold [&_h2]:text-gray-900 [&_h2]:mt-10 [&_h2]:md:mt-12 [&_h2]:mb-4
+            [&_h3]:text-[16px] [&_h3]:sm:text-[17px] [&_h3]:md:text-[19px] [&_h3]:font-semibold [&_h3]:text-gray-900 [&_h3]:mb-4
+            [&_ul]:list-disc [&_ul]:list-inside [&_ul]:space-y-4 [&_ul]:text-gray-700 [&_ul]:leading-6 [&_ul]:text-[13px] [&_ul]:sm:text-[16px] [&_ul]:font-normal [&_ul]:mb-2
+            [&_ol]:list-decimal [&_ol]:list-inside [&_ol]:space-y-4 [&_ol]:text-gray-700 [&_ol]:leading-6 [&_ol]:text-[13px] [&_ol]:sm:text-[16px] [&_ol]:font-normal [&_ol]:mb-2
+            [&_li]:text-gray-700 [&_li]:leading-6 [&_li]:text-[13px] [&_li]:sm:text-[16px] [&_li]:font-normal
+            [&_strong]:font-bold [&_strong]:text-gray-700 [&_strong]:leading-6 [&_strong]:text-[13px] [&_strong]:sm:text-[16px]
+            [&_b]:font-bold [&_b]:text-gray-700 [&_b]:leading-6 [&_b]:text-[13px] [&_b]:sm:text-[16px]
+            [&_blockquote]:border-l-4 [&_blockquote]:border-gray-300 [&_blockquote]:pl-4 [&_blockquote]:text-gray-700
+            [&_code]:bg-gray-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-gray-900
+            [&_pre]:bg-gray-100 [&_pre]:p-4 [&_pre]:rounded [&_pre]:overflow-x-auto [&_pre]:text-gray-900
+            [&_div]:mb-8
+          ">
+            <%- content %>
+          </div>
+        <% } else { %>
+          <p class="policy-content text-gray-700">This document is not available.</p>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+

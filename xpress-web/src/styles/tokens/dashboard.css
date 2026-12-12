@@ -1,0 +1,234 @@
+/*
+ * Dashboard-specific surface tokens.
+ * Light mode uses soft pastels; dark mode uses tinted surfaces + visible borders.
+ */
+
+:root {
+  /* Action card surfaces */
+  --dashboard-action-new-orders-bg: #fff1b7;
+  --dashboard-action-ship-bg: #fff8db;
+  --dashboard-action-unpaid-bg: #fff8db;
+  --dashboard-action-cancellation-bg: rgb(254 243 199);
+  --dashboard-action-cancellation-icon-bg: rgb(255 255 255 / 0.55);
+  --dashboard-action-cancellation-icon: rgb(180 83 9);
+  --dashboard-action-refund-bg: rgb(255 232 232);
+  --dashboard-action-reviews-bg: rgb(255 244 229);
+  --dashboard-action-reviews-icon-bg: rgb(255 255 255 / 0.55);
+  --dashboard-action-reviews-icon: rgb(194 65 12);
+  --dashboard-action-abandoned-carts-bg: #e8f3ff;
+  --dashboard-action-abandoned-carts-icon-bg: rgb(255 255 255 / 0.55);
+  --dashboard-action-abandoned-carts-icon: #1d4ed8;
+
+  --dashboard-panel-bg: var(--card);
+  --dashboard-panel-border: var(--border);
+  --dashboard-panel-ring: rgb(0 0 0 / 0.04);
+  --dashboard-metric-dash-border: #bfbfbf;
+  --dashboard-metric-bg: #fafafa;
+  --dashboard-step-highlight: rgb(255 250 224 / 0.85);
+}
+
+.dark {
+  --dashboard-action-new-orders-bg: rgb(234 179 8 / 0.18);
+  --dashboard-action-ship-bg: rgb(245 158 11 / 0.12);
+  --dashboard-action-unpaid-bg: rgb(234 179 8 / 0.14);
+  --dashboard-action-cancellation-bg: rgb(217 119 6 / 0.12);
+  --dashboard-action-cancellation-icon-bg: rgb(251 191 36 / 0.12);
+  --dashboard-action-cancellation-icon: rgb(252 211 77);
+  --dashboard-action-refund-bg: rgb(239 68 68 / 0.1);
+  --dashboard-action-reviews-bg: rgb(249 115 22 / 0.1);
+  --dashboard-action-reviews-icon-bg: rgb(251 146 60 / 0.12);
+  --dashboard-action-reviews-icon: rgb(253 186 116);
+  --dashboard-action-abandoned-carts-bg: rgb(59 130 246 / 0.12);
+  --dashboard-action-abandoned-carts-icon-bg: rgb(96 165 250 / 0.12);
+  --dashboard-action-abandoned-carts-icon: rgb(147 197 253);
+
+  --dashboard-panel-bg: var(--surface);
+  --dashboard-panel-border: rgb(255 255 255 / 0.08);
+  --dashboard-panel-ring: rgb(255 255 255 / 0.06);
+  --dashboard-metric-dash-border: #bfbfbf;
+  --dashboard-metric-bg: rgb(250 250 250 / 0.06);
+  --dashboard-step-highlight: rgb(250 204 21 / 0.08);
+}
+
+.dashboard-panel {
+  border-radius: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--dashboard-panel-border);
+  background-color: var(--dashboard-panel-bg);
+  box-shadow:
+    0 0 0 1px var(--dashboard-panel-ring),
+    0 1px 2px 0 rgb(0 0 0 / 0.04);
+}
+
+.dark .dashboard-panel {
+  box-shadow: 0 0 0 1px var(--dashboard-panel-ring);
+}
+
+.dashboard-metric-tile {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px dashed var(--dashboard-metric-dash-border);
+  background-color: var(--dashboard-metric-bg);
+}
+
+@media (min-width: 640px) {
+  .dashboard-metric-tile {
+    padding: 1rem 1.25rem;
+  }
+}
+
+.dashboard-dashed-rule {
+  border-top: 1px dashed rgb(173 173 173 / 0.7);
+}
+
+.dark .dashboard-dashed-rule {
+  border-top-color: rgb(255 255 255 / 0.16);
+}
+
+/* Take-action alert cards */
+.dashboard-action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  height: 100%;
+  border: none;
+  border-radius: 1.25rem;
+  padding: 0.875rem 1rem 1rem;
+  text-align: left;
+}
+
+.dashboard-action-card__header {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dashboard-action-card__icon {
+  display: flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+}
+
+.dashboard-action-card__icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.dashboard-action-card__icon--lottie {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0;
+}
+
+.dashboard-action-card__lottie {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  pointer-events: none;
+}
+
+.dashboard-action-card__label {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-bricolage);
+  font-size: 0.8125rem;
+  font-weight: 300;
+  line-height: 1.3;
+  color: var(--foreground);
+}
+
+@media (max-width: 639px) {
+  .dashboard-action-card__label {
+    white-space: normal;
+  }
+}
+
+.dashboard-action-card__count {
+  padding-left: 0.15rem;
+  font-family: var(--font-bricolage);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+
+@media (min-width: 640px) {
+  .dashboard-action-card__count {
+    font-size: 2rem;
+  }
+}
+
+.dashboard-action-card__arrow {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  color: #000;
+  transition: transform 0.15s ease;
+}
+
+.dark .dashboard-action-card__arrow {
+  color: #fff;
+}
+
+.dashboard-action-card:hover .dashboard-action-card__arrow {
+  transform: translateX(2px);
+}
+
+.dashboard-action-card--new_orders {
+  background-color: var(--dashboard-action-new-orders-bg);
+}
+
+.dashboard-action-card--to_ship {
+  background-color: var(--dashboard-action-ship-bg);
+}
+
+.dashboard-action-card--unpaid {
+  background-color: var(--dashboard-action-unpaid-bg);
+}
+
+.dashboard-action-card--cancellation_requested {
+  background-color: var(--dashboard-action-cancellation-bg);
+}
+
+.dashboard-action-card--cancellation_requested .dashboard-action-card__icon {
+  background-color: var(--dashboard-action-cancellation-icon-bg);
+  color: var(--dashboard-action-cancellation-icon);
+}
+
+.dashboard-action-card--awaiting_refund {
+  background-color: var(--dashboard-action-refund-bg);
+}
+
+.dashboard-action-card--reviews {
+  background-color: var(--dashboard-action-reviews-bg);
+}
+
+.dashboard-action-card--reviews .dashboard-action-card__icon {
+  background-color: var(--dashboard-action-reviews-icon-bg);
+  color: var(--dashboard-action-reviews-icon);
+}
+
+.dashboard-action-card--abandoned_carts {
+  background-color: var(--dashboard-action-abandoned-carts-bg);
+}
+
+.dashboard-action-card--abandoned_carts .dashboard-action-card__icon {
+  background-color: var(--dashboard-action-abandoned-carts-icon-bg);
+  color: var(--dashboard-action-abandoned-carts-icon);
+}

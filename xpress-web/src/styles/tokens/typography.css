@@ -1,0 +1,13 @@
+/*
+ * Typography tokens — Geist Sans for UI/body, Geist Mono for code,
+ * Bricolage / Jakarta / Plex / Inter for display.
+ */
+
+:root {
+  --font-sans: 'Geist Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --font-bricolage: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-jakarta: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --font-plex: 'IBM Plex Sans Variable', system-ui, sans-serif;
+  --font-inter: 'Inter Variable', system-ui, sans-serif;
+}

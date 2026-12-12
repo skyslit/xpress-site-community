@@ -1,0 +1,53 @@
+{{companyName}} - Order {{orderNumber}}
+
+Order Status: {{status}}
+
+Dear {{customerName}},
+
+Thank you for your order! Here are the details:
+
+ORDER INFORMATION
+================
+Order Number: {{orderNumber}}
+Order Date: {{orderDate}}
+Status: {{status}}
+Payment Method: {{paymentMethod}}
+Payment Status: {{paymentStatus}}
+
+ORDER ITEMS
+===========
+{{itemsText}}
+
+ORDER SUMMARY
+=============
+{{couponsSectionText}}
+Subtotal: {{currencySymbol}}{{subtotal}}
+Shipping: {{currencySymbol}}{{shipping}}
+Tax: {{currencySymbol}}{{tax}}
+{{pricingExtraRowsText}}
+Total: {{currencySymbol}}{{total}}
+{{paymentBreakdownText}}
+
+DELIVERY INFORMATION
+===================
+Name: {{deliveryName}}
+Phone: {{deliveryPhone}}
+Address: {{deliveryAddress}}
+City: {{deliveryCity}}
+State: {{deliveryState}}
+PIN Code: {{deliveryPinCode}}{{trackingSectionText}}
+
+ORDER TIMELINE
+==============
+{{timelineText}}
+
+VIEW YOUR ORDER
+===============
+{{orderUrl}}
+
+Thank you for your order!
+
+If you have any questions, please contact us at {{contactEmail}}
+
+{{companyName}}
+{{businessAddress}}

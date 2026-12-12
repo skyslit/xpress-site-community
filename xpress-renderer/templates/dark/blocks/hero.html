@@ -1,0 +1,39 @@
+<!-- Hero Section -->
+<%
+    const headline = block.data.headline || 'Welcome';
+    const subtext = block.data.subtext || '';
+    const videoRender = block.data.videoRender || null;
+    const imageSrcs = block.data.imageSrcs || null;
+    const headlineTitle = (typeof headline === 'string' ? headline.replace(/"/g, '&quot;') : headline);
+    const subtextTitle = (typeof subtext === 'string' ? subtext.replace(/"/g, '&quot;') : subtext);
+%>
+<section class="w-full">
+    <!-- Text Section - Top Half -->
+    <div class="bg-background w-full">
+        <div class="mx-auto max-w-[1400px] px-4 md:px-8 lg:px-12 pt-[30px] md:pt-[50px] pb-8 md:pb-[70px]">
+            <div class="flex flex-col items-center text-center justify-center space-y-3 md:space-y-8">
+                <h1 class="font-urbanist font-semibold text-foreground text-[36px] md:text-[48px] lg:text-[72px] leading-tight max-w-[600px] lg:max-w-[1000px] mx-auto line-clamp-4 lg:line-clamp-3 scale-90 md:scale-100 lg:scale-100" title="<%= headlineTitle %>">
+                    <%= headline %>
+                </h1>
+                <p class="text-description-color font-ibm-plex-sans font-normal text-[16px] md:text-[18px] lg:text-[18px] max-w-[355px] sm:max-w-[475px] lg:max-w-[600px] mx-auto leading-relaxed line-clamp-3 scale-90 md:scale-100 lg:scale-100" title="<%= subtextTitle %>">
+                    <%= subtext %>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Media Section - Bottom Half -->
+    <% if (videoRender) { %>
+    <div class="relative w-full h-[400px] md:h-[500px] lg:h-[680px] overflow-hidden bg-black">
+        <%- renderMutedSiteVideo({ video: videoRender }) %>
+    </div>
+    <% } else if (imageSrcs && (imageSrcs.lg || imageSrcs.md || imageSrcs.sm)) { %>
+    <div class="relative w-full h-[400px] md:h-[500px] lg:h-[680px] overflow-hidden">
+        <%- renderResponsiveImage({
+            srcs: imageSrcs,
+            alt: headline,
+            className: 'w-full h-full object-cover'
+        }) %>
+    </div>
+    <% } %>
+</section>

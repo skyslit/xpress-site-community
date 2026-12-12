@@ -1,0 +1,13 @@
+Your Xpress email changed
+
+Your Xpress email was changed successfully.
+
+From: <%= oldEmail %>
+To: <%= newEmail %>
+
+If you did not make this change, please contact support immediately.
+
+---
+This email was sent by Xpress Sites
+WhatsApp: +91 97786 32596
+For support, contact us at support@xpresssites.com

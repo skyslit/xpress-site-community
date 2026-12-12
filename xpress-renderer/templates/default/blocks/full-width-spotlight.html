@@ -1,0 +1,180 @@
+<!-- Full Width Spotlight -->
+<%
+    const headline = (block.data.headline || '').trim();
+    const subheading = (block.data.subheading || '').trim();
+    const buttonText = String(block.data.buttonText ?? 'Explore').trim();
+    const showButton = block.data.showButton !== false;
+    const videoRender = block.data.videoRender || null;
+    const imageSrcs = block.data.imageSrcs || null;
+    const buttonHref = resolveButtonHref(block.data.buttonAction);
+    const hasButtonLink = block.data.buttonAction && block.data.buttonAction.type && block.data.buttonAction.type !== 'no-link' && buttonHref && buttonHref !== '#';
+    const openInNewTab = hasButtonLink && (block.data.buttonAction.type === 'external' || block.data.buttonAction.type === 'link') && block.data.buttonAction.openInNewTab !== false;
+
+    const headlineFontFamily = getTemplatedValue(block.data.headline_fontFamily);
+    const subheadingFontFamily = getTemplatedValue(block.data.subheading_fontFamily);
+    const headlineFontColor = getTemplatedValue(block.data.headline_fontColor);
+    const subheadingFontColor = getTemplatedValue(block.data.subheading_fontColor);
+    let headlineDropShadow = getTemplatedValue(block.data.headline_dropShadow);
+    let subheadingDropShadow = getTemplatedValue(block.data.subheading_dropShadow);
+
+    if (headlineDropShadow === 'on') {
+        headlineDropShadow = '0 1px 3px rgba(0, 0, 0, 0.35)';
+    }
+    if (subheadingDropShadow === 'on') {
+        subheadingDropShadow = '0 1px 3px rgba(0, 0, 0, 0.35)';
+    }
+
+    const headlineStyle = {};
+    const subheadingStyle = {};
+
+    if (headlineFontFamily) headlineStyle.fontFamily = headlineFontFamily;
+    if (subheadingFontFamily) subheadingStyle.fontFamily = subheadingFontFamily;
+    if (headlineFontColor) headlineStyle.color = headlineFontColor;
+    if (subheadingFontColor) subheadingStyle.color = subheadingFontColor;
+    if (headlineDropShadow) headlineStyle['text-shadow'] = headlineDropShadow;
+    if (subheadingDropShadow) subheadingStyle['text-shadow'] = subheadingDropShadow;
+
+    const headlineStyleString = Object.entries(headlineStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+    const subheadingStyleString = Object.entries(subheadingStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+    const headlineTitle = (typeof headline === 'string' ? headline.replace(/"/g, '&quot;') : headline);
+    const subheadingTitle = (typeof subheading === 'string' ? subheading.replace(/"/g, '&quot;') : subheading);
+    const buttonTextTitle = (typeof buttonText === 'string' ? buttonText.replace(/"/g, '&quot;') : buttonText);
+
+    const buttonShape = getTemplatedValue(block.data.button_shape);
+    const buttonFontColor = getTemplatedValue(block.data.button_fontColor);
+    const buttonBorder = getTemplatedValue(block.data.button_border);
+    const buttonBorderColor = getTemplatedValue(block.data.button_borderColor);
+
+    let buttonRadiusClass = 'rounded-full';
+    if (buttonShape === 'rectangle') {
+        buttonRadiusClass = 'rounded-none';
+    } else if (buttonShape === 'rounded') {
+        buttonRadiusClass = 'rounded-xl';
+    }
+
+    let buttonBorderClass = 'border border-white';
+    if (buttonBorder === 'off') {
+        buttonBorderClass = 'border-0';
+    } else if (buttonBorderColor) {
+        buttonBorderClass = 'border';
+    }
+
+    const buttonStyle = {};
+    if (buttonFontColor) buttonStyle.color = buttonFontColor;
+    if (buttonBorderColor && buttonBorder !== 'off') {
+        buttonStyle['border-color'] = buttonBorderColor;
+    }
+    const buttonStyleString = Object.entries(buttonStyle)
+        .map(([k, v]) => `${k}: ${v} !important`)
+        .join(';');
+    const buttonTextColorClass = buttonFontColor ? '' : 'text-white';
+    const buttonClass = [
+        'full-width-spotlight-btn inline-flex w-max max-w-full min-w-0 items-center justify-center gap-2 overflow-hidden bg-transparent px-7 py-4 font-ibm-plex-sans text-[14px] md:text-[15px] font-medium leading-none no-underline',
+        buttonRadiusClass,
+        buttonBorderClass,
+        buttonTextColorClass,
+    ].filter(Boolean).join(' ');
+%>
+<style>
+    .full-width-spotlight-btn {
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .full-width-spotlight-btn:hover {
+        transform: translateY(-2px);
+        background-color: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 1);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+    .full-width-spotlight-btn:active {
+        transform: translateY(0) scale(0.98);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    .full-width-spotlight-btn-icon {
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .full-width-spotlight-btn:hover .full-width-spotlight-btn-icon {
+        transform: translate(2px, -2px);
+    }
+</style>
+<section class="w-full bg-background">
+    <div class="relative w-full h-[540px] md:h-[630px] lg:h-[720px] overflow-hidden">
+        <% if (videoRender) { %>
+            <%- renderMutedSiteVideo({
+                video: videoRender,
+                className: 'absolute inset-0 w-full h-full object-cover'
+            }) %>
+        <% } else if (imageSrcs && (imageSrcs.lg || imageSrcs.md || imageSrcs.sm)) { %>
+            <%- renderResponsiveImage({
+                srcs: imageSrcs,
+                alt: headline,
+                className: 'absolute inset-0 w-full h-full object-cover'
+            }) %>
+        <% } else { %>
+            <div
+                class="absolute inset-0 bg-gray-200 flex items-center justify-center"
+                aria-hidden="true"
+            >
+                <i class="fas fa-image text-6xl text-gray-400"></i>
+            </div>
+        <% } %>
+
+        <% if (headline || subheading || (showButton && buttonText && hasButtonLink)) { %>
+        <div
+            class="absolute inset-0"
+            style="background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.45) 40%, rgba(0, 0, 0, 0.15) 70%, transparent 100%);"
+            aria-hidden="true"
+        ></div>
+        <% } %>
+
+        <div class="relative z-10 flex h-full items-end justify-center px-4 pb-16 pt-16 md:px-8 md:pb-20 lg:pb-24">
+            <div class="flex w-full max-w-3xl flex-col items-center text-center">
+                <h2
+                    class="m-0 mb-2 line-clamp-3 w-full max-w-sm sm:max-w-md md:max-w-xl lg:max-w-3xl font-urbanist text-[32px] md:text-[35px] lg:text-[48px] font-medium leading-tight text-white"
+                    title="<%= headlineTitle %>"
+                    <% if (headlineStyleString) { %> style="<%= headlineStyleString %>"<% } %>
+                >
+                    <%= headline %>
+                </h2>
+                <% if (subheading) { %>
+                    <p
+                        class="m-0 mb-3 mt-3 line-clamp-3 max-w-xs sm:max-w-sm md:max-w-md lg:max-w-xl font-ibm-plex-sans text-[15px] md:text-[17px] font-normal leading-relaxed text-white/90"
+                        title="<%= subheadingTitle %>"
+                        <% if (subheadingStyleString) { %> style="<%= subheadingStyleString %>"<% } %>
+                    >
+                        <%= subheading %>
+                    </p>
+                <% } %>
+                <% if (showButton && buttonText && hasButtonLink) { %>
+                    <div class="mt-6 flex w-full max-w-full justify-center px-2 box-border sm:px-4">
+                    <a
+                        href="<%= buttonHref %>"
+                        class="<%= buttonClass %>"
+                        <% if (buttonStyleString) { %>style="<%= buttonStyleString %>"<% } %>
+                        <% if (openInNewTab) { %>target="_blank" rel="noopener noreferrer"<% } %>
+                    >
+                        <span class="min-w-0 truncate" title="<%= buttonTextTitle %>"><%= buttonText %></span>
+                        <svg
+                            class="full-width-spotlight-btn-icon shrink-0"
+                            width="10"
+                            height="10"
+                            viewBox="0 0 10.215 10.215"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M7,16.084,16.084,7m0,0H7.908m8.176,0v8.176"
+                                transform="translate(-6.434 -6.434)"
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="0.8"
+                            />
+                        </svg>
+                    </a>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</section>

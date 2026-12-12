@@ -1,0 +1,17 @@
+Xpress.Site
+
+Hurray! Your site is live
+
+Amazing step as a seller! Your website is officially live. Right now, your online store is ready to be shaped into something customers can trust and buy from.
+
+Your site: {{siteDisplayUrl}}
+Visit: {{siteUrl}}
+
+Next steps:
+- Upload Logo: Add your brand logo and details from Design tab
+- List your products: Add all your products easily from Products tab
+- Payment Collection: Setup how you want to collect payments from Settings > Payment Methods
+
+We're excited to see what you build.
+
+— Team Xpress

@@ -1,0 +1,128 @@
+/*
+ * Semantic color tokens — light and dark palettes.
+ * Brand accent evolved from Xpress purple (#a339e6).
+ */
+
+:root {
+  /* Surfaces */
+  --background: #fafafa;
+  --foreground: #09090b;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+
+  /* Brand & actions */
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --accent: #9333ea;
+  --accent-foreground: #ffffff;
+  --accent-muted: #f3e8ff;
+  --accent-link: #9333ea;
+
+  /* Settings / dashboard actions (matches mobile link & connect blue) */
+  --action: #216bdf;
+  --action-foreground: #ffffff;
+  --action-link: #216bdf;
+
+  /* Third-party integration icon tones (settings) */
+  --integration-analytics: #f59e0b;
+  --integration-meta: #2563eb;
+  --integration-google: #4285f4;
+  --integration-success: #22c55e;
+  --integration-chat: #03a9f4;
+
+  /* Neutrals */
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+
+  /* Borders & focus */
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #9333ea;
+
+  /* Feedback */
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --success: #16a34a;
+  --success-foreground: #ffffff;
+  --warning: #d97706;
+  --warning-foreground: #ffffff;
+
+  /* Danger surface (forms) */
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-foreground: #991b1b;
+
+  /* Dashboard page canvas */
+  --page-canvas: #ffffff;
+  --page-canvas-muted: #f6f5f8;
+
+  /* Site create / setup shell */
+  --setup-canvas: #f5f5f5;
+  --setup-panel: #fcfcfc;
+  --setup-panel-border: #e8e8e8;
+  --setup-step: #7649db;
+  --setup-muted: #454545;
+}
+
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --surface: #18181b;
+  --surface-elevated: #27272a;
+  --card: #18181b;
+  --card-foreground: #fafafa;
+  --popover: #18181b;
+  --popover-foreground: #fafafa;
+
+  --primary: #fafafa;
+  --primary-foreground: #18181b;
+  --accent: #a855f7;
+  --accent-foreground: #ffffff;
+  --accent-muted: #3b0764;
+  --accent-link: #c084fc;
+
+  --action: #3b82f6;
+  --action-foreground: #ffffff;
+  --action-link: #60a5fa;
+
+  --integration-analytics: #fbbf24;
+  --integration-meta: #60a5fa;
+  --integration-google: #60a5fa;
+  --integration-success: #4ade80;
+  --integration-chat: #38bdf8;
+
+  --secondary: #27272a;
+  --secondary-foreground: #fafafa;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #a855f7;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --success: #22c55e;
+  --success-foreground: #ffffff;
+  --warning: #f59e0b;
+  --warning-foreground: #ffffff;
+
+  --danger-bg: rgba(239, 68, 68, 0.1);
+  --danger-border: rgba(239, 68, 68, 0.25);
+  --danger-foreground: #fca5a5;
+
+  --page-canvas: var(--background);
+  --page-canvas-muted: var(--background);
+
+  --setup-canvas: #18181b;
+  --setup-panel: #27272a;
+  --setup-panel-border: #3f3f46;
+  --setup-step: #a78bfa;
+  --setup-muted: #a1a1aa;
+}

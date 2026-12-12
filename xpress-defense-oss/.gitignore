@@ -1,0 +1,15 @@
+# Secrets
+.env
+.env.*
+
+# Build output
+dist/
+
+# Dependencies
+node_modules/
+
+# Misc
+coverage/
+*.log
+.DS_Store
+.npmrc

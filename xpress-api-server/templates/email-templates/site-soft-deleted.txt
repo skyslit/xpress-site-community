@@ -1,0 +1,23 @@
+Your site has been deleted.
+{{companyName}} is no longer live on Xpress Site.
+
+Hi {{userName}}, your site {{companyName}} has been deleted from Xpress Site.
+
+Your site {{companyName}} {{deletionReason}}
+
+If this was accidental, contact our support within 3 days of this email's received date to restore your site.
+
+Site ID: {{siteId}}
+
+Have any questions?
+Email: support@xpress.site
+WhatsApp: https://wa.me/919778632596
+Phone: +91 97786 32596
+
+Need your site back?
+Reach out within 3 days of receiving this email and our team will help you restore it.
+
+We're here if you need us.
+– Xpress Site
+
+© 2026 Xpress Site. All Rights Reserved.

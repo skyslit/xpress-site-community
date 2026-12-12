@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Doesn't Exist</title>
+    <script src="/public/js/tailwind.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <style>
+        .font-urbanist { font-family: 'Urbanist', sans-serif; }
+        .font-ibm-plex-sans { font-family: 'IBM Plex Sans', sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen bg-white">
+    <main class="flex flex-col items-start justify-center min-h-screen px-6 py-12">
+        <div class="max-w-md lg:pl-[120px]">
+            <div class="mb-8">
+                <img src="/public/images/empty.png" alt="Not Found" width="120" height="120">
+            </div>
+            <div class="mb-4">
+                <p class="text-black text-sm font-medium uppercase tracking-wide font-urbanist">
+                    ERROR
+                </p>
+            </div>
+            <h1 class="text-3xl md:text-4xl text-black mb-4 font-ibm-plex-sans font-semibold">
+                Site Doesn't Exist
+            </h1>
+            <p class="text-black text-base mb-8 font-ibm-plex-sans">
+                This site you are searching for is not available
+            </p>
+            <a
+                href="__HOME_URL__"
+                class="inline-flex items-center px-6 py-4 bg-white border border-gray-300 text-black font-ibm-plex-sans font-medium text-sm rounded-full hover:bg-gray-50 transition-colors"
+            >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="mr-2">
+                    <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Go to Homepage
+            </a>
+        </div>
+    </main>
+</body>
+</html>

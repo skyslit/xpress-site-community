@@ -1,0 +1,106 @@
+<!-- FAQ Section -->
+<%
+    const title = block.data.title || 'Frequently Asked';
+    const items = Array.isArray(block.data.items) ? block.data.items.filter(function(item) {
+        return item && (item.question || item.answer);
+    }) : [];
+
+    const titleFontFamily = getTemplatedValue(block.data.title_fontFamily);
+    const titleFontColor = getTemplatedValue(block.data.title_fontColor);
+    const titleStyle = {};
+    if (titleFontFamily) titleStyle.fontFamily = titleFontFamily;
+    if (titleFontColor) titleStyle.color = titleFontColor;
+    const titleStyleString = Object.entries(titleStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+    const titleTextColorClass = titleFontColor ? '' : 'text-foreground';
+%>
+<% if (items.length > 0) { %>
+<section class="bg-[#FAFAFA] pt-[50px] pb-[60px] md:pt-[100px] md:pb-[100px]">
+    <div class="mx-auto max-w-[1600px] px-[26px] md:px-8 lg:px-12">
+        <h2
+            class="mx-auto mb-10 max-w-3xl line-clamp-2 text-center font-urbanist text-[28px] md:truncate md:text-[40px] lg:text-[48px] font-medium leading-tight md:mb-12 <%= titleTextColorClass %>"
+            title="<%= title %>"
+            <% if (titleStyleString) { %>style="<%= titleStyleString %>"<% } %>
+        >
+            <%= title %>
+        </h2>
+
+        <div
+            class="faq-section-accordion mx-auto max-w-2xl border-t border-border bg-[#FAFAFA]"
+            data-faq-section
+            role="region"
+            aria-label="Frequently asked questions"
+        >
+            <% items.forEach(function(item, index) { %>
+                <%
+                    const question = item.question || '';
+                    const answer = item.answer || '';
+
+                    const questionFontFamily = getTemplatedValue(item.question_fontFamily);
+                    const questionFontColor = getTemplatedValue(item.question_fontColor);
+                    let questionDropShadow = getTemplatedValue(item.question_dropShadow);
+                    const answerFontFamily = getTemplatedValue(item.answer_fontFamily);
+                    const answerFontColor = getTemplatedValue(item.answer_fontColor);
+                    let answerDropShadow = getTemplatedValue(item.answer_dropShadow);
+
+                    if (questionDropShadow === 'on') {
+                        questionDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+                    }
+                    if (answerDropShadow === 'on') {
+                        answerDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+                    }
+
+                    const questionStyle = {};
+                    const answerStyle = {};
+                    if (questionFontFamily) questionStyle.fontFamily = questionFontFamily;
+                    if (questionFontColor) questionStyle.color = questionFontColor;
+                    if (questionDropShadow) questionStyle['text-shadow'] = questionDropShadow;
+                    if (answerFontFamily) answerStyle.fontFamily = answerFontFamily;
+                    if (answerFontColor) answerStyle.color = answerFontColor;
+                    if (answerDropShadow) answerStyle['text-shadow'] = answerDropShadow;
+
+                    const questionStyleString = Object.entries(questionStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+                    const answerStyleString = Object.entries(answerStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+                    const questionTextColorClass = questionFontColor ? '' : 'text-foreground';
+                    const answerTextColorClass = answerFontColor ? '' : 'text-muted-foreground';
+                %>
+                <% if (question) { %>
+                    <details class="faq-section-item group border-b border-border bg-[#FAFAFA]">
+                        <summary
+                            class="flex w-full items-center justify-between gap-4 py-[26px] md:py-6 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                            aria-expanded="false"
+                            <% if (questionStyleString) { %>style="<%= questionStyleString %>"<% } %>
+                        >
+                            <span class="faq-section-question flex-1 font-ibm-plex-sans text-[16px] md:text-[19px] font-normal leading-snug pr-2 <%= questionTextColorClass %>">
+                                <%= question %>
+                            </span>
+                            <svg
+                                class="faq-section-chevron h-5 w-5 shrink-0"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M6 9l6 6 6-6" />
+                            </svg>
+                        </summary>
+                        <% if (answer) { %>
+                            <div class="faq-section-answer-panel">
+                                <div class="faq-section-answer-inner">
+                                    <div class="faq-section-answer pb-[26px] md:pb-6 pr-8">
+                                        <p class="font-ibm-plex-sans text-[15px] md:text-[19px] lg:text-[18px] font-normal leading-relaxed whitespace-pre-line <%= answerTextColorClass %>"<% if (answerStyleString) { %> style="<%= answerStyleString %>"<% } %>>
+                                            <%= answer %>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        <% } %>
+                    </details>
+                <% } %>
+            <% }) %>
+        </div>
+    </div>
+</section>
+<% } %>

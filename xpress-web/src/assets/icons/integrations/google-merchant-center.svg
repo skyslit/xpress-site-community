@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="21.547" height="21.536" viewBox="0 0 21.547 21.536">
+  <defs>
+    <linearGradient id="linear-gradient" x1="1" y1="1" x2="0" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#4385f5"/>
+      <stop offset="1" stop-color="#3569d3"/>
+    </linearGradient>
+  </defs>
+  <g id="google-merchant-center" transform="translate(-0.2 -0.2)">
+    <path id="Path_34359" data-name="Path 34359" d="M.2,98.333H21.736v14.582a1.794,1.794,0,0,1-1.795,1.795H1.995A1.8,1.8,0,0,1,.2,112.915Z" transform="translate(0 -92.973)" fill="#518ff5" fill-rule="evenodd"/>
+    <path id="Path_34360" data-name="Path 34360" d="M144.713,202.065l5.593-5.114,8.356,8.343,0,1.054a1.8,1.8,0,0,1-1.8,1.795h-6.039Z" transform="translate(-136.915 -186.406)" fill-rule="evenodd" fill="url(#linear-gradient)"/>
+    <path id="Path_34361" data-name="Path 34361" d="M.2,1.995A1.8,1.8,0,0,1,1.995.2H19.942a1.8,1.8,0,0,1,1.795,1.795V5.36H.2Z" fill="#4758b8" fill-rule="evenodd"/>
+    <path id="Path_34362" data-name="Path 34362" d="M135.383,26.922h-2.132a.785.785,0,0,0,0,1.57h6.058a.785.785,0,0,0,0-1.57h-2.132V26.7a.9.9,0,1,0-1.795,0Z" transform="translate(-125.313 -24.254)" fill="#fff" fill-rule="evenodd"/>
+    <g id="Group_48239" data-name="Group 48239" transform="translate(5.5 8.024)">
+      <path id="Path_34363" data-name="Path 34363" d="M102.919,151.734a.815.815,0,1,1,.815-.815A.815.815,0,0,1,102.919,151.734Zm8.695,2.5-4.921-4.921a1.087,1.087,0,0,0-.771-.317h-3.828A1.09,1.09,0,0,0,101,150.094v3.828a1.069,1.069,0,0,0,.323.771l4.916,4.921a1.114,1.114,0,0,0,.776.323,1.092,1.092,0,0,0,.771-.323l3.828-3.828a1.069,1.069,0,0,0,.323-.771A1.1,1.1,0,0,0,111.614,154.238Z" transform="translate(-101 -149)"/>
+      <path id="Path_34364" data-name="Path 34364" d="M102.919,151.734a.815.815,0,1,1,.815-.815A.815.815,0,0,1,102.919,151.734Zm8.695,2.5-4.921-4.921a1.087,1.087,0,0,0-.771-.317h-3.828A1.09,1.09,0,0,0,101,150.094v3.828a1.069,1.069,0,0,0,.323.771l4.916,4.921a1.114,1.114,0,0,0,.776.323,1.092,1.092,0,0,0,.771-.323l3.828-3.828a1.069,1.069,0,0,0,.323-.771A1.1,1.1,0,0,0,111.614,154.238Z" transform="translate(-101 -149)" fill="#fff"/>
+    </g>
+  </g>
+</svg>

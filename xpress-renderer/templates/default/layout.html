@@ -1,0 +1,29 @@
+<body>
+    <%- __content.header %>
+    <%- __content.content %>
+    <%- __content.footer %>
+    
+    <!-- Floating WhatsApp Icon (hidden on document pages e.g. invoice) -->
+    <%
+        const isWhatsappWidgetEnabled = site?.whatsappWidgetEnabled === true;
+        // whatsappWidgetUrl is now enriched at fetch time by repository
+        const whatsappUrl = site?.whatsappWidgetUrl || null;
+    %>
+    <% if (!hideWhatsApp && isWhatsappWidgetEnabled && whatsappUrl) { %>
+    <div class="fixed z-50 <%= hasTawkTo ? 'right-5 bottom-40 lg:bottom-24' : 'right-6 bottom-20 lg:bottom-6' %>">
+        <a
+            href="<%= whatsappUrl %>"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center w-12 h-12 lg:w-16 lg:h-16 rounded-full transition-all duration-300 hover:scale-110 active:scale-95"
+            aria-label="Contact us on WhatsApp"
+        >
+            <img
+                src="/public/images/whatsapp-icon.png"
+                alt="WhatsApp"
+                class="w-full h-full object-contain rounded-full"
+            />
+        </a>
+    </div>
+    <% } %>
+</body>

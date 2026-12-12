@@ -1,0 +1,51 @@
+<!-- Infinite Scrolling Text (Dark) -->
+<%
+    const phrases = Array.isArray(block.data.phrases) ? block.data.phrases.filter(function(phrase) {
+        return phrase && phrase.text && String(phrase.text).trim();
+    }) : [];
+
+    function getPhraseRenderData(phrase) {
+        const text = String(phrase.text).trim();
+        const textFontFamily = getTemplatedValue(phrase.text_fontFamily);
+        const textFontColor = getTemplatedValue(phrase.text_fontColor);
+        let textDropShadow = getTemplatedValue(phrase.text_dropShadow);
+
+        if (textDropShadow === 'on') {
+            textDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+        }
+
+        const textStyle = {};
+        if (textFontFamily) textStyle.fontFamily = textFontFamily;
+        if (textFontColor) textStyle.color = textFontColor;
+        if (textDropShadow) textStyle['text-shadow'] = textDropShadow;
+
+        const textStyleString = Object.entries(textStyle)
+            .map(function(entry) { return entry[0] + ': ' + entry[1] + ' !important'; })
+            .join(';');
+
+        return { text: text, textStyleString: textStyleString };
+    }
+
+    const phraseItemClass =
+        'infinite-scrolling-text-item shrink-0 whitespace-nowrap font-inter text-[16px] font-semibold leading-normal tracking-tight md:text-[21px] lg:text-[20px]';
+%>
+<% if (phrases.length > 0) { %>
+<section class="bg-background text-foreground overflow-hidden" aria-label="Promotional messages">
+    <div class="infinite-scrolling-text-wrapper">
+        <div class="infinite-scrolling-text-track">
+            <% phrases.forEach(function(phrase, index) { %>
+                <% const phraseData = getPhraseRenderData(phrase); %>
+                <% if (index > 0) { %>
+                    <span class="infinite-scrolling-text-separator shrink-0 inline-flex items-center self-center mx-[23px] sm:mx-[32px] xl:mx-[40px]" aria-hidden="true"><span class="block h-5 w-0 border-l border-dashed border-[#9f9f9f] md:h-6 lg:h-[22px]"></span></span>
+                <% } %>
+                <span class="<%= phraseItemClass %>"<% if (phraseData.textStyleString) { %> style="<%= phraseData.textStyleString %>"<% } %>><%= phraseData.text %></span>
+            <% }) %>
+            <% phrases.forEach(function(phrase) { %>
+                <% const phraseData = getPhraseRenderData(phrase); %>
+                <span class="infinite-scrolling-text-separator shrink-0 inline-flex items-center self-center mx-[23px] sm:mx-[32px] xl:mx-[40px]" aria-hidden="true"><span class="block h-5 w-0 border-l border-dashed border-[#9f9f9f] md:h-6 lg:h-[22px]"></span></span>
+                <span class="<%= phraseItemClass %>" aria-hidden="true"<% if (phraseData.textStyleString) { %> style="<%= phraseData.textStyleString %>"<% } %>><%= phraseData.text %></span>
+            <% }) %>
+        </div>
+    </div>
+</section>
+<% } %>

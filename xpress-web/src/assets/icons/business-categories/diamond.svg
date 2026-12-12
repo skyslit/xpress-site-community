@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23.932 22.476" aria-hidden="true">
+  <g transform="translate(0.046 -1.954)">
+    <path d="M14.64,3l3.639,5.1H11Z" transform="translate(-2.72)" fill="#ffc44d"/>
+    <path d="M8.279,8.1,4.64,3,1,8.1Z" transform="translate(0)" fill="#ffc44d"/>
+    <path d="M28.279,8.1,24.64,3,21,8.1Z" transform="translate(-5.44)" fill="#ffc44d"/>
+    <path d="M11,10l3.64,15.288L18.28,10Z" transform="translate(-2.72 -1.904)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path d="M11.92,25.288,1,10H8.28Z" transform="translate(0 -1.904)" fill="#ffc44d"/>
+    <path d="M16,25.288,19.64,10h7.28Z" transform="translate(-4.08 -1.904)" fill="#ffc44d"/>
+    <path d="M9.64,8.1,6,3h7.279Z" transform="translate(-1.36)" fill="#ffe6ea"/>
+    <path d="M18.279,8.1,14.64,3h7.279l-3.64,5.1L14.64,23.384,11,8.1Z" transform="translate(-2.72)" fill="#ffe6ea"/>
+    <path d="M4.64,3,1,8.1M4.64,3H19.2M4.64,3,8.28,8.1M1,8.1,11.92,23.384M1,8.1H22.84M11.92,23.384,22.84,8.1M11.92,23.384,15.56,8.1M11.92,23.384,8.28,8.1m14.56,0L19.2,3m0,0L15.56,8.1m0,0L11.92,3,8.28,8.1" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
+</svg>

@@ -1,0 +1,1346 @@
+{
+  "commonProductFields": {
+    "brand": "Demo Brand",
+    "images": [],
+    "inStock": true,
+    "colors": [],
+    "sizes": [],
+    "gstRate": 0,
+    "hsnSacCode": "",
+    "priceIncludesTax": false,
+    "returnWindowDays": 7,
+    "warrantyPeriodDays": 0,
+    "useProductTaxSettings": false,
+    "useProductReturnPolicy": false,
+    "useProductWarranty": false,
+    "isCustomisable": false,
+    "customisationRequired": false,
+    "customisationLabel": "",
+    "hasProductOptions": false,
+    "productOptionTitle": "Size"
+  },
+  "heroCarouselCommonSlides": [
+    {
+      "headline": "The kind of bold title that grabs everyone's attention.",
+      "description": "This is where you tell your story in a few punchy sentences. Make it sound as good as your products look, then link them straight to your shop.",
+      "buttonText": "Shop Now",
+      "buttonAction": null
+    },
+    {
+      "headline": "A headline so good they can't help but click.",
+      "description": "Use this slide to highlight your best-seller or a limited-time offer that moves the needle.",
+      "buttonText": "Shop Now",
+      "buttonAction": null
+    }
+  ],
+  "categories": {
+    "clothing-footwear": {
+      "heroImageName": "clothing-footwear-hero-cover",
+      "fullWidthSpotlightImageName": "clothing-footwear-spotlight-banner",
+      "sideBySideSpotlightImageName": "clothing-footwear-side-spotlight",
+      "gridCollageImageName": "clothing-footwear-grid-college",
+      "splitSpotlightImageName": "clothing-footwear-split-spotlight",
+      "heroHeadline": "Premium Urban Fashion for Men. Style That Sparks Confidence",
+      "heroDescription": "Curated styles for every occasion – from streetwear to formals, crafted for comfort and confidence.",
+      "subcategories": [
+        {
+          "category": {
+            "title": "T-Shirts & Shirts",
+            "subtitle": "Comfortable and stylish tops for every occasion",
+            "bannerImageName": "clothing-footwear-banner1",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 0
+          },
+          "products": [
+            {
+              "name": "Sample Product 1",
+              "imageName": "classic-cotton-t-shirt",
+              "description": "Comfortable and stylish cotton t-shirt perfect for everyday wear. Made from premium quality fabric that's soft on your skin.",
+              "price": 599,
+              "originalPrice": 799,
+              "stockCount": 0,
+              "features": ["100% Cotton", "Machine Washable", "Comfortable Fit"],
+              "specifications": {
+                "Material": "100% Cotton",
+                "Care Instructions": "Machine Wash",
+                "Fit": "Regular Fit"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 1,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 50, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Jeans & Trousers",
+            "subtitle": "Versatile bottoms that never go out of style",
+            "bannerImageName": "clothing-footwear-banner2",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 1
+          },
+          "products": [
+            {
+              "name": "Sample Product 2",
+              "imageName": "casual-denim-jeans",
+              "description": "Versatile denim jeans that never go out of style. Perfect for casual outings and everyday comfort.",
+              "price": 1299,
+              "originalPrice": 1599,
+              "stockCount": 0,
+              "features": ["Premium Denim", "Comfortable Waist", "Durable"],
+              "specifications": {
+                "Material": "98% Cotton, 2% Elastane",
+                "Fit": "Slim Fit",
+                "Wash": "Stone Washed"
+              },
+              "isNew": false,
+              "isOnSale": true,
+              "isFeatured": false,
+              "featureSortIndex": 0,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 30, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Jackets & Outerwear",
+            "subtitle": "Stay warm and stylish with our outerwear collection",
+            "bannerImageName": "clothing-footwear-banner3",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 2
+          },
+          "products": [
+            {
+              "name": "Sample Product 3",
+              "imageName": "comfortable-coat",
+              "description": "Stylish sneakers with cushioned insoles for all-day comfort. Perfect for walking, running, or casual wear.",
+              "price": 1999,
+              "originalPrice": 2499,
+              "stockCount": 0,
+              "features": ["Cushioned Sole", "Breathable Material", "Lightweight"],
+              "specifications": {
+                "Material": "Synthetic Upper",
+                "Sole": "Rubber",
+                "Closure": "Lace-up"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 2,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 25, "inStock": true}]
+            }
+          ]
+        }
+      ]
+    },
+    "womens-boutique": {
+      "heroImageName": "womens-boutique-hero-cover",
+      "fullWidthSpotlightImageName": "womens-boutique-spotlight-banner",
+      "sideBySideSpotlightImageName": "womens-boutique-side-spotlight",
+      "gridCollageImageName": "womens-boutique-grid-college",
+      "splitSpotlightImageName": "womens-boutique-split-spotlight",
+      "heroHeadline": "Elegant Women's Fashion Curated to Inspire Style and Self-Confidence",
+      "heroDescription": "Chic, flattering collections curated for confidence, comfort, and individuality.",
+      "subcategories": [
+        {
+          "category": {
+            "title": "Dresses & Gowns",
+            "subtitle": "Elegant dresses for every occasion",
+            "bannerImageName": "womens-boutique-banner1",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 0
+          },
+          "products": [
+            {
+              "name": "Sample Product 1",
+              "imageName": "linen-saree",
+              "description": "Beautiful floral print dress that exudes elegance and femininity. Perfect for special occasions and parties.",
+              "price": 2499,
+              "originalPrice": 2999,
+              "stockCount": 0,
+              "features": ["Floral Print", "Comfortable Fit", "Elegant Design"],
+              "specifications": {
+                "Material": "Polyester Blend",
+                "Length": "Knee Length",
+                "Fit": "A-Line"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 1,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 20, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Tops & Blouses",
+            "subtitle": "Chic tops and blouses for the modern woman",
+            "bannerImageName": "womens-boutique-banner2",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 1
+          },
+          "products": [
+            {
+              "name": "Sample Product 2",
+              "imageName": "green-saree",
+              "description": "Stylish and spacious handbag that complements any outfit. Made with premium materials for durability.",
+              "price": 3499,
+              "originalPrice": null,
+              "stockCount": 0,
+              "features": ["Premium Leather", "Multiple Compartments", "Adjustable Strap"],
+              "specifications": {
+                "Material": "Genuine Leather",
+                "Dimensions": "30 x 25 x 10 cm",
+                "Closure": "Zipper"
+              },
+              "isNew": false,
+              "isOnSale": false,
+              "isFeatured": false,
+              "featureSortIndex": 0,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 15, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Kurtis & Ethnic Wear",
+            "subtitle": "Traditional elegance meets modern style",
+            "bannerImageName": "womens-boutique-banner3",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 2
+          },
+          "products": [
+            {
+              "name": "Sample Product 3",
+              "imageName": "red-saree",
+              "description": "Timeless pearl necklace that adds sophistication to any ensemble. A perfect accessory for formal events.",
+              "price": 1999,
+              "originalPrice": 2499,
+              "stockCount": 0,
+              "features": ["Genuine Pearls", "Adjustable Length", "Elegant Design"],
+              "specifications": {
+                "Material": "Pearl & Sterling Silver",
+                "Length": "45 cm",
+                "Closure": "Lobster Clasp"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 2,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 12, "inStock": true}]
+            }
+          ]
+        }
+      ]
+    },
+    "sportswear": {
+      "heroImageName": "sportswear-hero-cover",
+      "fullWidthSpotlightImageName": "sportswear-spotlight-banner",
+      "sideBySideSpotlightImageName": "sportswear-side-spotlight",
+      "gridCollageImageName": "sportswear-grid-college",
+      "splitSpotlightImageName": "sportswear-split-spotlight",
+      "heroHeadline": "Performance Sportswear Engineered for Comfort, Movement, and Results",
+      "heroDescription": "Lightweight, durable, and breathable gear — so you can push every limit.",
+      "subcategories": [
+        {
+          "category": {
+            "title": "Training Tops & Tees",
+            "subtitle": "Performance wear for your active lifestyle",
+            "bannerImageName": "sportswear-banner1",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 0
+          },
+          "products": [
+            {
+              "name": "Sample Product 1",
+              "imageName": "athletic-performance-t-shirt",
+              "description": "Moisture-wicking t-shirt designed for intense workouts. Keeps you cool and dry during exercise.",
+              "price": 899,
+              "originalPrice": 1199,
+              "stockCount": 0,
+              "features": ["Moisture-Wicking", "Breathable", "Quick Dry"],
+              "specifications": {
+                "Material": "Polyester Blend",
+                "Fit": "Athletic Fit",
+                "Care": "Machine Wash"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 1,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 40, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Shorts & Track Pants",
+            "subtitle": "Comfortable bottoms for training and sports",
+            "bannerImageName": "sportswear-banner2",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 1
+          },
+          "products": [
+            {
+              "name": "Sample Product 2",
+              "imageName": "training-shorts",
+              "description": "Comfortable training shorts with built-in compression. Perfect for running, gym workouts, and sports.",
+              "price": 1299,
+              "originalPrice": null,
+              "stockCount": 0,
+              "features": ["Elastic Waistband", "Pockets", "Lightweight"],
+              "specifications": {
+                "Material": "Nylon Blend",
+                "Length": "Above Knee",
+                "Fit": "Regular Fit"
+              },
+              "isNew": false,
+              "isOnSale": false,
+              "isFeatured": false,
+              "featureSortIndex": 0,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 35, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Shoes & Performance Footwear",
+            "subtitle": "High-performance footwear for every sport",
+            "bannerImageName": "sportswear-banner3",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 2
+          },
+          "products": [
+            {
+              "name": "Sample Product 3",
+              "imageName": "yoga-mat",
+              "description": "Premium non-slip yoga mat with superior cushioning. Perfect for yoga, pilates, and floor exercises.",
+              "price": 1499,
+              "originalPrice": 1999,
+              "stockCount": 0,
+              "features": ["Non-Slip Surface", "Extra Thick", "Eco-Friendly"],
+              "specifications": {
+                "Material": "TPE",
+                "Dimensions": "183 x 61 x 6 mm",
+                "Weight": "1.2 kg"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 2,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 25, "inStock": true}]
+            }
+          ]
+        }
+      ]
+    },
+    "jewellery": {
+      "heroImageName": "jewellery-hero-cover",
+      "fullWidthSpotlightImageName": "jewellery-spotlight-banner",
+      "sideBySideSpotlightImageName": "jewellery-side-spotlight",
+      "gridCollageImageName": "jewellery-grid-college",
+      "splitSpotlightImageName": "jewellery-split-spotlight",
+      "heroHeadline": "Timeless Jewellery Pieces Created to Shine Through Every Occasion",
+      "heroDescription": "Elegant, handcrafted jewellery designed to celebrate life's most meaningful moments.",
+      "subcategories": [
+        {
+          "category": {
+            "title": "Rings",
+            "subtitle": "Elegant rings to celebrate special moments",
+            "bannerImageName": "jewellery-banner3",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 0
+          },
+          "products": [
+            {
+              "name": "Sample Product 1",
+              "imageName": "silver-bracelet",
+              "description": "Stunning diamond ring set in elegant band. A perfect symbol of elegance and sophistication.",
+              "price": 4999,
+              "originalPrice": 5999,
+              "stockCount": 0,
+              "features": ["Real Diamond", "Precious Metal", "Certified"],
+              "specifications": {
+                "Material": "Gold & Diamond",
+                "Stone": "0.5 Carat Diamond",
+                "Size": "Adjustable"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 1,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 10, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Necklaces",
+            "subtitle": "Beautiful necklaces to enhance your style",
+            "bannerImageName": "jewellery-banner2",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 1
+          },
+          "products": [
+            {
+              "name": "Sample Product 2",
+              "imageName": "classic-earrings",
+              "description": "Timeless pearl necklace that adds sophistication to any ensemble. A perfect accessory for formal events.",
+              "price": 1999,
+              "originalPrice": 2499,
+              "stockCount": 0,
+              "features": ["Genuine Pearls", "Adjustable Length", "Elegant Design"],
+              "specifications": {
+                "Material": "Pearl & Sterling Silver",
+                "Length": "45 cm",
+                "Closure": "Lobster Clasp"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 1,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 12, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Bracelets",
+            "subtitle": "Delicate bracelets for everyday elegance",
+            "bannerImageName": "jewellery-banner1",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 2
+          },
+          "products": [
+            {
+              "name": "Sample Product 3",
+              "imageName": "gold-ring",
+              "description": "Delicate silver bracelet with beautiful charm details. A timeless piece that complements any style.",
+              "price": 1499,
+              "originalPrice": null,
+              "stockCount": 0,
+              "features": ["Sterling Silver", "Adjustable", "Tarnish Resistant"],
+              "specifications": {
+                "Material": "925 Sterling Silver",
+                "Length": "Adjustable 18-20 cm",
+                "Closure": "Toggle Clasp"
+              },
+              "isNew": false,
+              "isOnSale": false,
+              "isFeatured": false,
+              "featureSortIndex": 0,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 20, "inStock": true}]
+            }
+          ]
+        }
+      ]
+    },
+    "skincare": {
+      "heroImageName": "skincare-hero-cover",
+      "fullWidthSpotlightImageName": "skincare-spotlight-banner",
+      "sideBySideSpotlightImageName": "skincare-side-spotlight",
+      "gridCollageImageName": "skincare-grid-college",
+      "splitSpotlightImageName": "skincare-split-spotlight",
+      "heroHeadline": "Science-Backed Skincare Made to Reveal Healthier, Brighter Skin",
+      "heroDescription": "Science-backed skincare tailored to nourish, repair, and reveal your best skin.",
+      "subcategories": [
+        {
+          "category": {
+            "title": "Cleansers & Toners",
+            "subtitle": "Essential products for clean, refreshed skin",
+            "bannerImageName": "skincare-banner1",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 0
+          },
+          "products": [
+            {
+              "name": "Sample Product 1",
+              "imageName": "hydrating-face-moisturizer",
+              "description": "Deeply hydrating face moisturizer with natural ingredients. Keeps your skin soft, supple, and glowing all day.",
+              "price": 799,
+              "originalPrice": 999,
+              "stockCount": 0,
+              "features": ["Hydrating", "Non-Greasy", "Suitable for All Skin Types"],
+              "specifications": {
+                "Volume": "50ml",
+                "Skin Type": "All Types",
+                "SPF": "SPF 15"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 1,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 45, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Serums & Treatments",
+            "subtitle": "Targeted treatments for radiant skin",
+            "bannerImageName": "skincare-banner2",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 1
+          },
+          "products": [
+            {
+              "name": "Sample Product 2",
+              "imageName": "vitamin-c-serum",
+              "description": "Brightening vitamin C serum that reduces dark spots and evens out skin tone. Perfect for daily skincare routine.",
+              "price": 1299,
+              "originalPrice": null,
+              "stockCount": 0,
+              "features": ["Brightening", "Anti-Aging", "Vitamin C"],
+              "specifications": {
+                "Volume": "30ml",
+                "Active Ingredient": "20% Vitamin C",
+                "Usage": "Apply before moisturizer"
+              },
+              "isNew": false,
+              "isOnSale": false,
+              "isFeatured": false,
+              "featureSortIndex": 0,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 35, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Moisturizers & Sunscreens",
+            "subtitle": "Protect and nourish your skin daily",
+            "bannerImageName": "skincare-banner3",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 2
+          },
+          "products": [
+            {
+              "name": "Sample Product 3",
+              "imageName": "nourishing-hair-oil",
+              "description": "Deep conditioning hair oil enriched with natural oils. Promotes healthy, shiny, and manageable hair.",
+              "price": 599,
+              "originalPrice": 799,
+              "stockCount": 0,
+              "features": ["Natural Oils", "Deep Conditioning", "Frizz Control"],
+              "specifications": {
+                "Volume": "100ml",
+                "Hair Type": "All Hair Types",
+                "Ingredients": "Coconut, Argan, Jojoba Oil"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 2,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 40, "inStock": true}]
+            }
+          ]
+        }
+      ]
+    },
+    "makeup": {
+      "heroImageName": "makeup-hero-cover",
+      "fullWidthSpotlightImageName": "makeup-spotlight-banner",
+      "sideBySideSpotlightImageName": "makeup-side-spotlight",
+      "gridCollageImageName": "makeup-grid-college",
+      "splitSpotlightImageName": "makeup-split-spotlight",
+      "heroHeadline": "Everyday Makeup Essentials Designed to Enhance Your Natural Beauty",
+      "heroDescription": "Pro-grade formulas and trending shades — made to enhance your natural glow.",
+      "subcategories": [
+        {
+          "category": {
+            "title": "Face",
+            "subtitle": "Foundation and face makeup essentials",
+            "bannerImageName": "makeup-banner1",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 0
+          },
+          "products": [
+            {
+              "name": "Sample Product 1",
+              "imageName": "foundation-compact",
+              "description": "Buildable coverage foundation compact with SPF protection. Perfect for on-the-go touch-ups.",
+              "price": 1499,
+              "originalPrice": null,
+              "stockCount": 0,
+              "features": ["SPF Protection", "Buildable Coverage", "Multiple Shades"],
+              "specifications": {
+                "Weight": "12g",
+                "SPF": "SPF 30",
+                "Coverage": "Medium to Full"
+              },
+              "isNew": false,
+              "isOnSale": false,
+              "isFeatured": false,
+              "featureSortIndex": 0,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 30, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Eyes",
+            "subtitle": "Eye makeup to enhance your natural beauty",
+            "bannerImageName": "makeup-banner2",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 1
+          },
+          "products": [
+            {
+              "name": "Sample Product 2",
+              "imageName": "eyeshadow-palette",
+              "description": "Versatile eyeshadow palette with 12 stunning shades. Create endless looks from natural to dramatic.",
+              "price": 1799,
+              "originalPrice": 2299,
+              "stockCount": 0,
+              "features": ["12 Shades", "Highly Pigmented", "Long-Lasting"],
+              "specifications": {
+                "Shades": "12 Colors",
+                "Finish": "Matte & Shimmer",
+                "Weight": "15g"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 1,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 25, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Lips",
+            "subtitle": "Long-lasting lip colors in trending shades",
+            "bannerImageName": "makeup-banner3",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 2
+          },
+          "products": [
+            {
+              "name": "Sample Product 3",
+              "imageName": "matte-lipstick-set",
+              "description": "Long-lasting matte lipstick set in trending shades. Provides rich color and comfortable wear throughout the day.",
+              "price": 999,
+              "originalPrice": 1299,
+              "stockCount": 0,
+              "features": ["Long-Lasting", "Matte Finish", "3 Shades"],
+              "specifications": {
+                "Quantity": "3 Lipsticks",
+                "Finish": "Matte",
+                "Weight": "3.5g each"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 2,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 50, "inStock": true}]
+            }
+          ]
+        }
+      ]
+    },
+    "home-decor": {
+      "heroImageName": "home-decor-hero-cover",
+      "fullWidthSpotlightImageName": "home-decor-spotlight-banner",
+      "sideBySideSpotlightImageName": "home-decor-side-spotlight",
+      "gridCollageImageName": "home-decor-grid-college",
+      "splitSpotlightImageName": "home-decor-split-spotlight",
+      "heroHeadline": "Beautiful Home Decor That Transforms Spaces Into Warm, Inviting Places",
+      "heroDescription": "Curated decor that adds warmth, personality, and beauty to your living spaces.",
+      "subcategories": [
+        {
+          "category": {
+            "title": "Wall Art & Frames",
+            "subtitle": "Beautiful artwork to transform your walls",
+            "bannerImageName": "home-decor-banner1",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 0
+          },
+          "products": [
+            {
+              "name": "Sample Product 1",
+              "imageName": "plant-pot",
+              "description": "Beautiful canvas wall art that adds character to any room. Perfect for living rooms, bedrooms, or offices.",
+              "price": 1999,
+              "originalPrice": 2499,
+              "stockCount": 0,
+              "features": ["Canvas Print", "Ready to Hang", "Fade Resistant"],
+              "specifications": {
+                "Size": "40 x 60 cm",
+                "Material": "Canvas",
+                "Frame": "Not Included"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 1,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 20, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Lamps & Lighting",
+            "subtitle": "Illuminate your space with style",
+            "bannerImageName": "home-decor-banner2",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 1
+          },
+          "products": [
+            {
+              "name": "Sample Product 2",
+              "imageName": "white-clock",
+              "description": "Elegant ceramic vase set perfect for fresh flowers or as standalone decor. Adds sophistication to any space.",
+              "price": 1299,
+              "originalPrice": null,
+              "stockCount": 0,
+              "features": ["Handcrafted", "Set of 2", "Modern Design"],
+              "specifications": {
+                "Quantity": "2 Pieces",
+                "Material": "Ceramic",
+                "Height": "25 cm each"
+              },
+              "isNew": false,
+              "isOnSale": false,
+              "isFeatured": false,
+              "featureSortIndex": 0,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 15, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Decorative Accessories",
+            "subtitle": "Add personality to your living space",
+            "bannerImageName": "home-decor-banner3",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 2
+          },
+          "products": [
+            {
+              "name": "Sample Product 3",
+              "imageName": "table-lamp",
+              "description": "Stylish cushion covers that instantly refresh your living space. Available in various patterns and colors.",
+              "price": 599,
+              "originalPrice": 799,
+              "stockCount": 0,
+              "features": ["Machine Washable", "Set of 4", "Premium Fabric"],
+              "specifications": {
+                "Quantity": "4 Covers",
+                "Size": "45 x 45 cm",
+                "Material": "Cotton Blend"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 2,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 40, "inStock": true}]
+            }
+          ]
+        }
+      ]
+    },
+    "furniture": {
+      "heroImageName": "furniture-hero-cover",
+      "fullWidthSpotlightImageName": "furniture-spotlight-banner",
+      "sideBySideSpotlightImageName": "furniture-side-spotlight",
+      "gridCollageImageName": "furniture-grid-college",
+      "splitSpotlightImageName": "furniture-split-spotlight",
+      "heroHeadline": "Stylish, Comfortable Furniture Designed for Modern Homes and Busy Lives",
+      "heroDescription": "Thoughtfully designed pieces that blend comfort, durability, and timeless style.",
+      "subcategories": [
+        {
+          "category": {
+            "title": "Living Room Furniture",
+            "subtitle": "Comfortable and stylish pieces for your living space",
+            "bannerImageName": "furniture-banner1",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 0
+          },
+          "products": [
+            {
+              "name": "Sample Product 1",
+              "imageName": "modern-study-table",
+              "description": "Sleek and functional study table perfect for home offices or study rooms. Features ample storage space.",
+              "price": 4999,
+              "originalPrice": 5999,
+              "stockCount": 0,
+              "features": ["Storage Drawers", "Ergonomic Design", "Easy Assembly"],
+              "specifications": {
+                "Dimensions": "120 x 60 x 75 cm",
+                "Material": "Engineered Wood",
+                "Weight": "25 kg"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 1,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 10, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Bedroom Furniture",
+            "subtitle": "Create your perfect bedroom sanctuary",
+            "bannerImageName": "furniture-banner2",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 1
+          },
+          "products": [
+            {
+              "name": "Sample Product 2",
+              "imageName": "comfortable-office-chair",
+              "description": "Ergonomic office chair with lumbar support. Perfect for long hours of work or study.",
+              "price": 3999,
+              "originalPrice": null,
+              "stockCount": 0,
+              "features": ["Lumbar Support", "Adjustable Height", "Swivel Base"],
+              "specifications": {
+                "Material": "Mesh & PU",
+                "Weight Capacity": "120 kg",
+                "Adjustable": "Height & Armrest"
+              },
+              "isNew": false,
+              "isOnSale": false,
+              "isFeatured": false,
+              "featureSortIndex": 0,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 12, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Office & Study Furniture",
+            "subtitle": "Functional furniture for productivity",
+            "bannerImageName": "furniture-banner3",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 2
+          },
+          "products": [
+            {
+              "name": "Sample Product 3",
+              "imageName": "bookshelf-unit",
+              "description": "Spacious bookshelf with multiple shelves for organizing books and decor items. Sturdy and stylish design.",
+              "price": 3499,
+              "originalPrice": 4299,
+              "stockCount": 0,
+              "features": ["5 Shelves", "Open Design", "Sturdy Construction"],
+              "specifications": {
+                "Dimensions": "80 x 30 x 180 cm",
+                "Material": "Engineered Wood",
+                "Shelves": "5"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 2,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 8, "inStock": true}]
+            }
+          ]
+        }
+      ]
+    },
+    "perfume": {
+      "heroImageName": "perfume-hero-cover",
+      "fullWidthSpotlightImageName": "perfume-spotlight-banner",
+      "sideBySideSpotlightImageName": "perfume-side-spotlight",
+      "gridCollageImageName": "perfume-grid-college",
+      "splitSpotlightImageName": "perfume-split-spotlight",
+      "heroHeadline": "Signature Fragrances Crafted to Inspire Memories and Lasting Impressions",
+      "heroDescription": "Luxury scents inspired by emotion, crafted to leave a lasting impression.",
+      "subcategories": [
+        {
+          "category": {
+            "title": "Men's Fragrances",
+            "subtitle": "Bold and sophisticated scents for men",
+            "bannerImageName": "perfume-banner1",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 0
+          },
+          "products": [
+            {
+              "name": "Sample Product 1",
+              "imageName": "elegant-eau-de-parfum",
+              "description": "Sophisticated fragrance with floral and woody notes. A long-lasting scent perfect for special occasions.",
+              "price": 2499,
+              "originalPrice": 2999,
+              "stockCount": 0,
+              "features": ["Long-Lasting", "Premium Fragrance", "Elegant Bottle"],
+              "specifications": {
+                "Volume": "50ml",
+                "Type": "Eau de Parfum",
+                "Gender": "Unisex"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 1,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 30, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Women's Fragrances",
+            "subtitle": "Elegant and feminine scents",
+            "bannerImageName": "perfume-banner2",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 1
+          },
+          "products": [
+            {
+              "name": "Sample Product 2",
+              "imageName": "fresh-body-mist",
+              "description": "Light and refreshing body mist perfect for daily use. Leaves you feeling fresh and energized.",
+              "price": 599,
+              "originalPrice": null,
+              "stockCount": 0,
+              "features": ["Refreshing", "Light Fragrance", "Travel-Friendly"],
+              "specifications": {
+                "Volume": "100ml",
+                "Type": "Body Mist",
+                "Fragrance": "Fresh & Floral"
+              },
+              "isNew": false,
+              "isOnSale": false,
+              "isFeatured": false,
+              "featureSortIndex": 0,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 50, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Unisex & Signature Collections",
+            "subtitle": "Versatile fragrances for everyone",
+            "bannerImageName": "perfume-banner3",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 2
+          },
+          "products": [
+            {
+              "name": "Sample Product 3",
+              "imageName": "luxury-perfume-gift-set",
+              "description": "Premium perfume gift set with multiple fragrances. Perfect for gifting or trying different scents.",
+              "price": 3499,
+              "originalPrice": 4499,
+              "stockCount": 0,
+              "features": ["Gift Set", "3 Fragrances", "Premium Packaging"],
+              "specifications": {
+                "Quantity": "3 Perfumes",
+                "Volume": "30ml each",
+                "Type": "Eau de Parfum"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 2,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 15, "inStock": true}]
+            }
+          ]
+        }
+      ]
+    },
+    "fitness": {
+      "heroImageName": "fitness-hero-cover",
+      "fullWidthSpotlightImageName": "fitness-spotlight-banner",
+      "sideBySideSpotlightImageName": "fitness-side-spotlight",
+      "gridCollageImageName": "fitness-grid-college",
+      "splitSpotlightImageName": "fitness-split-spotlight",
+      "heroHeadline": "Build Real Strength, Boost Confidence, and Feel Your Best Every Day",
+      "heroDescription": "A results-driven space with world-class equipment, expert guidance, and real motivation.",
+      "subcategories": [
+        {
+          "category": {
+            "title": "Membership Plans",
+            "subtitle": "Flexible fitness membership options",
+            "bannerImageName": "fitness-banner1",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 0
+          },
+          "products": [
+            {
+              "name": "Sample Product 1",
+              "imageName": "resistance-bands-set",
+              "description": "Versatile resistance bands set for full-body workouts. Perfect for home gym or travel fitness routines.",
+              "price": 899,
+              "originalPrice": 1199,
+              "stockCount": 0,
+              "features": ["5 Resistance Levels", "Portable", "Full Body Workout"],
+              "specifications": {
+                "Quantity": "5 Bands",
+                "Resistance": "Light to Heavy",
+                "Material": "Latex Free"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 1,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 40, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Personal Training",
+            "subtitle": "Expert guidance for your fitness journey",
+            "bannerImageName": "fitness-banner2",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 1
+          },
+          "products": [
+            {
+              "name": "Sample Product 2",
+              "imageName": "protein-shaker-bottle",
+              "description": "Durable shaker bottle perfect for protein shakes and smoothies. Leak-proof design with convenient measurements.",
+              "price": 399,
+              "originalPrice": null,
+              "stockCount": 0,
+              "features": ["Leak-Proof", "Measurement Markings", "Easy to Clean"],
+              "specifications": {
+                "Capacity": "750ml",
+                "Material": "BPA Free Plastic",
+                "Includes": "Mixing Ball"
+              },
+              "isNew": false,
+              "isOnSale": false,
+              "isFeatured": false,
+              "featureSortIndex": 0,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 60, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Fitness Accessories",
+            "subtitle": "Essential accessories for your workout",
+            "bannerImageName": "fitness-banner3",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 2
+          },
+          "products": [
+            {
+              "name": "Sample Product 3",
+              "imageName": "foam-roller",
+              "description": "High-density foam roller for muscle recovery and flexibility. Essential for post-workout recovery.",
+              "price": 1299,
+              "originalPrice": 1599,
+              "stockCount": 0,
+              "features": ["High Density", "Textured Surface", "Portable"],
+              "specifications": {
+                "Length": "30 cm",
+                "Diameter": "15 cm",
+                "Material": "EVA Foam"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 2,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 25, "inStock": true}]
+            }
+          ]
+        }
+      ]
+    },
+    "other": {
+      "heroImageName": "other-hero-cover",
+      "fullWidthSpotlightImageName": "other-spotlight-banner",
+      "sideBySideSpotlightImageName": "other-side-spotlight",
+      "gridCollageImageName": "other-grid-college",
+      "splitSpotlightImageName": "other-split-spotlight",
+      "heroHeadline": "Welcome to Our Store",
+      "heroDescription": "Discover amazing products and services",
+      "subcategories": [
+        {
+          "category": {
+            "title": "Category 1",
+            "subtitle": "Discover our handpicked selection of premium items",
+            "bannerImageName": "other-banner",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 0
+          },
+          "products": [
+          {
+              "name": "Sample Product 1",
+              "description": "Experience the perfect blend of quality and style with our premium product. Crafted with attention to detail, this item is designed to exceed your expectations.",
+              "price": 999,
+              "originalPrice": 1299,
+              "stockCount": 0,
+              "features": ["High quality materials", "Durable construction", "Modern design"],
+              "specifications": {
+                "Material": "Premium Quality",
+                "Weight": "500g",
+                "Dimensions": "10 x 10 x 5 cm"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 1,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 50, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Category 2",
+            "subtitle": "A versatile and practical solution for your daily needs",
+            "bannerImageName": "other-banner",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 1
+          },
+          "products": [
+          {
+              "name": "Sample Product 2",
+              "description": "A versatile and practical solution for your daily needs. This essential item combines functionality with elegance, making it perfect for everyday use.",
+              "price": 599,
+              "originalPrice": null,
+              "stockCount": 0,
+              "features": ["Versatile design", "Easy to use", "Long lasting"],
+              "specifications": {
+                "Material": "Quality Material",
+                "Weight": "300g",
+                "Dimensions": "8 x 8 x 4 cm"
+              },
+              "isNew": false,
+              "isOnSale": false,
+              "isFeatured": false,
+              "featureSortIndex": 0,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 30, "inStock": true}]
+            }
+          ]
+        },
+        {
+          "category": {
+            "title": "Category 3",
+            "subtitle": "Limited edition items from our special collection",
+            "bannerImageName": "other-banner",
+            "bannerImage": "",
+            "isFeatured": true,
+            "featureSortIndex": 2
+          },
+          "products": [
+          {
+              "name": "Sample Product 3",
+              "description": "Limited edition item from our special collection. This exclusive product offers unique features and premium quality that sets it apart from the rest.",
+              "price": 1499,
+              "originalPrice": 1999,
+              "stockCount": 0,
+              "features": ["Limited edition", "Exclusive design", "Premium quality"],
+              "specifications": {
+                "Material": "Premium Material",
+                "Weight": "700g",
+                "Dimensions": "12 x 12 x 6 cm"
+              },
+              "isNew": true,
+              "isOnSale": true,
+              "isFeatured": true,
+              "featureSortIndex": 2,
+              "productOptions": [{"slug": "default", "title": "default", "stock": 20, "inStock": true}]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "collections": {
+    "clothing-footwear": {
+      "collection": {
+        "title": "Best Sellers",
+        "subtitle": "Our most popular products loved by customers",
+        "bannerImageName": "premium-quality-product",
+        "bannerImage": "",
+        "isFeatured": true,
+        "featureSortIndex": 0
+      },
+      "listOfProducts": [
+        "Classic Cotton T-Shirt",
+        "Comfortable Sneakers",
+        "Casual Denim Jeans"
+      ]
+    },
+    "womens-boutique": {
+      "collection": {
+        "title": "Featured Collection",
+        "subtitle": "Elegant pieces curated for the modern woman",
+        "bannerImageName": "premium-quality-product",
+        "bannerImage": "",
+        "isFeatured": true,
+        "featureSortIndex": 0
+      },
+      "listOfProducts": [
+        "Elegant Floral Dress",
+        "Designer Handbag",
+        "Classic Pearl Necklace"
+      ]
+    },
+    "sportswear": {
+      "collection": {
+        "title": "Fitness Essentials",
+        "subtitle": "Everything you need for your active lifestyle",
+        "bannerImageName": "premium-quality-product",
+        "bannerImage": "",
+        "isFeatured": true,
+        "featureSortIndex": 0
+      },
+      "listOfProducts": [
+        "Athletic Performance T-Shirt",
+        "Training Shorts",
+        "Yoga Mat"
+      ]
+    },
+    "jewellery": {
+      "collection": {
+        "title": "Sparkling Collection",
+        "subtitle": "Beautiful pieces to enhance your style",
+        "bannerImageName": "premium-quality-product",
+        "bannerImage": "",
+        "isFeatured": true,
+        "featureSortIndex": 0
+      },
+      "listOfProducts": [
+        "Gold Plated Earrings",
+        "Silver Bracelet",
+        "Diamond Ring"
+      ]
+    },
+    "skincare": {
+      "collection": {
+        "title": "Beauty Essentials",
+        "subtitle": "Nourish your skin and hair with premium care",
+        "bannerImageName": "premium-quality-product",
+        "bannerImage": "",
+        "isFeatured": true,
+        "featureSortIndex": 0
+      },
+      "listOfProducts": [
+        "Hydrating Face Moisturizer",
+        "Vitamin C Serum",
+        "Nourishing Hair Oil"
+      ]
+    },
+    "makeup": {
+      "collection": {
+        "title": "Makeup Must-Haves",
+        "subtitle": "Enhance your natural beauty with our premium collection",
+        "bannerImageName": "premium-quality-product",
+        "bannerImage": "",
+        "isFeatured": true,
+        "featureSortIndex": 0
+      },
+      "listOfProducts": [
+        "Matte Lipstick Set",
+        "Foundation Compact",
+        "Eyeshadow Palette"
+      ]
+    },
+    "home-decor": {
+      "collection": {
+        "title": "Home Essentials",
+        "subtitle": "Transform your living space with curated decor",
+        "bannerImageName": "premium-quality-product",
+        "bannerImage": "",
+        "isFeatured": true,
+        "featureSortIndex": 0
+      },
+      "listOfProducts": [
+        "Decorative Wall Art",
+        "Ceramic Vase Set",
+        "Decorative Cushion Covers"
+      ]
+    },
+    "furniture": {
+      "collection": {
+        "title": "Workspace Collection",
+        "subtitle": "Functional and stylish furniture for your home",
+        "bannerImageName": "premium-quality-product",
+        "bannerImage": "",
+        "isFeatured": true,
+        "featureSortIndex": 0
+      },
+      "listOfProducts": [
+        "Modern Study Table",
+        "Comfortable Office Chair",
+        "Bookshelf Unit"
+      ]
+    },
+    "perfume": {
+      "collection": {
+        "title": "Fragrance Collection",
+        "subtitle": "Discover captivating scents that leave a lasting impression",
+        "bannerImageName": "premium-quality-product",
+        "bannerImage": "",
+        "isFeatured": true,
+        "featureSortIndex": 0
+      },
+      "listOfProducts": [
+        "Elegant Eau de Parfum",
+        "Fresh Body Mist",
+        "Luxury Perfume Gift Set"
+      ]
+    },
+    "fitness": {
+      "collection": {
+        "title": "Fitness Gear",
+        "subtitle": "Support your health and wellness journey",
+        "bannerImageName": "premium-quality-product",
+        "bannerImage": "",
+        "isFeatured": true,
+        "featureSortIndex": 0
+      },
+      "listOfProducts": [
+        "Resistance Bands Set",
+        "Protein Shaker Bottle",
+        "Foam Roller"
+      ]
+    },
+    "other": {
+      "collection": {
+        "title": "Featured Collection",
+        "subtitle": "Our handpicked selection of premium items",
+        "bannerImageName": "premium-quality-product",
+        "bannerImage": "",
+        "isFeatured": true,
+        "featureSortIndex": 0
+      },
+      "listOfProducts": [
+        "Product 1",
+        "Product 2",
+        "Product 3"
+      ]
+    }
+  }
+}

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order {{orderNumber}} - {{status}}</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+        .status-placed { background-color: #fff3cd; color: #856404; }
+        .status-confirmed { background-color: #d1ecf1; color: #0c5460; }
+        .status-shipped { background-color: #d4edda; color: #155724; }
+        .status-delivered { background-color: #d1ecf1; color: #0c5460; }
+        .status-cancelled { background-color: #f8d7da; color: #721c24; }
+        .order-info {
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .order-details {
+            margin: 20px 0;
+        }
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        .item-info {
+            flex: 1;
+        }
+        .item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .item-details {
+            color: #6c757d;
+            font-size: 14px;
+        }
+        .item-price {
+            font-weight: 600;
+            color: #28a745;
+        }
+        .pricing-summary {
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .pricing-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .pricing-row.total {
+            font-weight: bold;
+            font-size: 18px;
+            color: #007bff;
+            border-top: 2px solid #e9ecef;
+            padding-top: 10px;
+            margin-top: 15px;
+        }
+        .pricing-row.discount span:last-child {
+            color: #059669;
+            font-weight: 600;
+        }
+        .coupons-section {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .coupons-section p {
+            margin: 0 0 6px;
+            font-size: 12px;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+        .payment-breakdown {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e9ecef;
+        }
+        .payment-breakdown h4 {
+            margin: 0 0 10px;
+            font-size: 12px;
+            color: #495057;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .payment-breakdown-box {
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 12px;
+        }
+        .payment-breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .payment-breakdown-row:last-child {
+            margin-bottom: 0;
+        }
+        .payment-breakdown-row.paid-now span {
+            color: #059669;
+            font-weight: 600;
+        }
+        .delivery-info {
+            background-color: #e7f3ff;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .delivery-info h3 {
+            margin-top: 0;
+            color: #0056b3;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            color: #6c757d;
+            font-size: 14px;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+        .timeline {
+            margin: 20px 0;
+        }
+        .timeline-item {
+            margin-bottom: 15px;
+        }
+        .timeline-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-size: 12px;
+            font-weight: bold;
+            vertical-align: top;
+        }
+        .timeline-completed { 
+            background-color: #28a745; 
+            color: white;
+        }
+        .timeline-current { 
+            background-color: #007bff; 
+            color: white;
+        }
+        .timeline-pending { 
+            background-color: #e9ecef; 
+            color: #6c757d;
+            border: 2px solid #dee2e6;
+        }
+        .timeline-content {
+            padding-left: 15px;
+            vertical-align: top;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">{{companyName}}</div>
+            <h1>Order {{orderNumber}}</h1>
+            <span class="status-badge status-{{status}}">{{status}}</span>
+        </div>
+
+        <div class="order-info">
+            <h2>Order Information</h2>
+            <p><strong>Order Number:</strong> {{orderNumber}}</p>
+            <p><strong>Order Date:</strong> {{orderDate}}</p>
+            <p><strong>Status:</strong> {{status}}</p>
+            <p><strong>Payment Method:</strong> {{paymentMethod}}</p>
+            <p><strong>Payment Status:</strong> {{paymentStatus}}</p>
+        </div>
+
+        <div class="order-details">
+            <h2>Order Items</h2>
+            {{items}}
+        </div>
+
+        <div class="pricing-summary">
+            <h3>Order Summary</h3>
+            {{couponsSection}}
+            <div class="pricing-row">
+                <span>Subtotal:</span>
+                <span>{{currencySymbol}}{{subtotal}}</span>
+            </div>
+            <div class="pricing-row">
+                <span>Shipping:</span>
+                <span>{{currencySymbol}}{{shipping}}</span>
+            </div>
+            <div class="pricing-row">
+                <span>Tax:</span>
+                <span>{{currencySymbol}}{{tax}}</span>
+            </div>
+            {{pricingExtraRows}}
+            <div class="pricing-row total">
+                <span>Total:</span>
+                <span>{{currencySymbol}}{{total}}</span>
+            </div>
+            {{paymentBreakdown}}
+        </div>
+
+        <div class="delivery-info">
+            <h3>Delivery Information</h3>
+            <p><strong>Name:</strong> {{deliveryName}}</p>
+            <p><strong>Phone:</strong> {{deliveryPhone}}</p>
+            <p><strong>Address:</strong> {{deliveryAddress}}</p>
+            <p><strong>City:</strong> {{deliveryCity}}</p>
+            <p><strong>State:</strong> {{deliveryState}}</p>
+            <p><strong>PIN Code:</strong> {{deliveryPinCode}}</p>
+            {{trackingSection}}
+        </div>
+
+        <div class="timeline">
+            <h3>Order Timeline</h3>
+            {{timeline}}
+        </div>
+
+        <div style="text-align: center; margin: 30px 0;">
+            <a href="{{orderUrl}}" class="cta-button" style="color: white;">View Order Details</a>
+        </div>
+
+        <div class="footer">
+            <p>Thank you for your order!</p>
+            <p>If you have any questions, please contact us at {{contactEmail}}</p>
+            <p>{{companyName}} | {{businessAddress}}</p>
+        </div>
+    </div>
+</body>
+</html>

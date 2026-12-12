@@ -1,0 +1,230 @@
+<!-- Modern Event Countdown -->
+<% if (!block.data.dontRender) { %>
+<%
+    const subtext = block.data.subtext || 'Shop before it ends:';
+    const title = block.data.title || 'Summer Sale Is On!';
+    const buttonText = block.data.buttonText || 'Explore';
+    const backgroundColor = block.data.backgroundColor || '#000000';
+    const countdownUnix = block.data.countdownUnix;
+
+    const subtextFontFamily = getTemplatedValue(block.data.subtext_fontFamily);
+    const subtextFontColor = getTemplatedValue(block.data.subtext_fontColor);
+    let subtextDropShadow = getTemplatedValue(block.data.subtext_dropShadow);
+    const titleFontFamily = getTemplatedValue(block.data.title_fontFamily);
+    const titleFontColor = getTemplatedValue(block.data.title_fontColor);
+    let titleDropShadow = getTemplatedValue(block.data.title_dropShadow);
+
+    if (subtextDropShadow === 'on') {
+        subtextDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+    }
+    if (titleDropShadow === 'on') {
+        titleDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+    }
+
+    const subtextStyle = {};
+    const titleStyle = {};
+    if (subtextFontFamily) subtextStyle.fontFamily = subtextFontFamily;
+    if (subtextFontColor) subtextStyle.color = subtextFontColor;
+    if (subtextDropShadow) subtextStyle['text-shadow'] = subtextDropShadow;
+    if (titleFontFamily) titleStyle.fontFamily = titleFontFamily;
+    if (titleFontColor) titleStyle.color = titleFontColor;
+    if (titleDropShadow) titleStyle['text-shadow'] = titleDropShadow;
+
+    const subtextStyleString = Object.entries(subtextStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+    const titleStyleString = Object.entries(titleStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+    const subtextTitle = (typeof subtext === 'string' ? subtext.replace(/"/g, '&quot;') : subtext);
+    const titleTitle = (typeof title === 'string' ? title.replace(/"/g, '&quot;') : title);
+
+    const buttonHref = resolveButtonHref(block.data.buttonAction);
+    const hasButtonLink = block.data.buttonAction && block.data.buttonAction.type && block.data.buttonAction.type !== 'no-link' && buttonHref && buttonHref !== '#';
+    const openInNewTab = hasButtonLink && (block.data.buttonAction.type === 'external' || block.data.buttonAction.type === 'link') && block.data.buttonAction.openInNewTab !== false;
+    const showButton = block.data.showButton !== false && buttonText && hasButtonLink;
+    const buttonTextTitle = (typeof buttonText === 'string' ? buttonText.replace(/"/g, '&quot;') : buttonText);
+
+    const buttonShape = getTemplatedValue(block.data.button_shape);
+    const buttonFontColor = getTemplatedValue(block.data.button_fontColor);
+    const buttonBorder = getTemplatedValue(block.data.button_border);
+    const buttonBorderColor = getTemplatedValue(block.data.button_borderColor);
+
+    let buttonRadiusClass = 'rounded-full';
+    if (buttonShape === 'rectangle') {
+        buttonRadiusClass = 'rounded-none';
+    } else if (buttonShape === 'rounded') {
+        buttonRadiusClass = 'rounded-xl';
+    }
+
+    let buttonBorderClass = 'border border-white';
+    if (buttonBorder === 'off') {
+        buttonBorderClass = 'border-0';
+    } else if (buttonBorderColor) {
+        buttonBorderClass = 'border';
+    }
+
+    const buttonStyle = {};
+    if (buttonFontColor) buttonStyle.color = buttonFontColor;
+    if (buttonBorder === 'off') {
+        buttonStyle.border = 'none';
+    } else if (buttonBorderColor) {
+        buttonStyle['border-color'] = buttonBorderColor;
+    }
+    if (buttonShape === 'pill') {
+        buttonStyle['border-radius'] = '9999px';
+    } else if (buttonShape === 'rounded') {
+        buttonStyle['border-radius'] = '0.75rem';
+    } else if (buttonShape === 'rectangle') {
+        buttonStyle['border-radius'] = '0';
+    }
+    const buttonStyleString = Object.entries(buttonStyle)
+        .map(([k, v]) => `${k}: ${v} !important`)
+        .join(';');
+    const buttonTextColorClass = buttonFontColor ? '' : 'text-white';
+
+    const ctaBase = [
+        'modern-event-countdown__cta inline-flex min-w-0 items-center justify-center gap-1.5 overflow-hidden bg-transparent px-7 py-4 font-ibm-plex-sans text-[14px] md:text-[15px] font-medium leading-none no-underline transition-[background-color,border-color,transform] duration-200 hover:border-white/90 hover:bg-white/10 active:scale-[0.98]',
+        buttonRadiusClass,
+        buttonBorderClass,
+        buttonTextColorClass,
+    ].filter(Boolean).join(' ');
+    const ctaClassMobile = ctaBase + ' modern-event-countdown__cta--mobile max-w-full max-xl:mx-auto';
+    const ctaClassDesktop = ctaBase + ' modern-event-countdown__cta--desktop w-max max-w-lg sm:max-w-xl md:max-w-2xl';
+%>
+<% if (countdownUnix) { %>
+<section
+    class="modern-event-countdown w-full text-white"
+    data-modern-countdown-bg="<%= backgroundColor %>"
+    data-expiry-unix="<%= countdownUnix %>"
+    aria-label="Event countdown"
+>
+    <script>
+    (function (section) {
+        if (!section) return;
+        var expiryUnix = parseInt(section.getAttribute('data-expiry-unix') || '0', 10);
+        if (expiryUnix && Date.now() >= expiryUnix * 1000) {
+            section.style.display = 'none';
+            section.setAttribute('aria-hidden', 'true');
+            section.dataset.modernCountdownHidden = 'true';
+        }
+    })(document.currentScript.parentElement);
+    </script>
+    <div class="modern-event-countdown__inner mx-auto max-w-[1600px] px-4 md:px-8 lg:px-12">
+        <div class="modern-event-countdown__content w-full min-w-0 max-w-full max-xl:gap-8">
+            <p
+                class="modern-event-countdown__subtext m-0 w-full min-w-0 max-xl:mx-auto xl:max-w-lg xl:sm:max-w-xl xl:md:max-w-2xl truncate font-ibm-plex-sans text-[15px] font-normal leading-[1.4] text-[#a3a3a3] sm:text-[18px]"
+                title="<%= subtextTitle %>"
+                <% if (subtextStyleString) { %>style="<%= subtextStyleString %>"<% } %>
+            >
+                <%= subtext %>
+            </p>
+            <h2
+                class="modern-event-countdown__title m-0 w-full min-w-0 max-xl:mx-auto xl:max-w-lg xl:sm:max-w-xl xl:md:max-w-2xl line-clamp-3 font-urbanist text-[26px] font-semibold leading-[1.15] text-white sm:text-[32px] md:text-[40px] lg:text-[48px]"
+                title="<%= titleTitle %>"
+                <% if (titleStyleString) { %>style="<%= titleStyleString %>"<% } %>
+            >
+                <%= title %>
+            </h2>
+            <div
+                class="modern-event-countdown__timer modern-event-countdown__timer--mobile"
+                data-modern-event-countdown
+                data-expiry-unix="<%= countdownUnix %>"
+                role="timer"
+                aria-live="polite"
+            >
+                <div class="modern-event-countdown__unit" data-countdown-unit="days">
+                    <span class="modern-event-countdown__unit-value" data-countdown-value>00</span>
+                    <span class="modern-event-countdown__unit-label">Days</span>
+                </div>
+                <div class="modern-event-countdown__unit" data-countdown-unit="hours">
+                    <span class="modern-event-countdown__unit-value" data-countdown-value>00</span>
+                    <span class="modern-event-countdown__unit-label">Hours</span>
+                </div>
+                <div class="modern-event-countdown__unit" data-countdown-unit="minutes">
+                    <span class="modern-event-countdown__unit-value" data-countdown-value>00</span>
+                    <span class="modern-event-countdown__unit-label">Mins</span>
+                </div>
+                <div class="modern-event-countdown__unit" data-countdown-unit="seconds">
+                    <span class="modern-event-countdown__unit-value" data-countdown-value>00</span>
+                    <span class="modern-event-countdown__unit-label">Secs</span>
+                </div>
+            </div>
+            <% if (showButton) { %>
+                <a
+                    href="<%= buttonHref %>"
+                    class="<%= ctaClassMobile %>"
+                    <% if (buttonStyleString) { %>style="<%= buttonStyleString %>"<% } %>
+                    <% if (openInNewTab) { %>target="_blank" rel="noopener noreferrer"<% } %>
+                >
+                    <span class="modern-event-countdown__cta-label min-w-0 flex-1 truncate" title="<%= buttonTextTitle %>"><%= buttonText %></span>
+                    <svg
+                        class="shrink-0"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M6 4L10 8L6 12"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+                </a>
+                <a
+                    href="<%= buttonHref %>"
+                    class="<%= ctaClassDesktop %>"
+                    <% if (buttonStyleString) { %>style="<%= buttonStyleString %>"<% } %>
+                    <% if (openInNewTab) { %>target="_blank" rel="noopener noreferrer"<% } %>
+                >
+                    <span class="modern-event-countdown__cta-label min-w-0 truncate" title="<%= buttonTextTitle %>"><%= buttonText %></span>
+                    <svg
+                        class="shrink-0"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M6 4L10 8L6 12"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+                </a>
+            <% } %>
+        </div>
+
+        <div
+            class="modern-event-countdown__timer modern-event-countdown__timer--desktop"
+            data-modern-event-countdown
+            data-expiry-unix="<%= countdownUnix %>"
+            role="timer"
+            aria-live="polite"
+        >
+            <div class="modern-event-countdown__unit" data-countdown-unit="days">
+                <span class="modern-event-countdown__unit-value" data-countdown-value>00</span>
+                <span class="modern-event-countdown__unit-label">Days</span>
+            </div>
+            <div class="modern-event-countdown__unit" data-countdown-unit="hours">
+                <span class="modern-event-countdown__unit-value" data-countdown-value>00</span>
+                <span class="modern-event-countdown__unit-label">Hours</span>
+            </div>
+            <div class="modern-event-countdown__unit" data-countdown-unit="minutes">
+                <span class="modern-event-countdown__unit-value" data-countdown-value>00</span>
+                <span class="modern-event-countdown__unit-label">Mins</span>
+            </div>
+            <div class="modern-event-countdown__unit" data-countdown-unit="seconds">
+                <span class="modern-event-countdown__unit-value" data-countdown-value>00</span>
+                <span class="modern-event-countdown__unit-label">Secs</span>
+            </div>
+        </div>
+    </div>
+</section>
+<% } %>
+<% } %>

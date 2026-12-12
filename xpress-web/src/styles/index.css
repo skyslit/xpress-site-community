@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@import "./tokens/colors.css";
+@import "./tokens/typography.css";
+@import "./tokens/effects.css";
+@import "./tokens/dashboard.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-bricolage: var(--font-bricolage);
+  --font-jakarta: var(--font-jakarta);
+  --font-plex: var(--font-plex);
+  --font-inter: var(--font-inter);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-muted: var(--accent-muted);
+  --color-accent-link: var(--accent-link);
+  --color-action: var(--action);
+  --color-action-foreground: var(--action-foreground);
+  --color-action-link: var(--action-link);
+  --color-integration-analytics: var(--integration-analytics);
+  --color-integration-meta: var(--integration-meta);
+  --color-integration-google: var(--integration-google);
+  --color-integration-success: var(--integration-success);
+  --color-integration-chat: var(--integration-chat);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-border: var(--danger-border);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-page-canvas: var(--page-canvas);
+  --color-page-canvas-muted: var(--page-canvas-muted);
+  --color-setup-canvas: var(--setup-canvas);
+  --color-setup-panel: var(--setup-panel);
+  --color-setup-panel-border: var(--setup-panel-border);
+  --color-setup-step: var(--setup-step);
+  --color-setup-muted: var(--setup-muted);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-elevated: var(--shadow-elevated);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Full-bleed muted settings canvas (cancels AppShell main padding). */
+@utility page-muted {
+  @apply -mx-6 -mt-6 -mb-16 flex min-h-full flex-1 flex-col bg-page-canvas-muted px-6 pt-6 pb-16 dark:bg-background;
+}
+
+/* Centered content column for settings (and similar) pages. */
+@utility page-width {
+  @apply mx-auto w-full max-w-4xl;
+}
+
+/* Sticky save/action bar pinned to the bottom of the scrollport. */
+@utility page-sticky-footer {
+  @apply sticky bottom-0 z-10 -mx-6 -mb-16 mt-6 border-t border-border bg-background/95 px-6 py-3 backdrop-blur supports-backdrop-filter:bg-background/80;
+}
+
+@keyframes auth-tab-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes yearly-off-shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}

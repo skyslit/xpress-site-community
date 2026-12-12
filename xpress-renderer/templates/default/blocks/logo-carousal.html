@@ -1,0 +1,41 @@
+<!-- Logo Carousal -->
+<%
+    const logos = Array.isArray(block.data.logos) ? block.data.logos.filter(function(logo) {
+        return logo && logo.imageSrcs && (logo.imageSrcs.lg || logo.imageSrcs.md || logo.imageSrcs.sm);
+    }) : [];
+
+    const logoSlides = logos.map(function(logo) {
+        return {
+            imageSrcs: logo.imageSrcs,
+            altText: logo.alt || 'Partner logo',
+            size: logo.size || 'medium',
+        };
+    });
+%>
+<% if (logoSlides.length > 0) { %>
+<section class="bg-background overflow-hidden">
+    <div class="mx-auto max-w-[1600px] px-4 md:px-8 lg:px-12">
+        <div class="logo-track-wrapper" role="region" aria-label="Partner logos">
+            <div class="logo-track">
+                <% logoSlides.forEach(function(slide) { %>
+                    <%- renderResponsiveImage({
+                        srcs: slide.imageSrcs,
+                        alt: slide.altText,
+                        loading: 'lazy',
+                        className: 'logo-carousal-image logo-carousal-image--' + slide.size
+                    }) %>
+                <% }) %>
+                <% logoSlides.forEach(function(slide) { %>
+                    <%- renderResponsiveImage({
+                        srcs: slide.imageSrcs,
+                        alt: '',
+                        loading: 'lazy',
+                        className: 'logo-carousal-image logo-carousal-image--' + slide.size,
+                        ariaHidden: true
+                    }) %>
+                <% }) %>
+            </div>
+        </div>
+    </div>
+</section>
+<% } %>

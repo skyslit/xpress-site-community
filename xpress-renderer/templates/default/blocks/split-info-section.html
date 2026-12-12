@@ -1,0 +1,236 @@
+<!-- Split Info Section -->
+<%
+    const overline = block.data.overline || '';
+    const headline = block.data.headline || '';
+    const description = block.data.description || '';
+
+    const videoRender = block.data.videoRender || null;
+    const imageSrcs = block.data.imageSrcs || null;
+
+    const overlineFontFamily = getTemplatedValue(block.data.overline_fontFamily);
+    const headlineFontFamily = getTemplatedValue(block.data.headline_fontFamily);
+    const descriptionFontFamily = getTemplatedValue(block.data.description_fontFamily);
+    const overlineFontColor = getTemplatedValue(block.data.overline_fontColor);
+    const headlineFontColor = getTemplatedValue(block.data.headline_fontColor);
+    const descriptionFontColor = getTemplatedValue(block.data.description_fontColor);
+    let overlineDropShadow = getTemplatedValue(block.data.overline_dropShadow);
+    let headlineDropShadow = getTemplatedValue(block.data.headline_dropShadow);
+    let descriptionDropShadow = getTemplatedValue(block.data.description_dropShadow);
+
+    if (overlineDropShadow === 'on') {
+        overlineDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+    }
+    if (headlineDropShadow === 'on') {
+        headlineDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+    }
+    if (descriptionDropShadow === 'on') {
+        descriptionDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+    }
+
+    const overlineStyle = {};
+    const headlineStyle = {};
+    const descriptionStyle = {};
+
+    if (overlineFontFamily) overlineStyle.fontFamily = overlineFontFamily;
+    if (headlineFontFamily) headlineStyle.fontFamily = headlineFontFamily;
+    if (descriptionFontFamily) descriptionStyle.fontFamily = descriptionFontFamily;
+    if (overlineFontColor) overlineStyle.color = overlineFontColor;
+    if (headlineFontColor) headlineStyle.color = headlineFontColor;
+    if (descriptionFontColor) descriptionStyle.color = descriptionFontColor;
+    if (overlineDropShadow) overlineStyle['text-shadow'] = overlineDropShadow;
+    if (headlineDropShadow) headlineStyle['text-shadow'] = headlineDropShadow;
+    if (descriptionDropShadow) descriptionStyle['text-shadow'] = descriptionDropShadow;
+
+    const overlineStyleString = Object.entries(overlineStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+    const headlineStyleString = Object.entries(headlineStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+    const descriptionStyleString = Object.entries(descriptionStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+    const overlineTitle = (typeof overline === 'string' ? overline.replace(/"/g, '&quot;') : overline);
+    const headlineTitle = (typeof headline === 'string' ? headline.replace(/"/g, '&quot;') : headline);
+    const descriptionTitle = (typeof description === 'string' ? description.replace(/"/g, '&quot;') : description);
+%>
+<style>
+    .split-info-section-overline {
+        min-width: 0;
+        width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .split-info-section-headline,
+    .split-info-section-description {
+        min-width: 0;
+        width: 100%;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .split-info-section-headline {
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        line-height: 1.25;
+        text-overflow: ellipsis;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+    .split-info-section-description {
+        -webkit-line-clamp: 10;
+        line-clamp: 10;
+    }
+    @media (max-width: 767px) {
+        .split-info-section-overline {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            white-space: normal;
+            line-height: 1.4;
+            text-overflow: ellipsis;
+            word-break: break-word;
+        }
+        .split-info-section-headline {
+            -webkit-line-clamp: 4;
+            line-clamp: 4;
+        }
+    }
+    @media (min-width: 768px) {
+        .split-info-section-overline {
+            display: block;
+            -webkit-line-clamp: unset;
+            line-clamp: unset;
+            white-space: nowrap;
+        }
+    }
+    .split-info-section-media-frame {
+        position: relative;
+        flex-shrink: 0;
+        width: 100%;
+        max-width: calc(20rem + 30px);
+        aspect-ratio: 3 / 4;
+        min-height: 16rem;
+    }
+    .split-info-section-media-blur {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        transform: translate(-14%, -11%);
+        filter: blur(24px);
+        opacity: 1;
+        pointer-events: none;
+    }
+    .split-info-section-media-blur img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+    .split-info-section-media {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+        .split-info-section-media-frame {
+            width: min(100%, calc(24rem + 30px));
+            max-width: calc(24rem + 30px);
+            height: 28rem;
+            min-height: 22rem;
+            max-height: 32rem;
+            aspect-ratio: auto;
+        }
+    }
+    @media (min-width: 1024px) and (max-width: 1279px) {
+        .split-info-section-media-frame {
+            width: min(100%, calc(24rem + 30px));
+            max-width: calc(24rem + 30px);
+            height: 28rem;
+            min-height: 22rem;
+            max-height: 32rem;
+        }
+    }
+    @media (min-width: 1024px) {
+        .split-info-section-media-blur {
+            transform: translate(-18%, -14%);
+            filter: blur(28px);
+        }
+    }
+    @media (min-width: 1280px) {
+        .split-info-section-media-frame {
+            width: min(100%, calc(40rem + 30px));
+            max-width: calc(40rem + 30px);
+            height: 36rem;
+            min-height: 34rem;
+            max-height: 40rem;
+        }
+    }
+</style>
+<section class="flex w-full items-center justify-center bg-background py-10 sm:py-12 md:min-h-[600px] md:py-14 lg:min-h-[800px] lg:pt-[100px] lg:pb-[115px]">
+    <div class="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-y-10 px-6 sm:px-8 md:px-10 lg:max-w-[1280px] lg:gap-y-12 lg:px-16 xl:flex-row xl:items-center xl:justify-center xl:gap-x-28 xl:gap-y-0">
+        <div class="relative flex w-full shrink-0 items-center justify-center overflow-visible pt-12 pl-12 pr-2 min-h-[400px] sm:min-h-[440px] lg:w-full lg:pt-14 lg:pl-16 lg:pr-0 xl:min-h-0 xl:w-auto bg-background">
+            <div class="split-info-section-media-frame">
+                <% if (videoRender) { %>
+                    <div class="split-info-section-media bg-black">
+                        <%- renderMutedSiteVideo({
+                            video: videoRender,
+                            className: 'block h-full w-full object-cover'
+                        }) %>
+                    </div>
+                <% } else if (imageSrcs && (imageSrcs.lg || imageSrcs.md || imageSrcs.sm)) { %>
+                    <div class="split-info-section-media-blur" aria-hidden="true">
+                        <%- renderResponsiveImage({ srcs: imageSrcs, alt: '' }) %>
+                    </div>
+                    <div class="split-info-section-media">
+                        <%- renderResponsiveImage({
+                            srcs: imageSrcs,
+                            alt: headline,
+                            className: 'block h-full w-full object-cover'
+                        }) %>
+                    </div>
+                <% } else { %>
+                    <div class="split-info-section-media">
+                        <div
+                            class="flex h-full min-h-[inherit] w-full items-center justify-center bg-gray-100"
+                            aria-hidden="true"
+                        >
+                            <i class="fas fa-image text-4xl text-gray-300"></i>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="flex w-full shrink flex-col justify-center bg-background px-[10px] pt-0 pb-[30px] sm:px-[10px] sm:pt-0 sm:pb-[30px] md:px-10 md:pt-12 md:pb-12 lg:w-full lg:max-w-xl lg:px-0 xl:w-auto xl:py-0">
+            <% if (overline) { %>
+                <p
+                    class="split-info-section-overline m-0 mb-4 w-full min-w-0 font-ibm-plex-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#4b5563] md:mb-0 md:pb-[35px] md:text-[13px]"
+                    title="<%= overlineTitle %>"
+                    <% if (overlineStyleString) { %>style="<%= overlineStyleString %>"<% } %>
+                >
+                    <%= overline %>
+                </p>
+            <% } %>
+            <h2
+                class="split-info-section-headline m-0 w-full min-w-0 max-w-none font-urbanist text-[32px] font-medium leading-snug text-foreground md:text-[41px] md:max-w-2xl lg:text-[43px] lg:max-w-xl"
+                title="<%= headlineTitle %>"
+                <% if (headlineStyleString) { %>style="<%= headlineStyleString %>"<% } %>
+            >
+                <%= headline %>
+            </h2>
+            <% if (description) { %>
+                <p
+                    class="split-info-section-description m-0 pt-[25px] w-full min-w-0 max-w-sm font-ibm-plex-sans text-[15px] md:text-[17px] font-normal leading-relaxed text-muted-foreground md:max-w-2xl lg:max-w-xl"
+                    title="<%= descriptionTitle %>"
+                    <% if (descriptionStyleString) { %>style="<%= descriptionStyleString %>"<% } %>
+                >
+                    <%= description %>
+                </p>
+            <% } %>
+        </div>
+    </div>
+</section>

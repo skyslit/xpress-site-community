@@ -1,0 +1,11 @@
+{{companyName}} - Order {{orderNumber}} - Your downloads
+
+Hi {{customerName}},
+
+Payment for your order is complete. Here are the download links for your digital items:
+
+{{downloadsText}}
+
+If you have any questions, please contact us at {{contactEmail}}
+
+{{companyName}}

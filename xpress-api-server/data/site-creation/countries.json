@@ -1,0 +1,2746 @@
+[
+  {
+    "countryName": "Afghanistan",
+    "countryCode": "AF",
+    "dialCode": "+93",
+    "currencySymbol": "؋",
+    "currencyIso": "AFN",
+    "currencyLabel": "Afghan Afghani",
+    "purchasingPowerValue": 0.85,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Albania",
+    "countryCode": "AL",
+    "dialCode": "+355",
+    "currencySymbol": "L",
+    "currencyIso": "ALL",
+    "currencyLabel": "Albanian Lek",
+    "purchasingPowerValue": 1.1,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Algeria",
+    "countryCode": "DZ",
+    "dialCode": "+213",
+    "currencySymbol": "د.ج",
+    "currencyIso": "DZD",
+    "currencyLabel": "Algerian Dinar",
+    "purchasingPowerValue": 1.6,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "Andorra",
+    "countryCode": "AD",
+    "dialCode": "+376",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 5
+    }
+  },
+  {
+    "countryName": "Angola",
+    "countryCode": "AO",
+    "dialCode": "+244",
+    "currencySymbol": "Kz",
+    "currencyIso": "AOA",
+    "currencyLabel": "Angolan Kwanza",
+    "purchasingPowerValue": 11,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 14
+    }
+  },
+  {
+    "countryName": "Antigua and Barbuda",
+    "countryCode": "AG",
+    "dialCode": "+1",
+    "currencySymbol": "$",
+    "currencyIso": "XCD",
+    "currencyLabel": "East Caribbean Dollar",
+    "purchasingPowerValue": 0.032,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 17
+    }
+  },
+  {
+    "countryName": "Argentina",
+    "countryCode": "AR",
+    "dialCode": "+54",
+    "currencySymbol": "$",
+    "currencyIso": "ARS",
+    "currencyLabel": "Argentine Peso",
+    "purchasingPowerValue": 12,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 21
+    }
+  },
+  {
+    "countryName": "Armenia",
+    "countryCode": "AM",
+    "dialCode": "+374",
+    "currencySymbol": "֏",
+    "currencyIso": "AMD",
+    "currencyLabel": "Armenian Dram",
+    "purchasingPowerValue": 4.7,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Australia",
+    "countryCode": "AU",
+    "dialCode": "+61",
+    "currencySymbol": "$",
+    "currencyIso": "AUD",
+    "currencyLabel": "Australian Dollar",
+    "purchasingPowerValue": 0.018,
+    "tax": {
+      "label": "GST",
+      "idLabel": "ABN",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Austria",
+    "countryCode": "AT",
+    "dialCode": "+43",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Azerbaijan",
+    "countryCode": "AZ",
+    "dialCode": "+994",
+    "currencySymbol": "₼",
+    "currencyIso": "AZN",
+    "currencyLabel": "Azerbaijani Manat",
+    "purchasingPowerValue": 0.02,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Bahamas",
+    "countryCode": "BS",
+    "dialCode": "+1",
+    "currencySymbol": "$",
+    "currencyIso": "BSD",
+    "currencyLabel": "Bahamian Dollar",
+    "purchasingPowerValue": 0.012,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 12
+    }
+  },
+  {
+    "countryName": "Bahrain",
+    "countryCode": "BH",
+    "dialCode": "+973",
+    "currencySymbol": ".د.ب",
+    "currencyIso": "BHD",
+    "currencyLabel": "Bahraini Dinar",
+    "purchasingPowerValue": 0.0045,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "TRN",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Bangladesh",
+    "countryCode": "BD",
+    "dialCode": "+880",
+    "currencySymbol": "৳",
+    "currencyIso": "BDT",
+    "currencyLabel": "Bangladeshi Taka",
+    "purchasingPowerValue": 1.4,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Barbados",
+    "countryCode": "BB",
+    "dialCode": "+1",
+    "currencySymbol": "$",
+    "currencyIso": "BBD",
+    "currencyLabel": "Barbadian Dollar",
+    "purchasingPowerValue": 0.024,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Belarus",
+    "countryCode": "BY",
+    "dialCode": "+375",
+    "currencySymbol": "Br",
+    "currencyIso": "BYN",
+    "currencyLabel": "Belarusian Ruble",
+    "purchasingPowerValue": 0.039,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Belgium",
+    "countryCode": "BE",
+    "dialCode": "+32",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 21
+    }
+  },
+  {
+    "countryName": "Belize",
+    "countryCode": "BZ",
+    "dialCode": "+501",
+    "currencySymbol": "$",
+    "currencyIso": "BZD",
+    "currencyLabel": "Belize Dollar",
+    "purchasingPowerValue": 0.024,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 13
+    }
+  },
+  {
+    "countryName": "Benin",
+    "countryCode": "BJ",
+    "dialCode": "+229",
+    "currencySymbol": "Fr",
+    "currencyIso": "XOF",
+    "currencyLabel": "West African CFA Franc",
+    "purchasingPowerValue": 7.2,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Bhutan",
+    "countryCode": "BT",
+    "dialCode": "+975",
+    "currencySymbol": "Nu.",
+    "currencyIso": "BTN",
+    "currencyLabel": "Bhutanese Ngultrum",
+    "purchasingPowerValue": 1,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Bolivia",
+    "countryCode": "BO",
+    "dialCode": "+591",
+    "currencySymbol": "Bs.",
+    "currencyIso": "BOB",
+    "currencyLabel": "Bolivian Boliviano",
+    "purchasingPowerValue": 0.083,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 13
+    }
+  },
+  {
+    "countryName": "Bosnia and Herzegovina",
+    "countryCode": "BA",
+    "dialCode": "+387",
+    "currencySymbol": "KM",
+    "currencyIso": "BAM",
+    "currencyLabel": "Bosnia-Herzegovina Convertible Mark",
+    "purchasingPowerValue": 0.022,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 17
+    }
+  },
+  {
+    "countryName": "Botswana",
+    "countryCode": "BW",
+    "dialCode": "+267",
+    "currencySymbol": "P",
+    "currencyIso": "BWP",
+    "currencyLabel": "Botswana Pula",
+    "purchasingPowerValue": 0.16,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 14
+    }
+  },
+  {
+    "countryName": "Brazil",
+    "countryCode": "BR",
+    "dialCode": "+55",
+    "currencySymbol": "R$",
+    "currencyIso": "BRL",
+    "currencyLabel": "Brazilian Real",
+    "purchasingPowerValue": 0.06,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Brunei",
+    "countryCode": "BN",
+    "dialCode": "+673",
+    "currencySymbol": "$",
+    "currencyIso": "BND",
+    "currencyLabel": "Brunei Dollar",
+    "purchasingPowerValue": 0.016,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Bulgaria",
+    "countryCode": "BG",
+    "dialCode": "+359",
+    "currencySymbol": "лв",
+    "currencyIso": "BGN",
+    "currencyLabel": "Bulgarian Lev",
+    "purchasingPowerValue": 0.022,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Burkina Faso",
+    "countryCode": "BF",
+    "dialCode": "+226",
+    "currencySymbol": "Fr",
+    "currencyIso": "XOF",
+    "currencyLabel": "West African CFA Franc",
+    "purchasingPowerValue": 7.2,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Burundi",
+    "countryCode": "BI",
+    "dialCode": "+257",
+    "currencySymbol": "Fr",
+    "currencyIso": "BIF",
+    "currencyLabel": "Burundian Franc",
+    "purchasingPowerValue": 35,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Cabo Verde",
+    "countryCode": "CV",
+    "dialCode": "+238",
+    "currencySymbol": "$",
+    "currencyIso": "CVE",
+    "currencyLabel": "Cape Verdean Escudo",
+    "purchasingPowerValue": 1.2,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Cambodia",
+    "countryCode": "KH",
+    "dialCode": "+855",
+    "currencySymbol": "៛",
+    "currencyIso": "KHR",
+    "currencyLabel": "Cambodian Riel",
+    "purchasingPowerValue": 48,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Cameroon",
+    "countryCode": "CM",
+    "dialCode": "+237",
+    "currencySymbol": "Fr",
+    "currencyIso": "XAF",
+    "currencyLabel": "Central African CFA Franc",
+    "purchasingPowerValue": 7.2,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "Canada",
+    "countryCode": "CA",
+    "dialCode": "+1",
+    "currencySymbol": "$",
+    "currencyIso": "CAD",
+    "currencyLabel": "Canadian Dollar",
+    "purchasingPowerValue": 0.016,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Business Number",
+      "rate": 5
+    }
+  },
+  {
+    "countryName": "Central African Republic",
+    "countryCode": "CF",
+    "dialCode": "+236",
+    "currencySymbol": "Fr",
+    "currencyIso": "XAF",
+    "currencyLabel": "Central African CFA Franc",
+    "purchasingPowerValue": 7.2,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "Chad",
+    "countryCode": "TD",
+    "dialCode": "+235",
+    "currencySymbol": "Fr",
+    "currencyIso": "XAF",
+    "currencyLabel": "Central African CFA Franc",
+    "purchasingPowerValue": 7.2,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Chile",
+    "countryCode": "CL",
+    "dialCode": "+56",
+    "currencySymbol": "$",
+    "currencyIso": "CLP",
+    "currencyLabel": "Chilean Peso",
+    "purchasingPowerValue": 11,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "China",
+    "countryCode": "CN",
+    "dialCode": "+86",
+    "currencySymbol": "¥",
+    "currencyIso": "CNY",
+    "currencyLabel": "Chinese Yuan",
+    "purchasingPowerValue": 0.086,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 13
+    }
+  },
+  {
+    "countryName": "Colombia",
+    "countryCode": "CO",
+    "dialCode": "+57",
+    "currencySymbol": "$",
+    "currencyIso": "COP",
+    "currencyLabel": "Colombian Peso",
+    "purchasingPowerValue": 48,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "Comoros",
+    "countryCode": "KM",
+    "dialCode": "+269",
+    "currencySymbol": "Fr",
+    "currencyIso": "KMF",
+    "currencyLabel": "Comorian Franc",
+    "purchasingPowerValue": 5.4,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Congo",
+    "countryCode": "CG",
+    "dialCode": "+242",
+    "currencySymbol": "Fr",
+    "currencyIso": "XAF",
+    "currencyLabel": "Central African CFA Franc",
+    "purchasingPowerValue": 7.2,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Costa Rica",
+    "countryCode": "CR",
+    "dialCode": "+506",
+    "currencySymbol": "₡",
+    "currencyIso": "CRC",
+    "currencyLabel": "Costa Rican Colón",
+    "purchasingPowerValue": 6.1,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 13
+    }
+  },
+  {
+    "countryName": "Croatia",
+    "countryCode": "HR",
+    "dialCode": "+385",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 25
+    }
+  },
+  {
+    "countryName": "Cuba",
+    "countryCode": "CU",
+    "dialCode": "+53",
+    "currencySymbol": "$",
+    "currencyIso": "CUP",
+    "currencyLabel": "Cuban Peso",
+    "purchasingPowerValue": 0.29,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Cyprus",
+    "countryCode": "CY",
+    "dialCode": "+357",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "Czechia",
+    "countryCode": "CZ",
+    "dialCode": "+420",
+    "currencySymbol": "Kč",
+    "currencyIso": "CZK",
+    "currencyLabel": "Czech Koruna",
+    "purchasingPowerValue": 0.28,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 21
+    }
+  },
+  {
+    "countryName": "Democratic Republic of the Congo",
+    "countryCode": "CD",
+    "dialCode": "+243",
+    "currencySymbol": "Fr",
+    "currencyIso": "CDF",
+    "currencyLabel": "Congolese Franc",
+    "purchasingPowerValue": 34,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 16
+    }
+  },
+  {
+    "countryName": "Denmark",
+    "countryCode": "DK",
+    "dialCode": "+45",
+    "currencySymbol": "kr",
+    "currencyIso": "DKK",
+    "currencyLabel": "Danish Krone",
+    "purchasingPowerValue": 0.082,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 25
+    }
+  },
+  {
+    "countryName": "Djibouti",
+    "countryCode": "DJ",
+    "dialCode": "+253",
+    "currencySymbol": "Fr",
+    "currencyIso": "DJF",
+    "currencyLabel": "Djiboutian Franc",
+    "purchasingPowerValue": 2.1,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Dominica",
+    "countryCode": "DM",
+    "dialCode": "+1",
+    "currencySymbol": "$",
+    "currencyIso": "XCD",
+    "currencyLabel": "East Caribbean Dollar",
+    "purchasingPowerValue": 0.032,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Dominican Republic",
+    "countryCode": "DO",
+    "dialCode": "+1",
+    "currencySymbol": "$",
+    "currencyIso": "DOP",
+    "currencyLabel": "Dominican Peso",
+    "purchasingPowerValue": 0.72,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Ecuador",
+    "countryCode": "EC",
+    "dialCode": "+593",
+    "currencySymbol": "$",
+    "currencyIso": "USD",
+    "currencyLabel": "US Dollar",
+    "purchasingPowerValue": 0.012,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Egypt",
+    "countryCode": "EG",
+    "dialCode": "+20",
+    "currencySymbol": "£",
+    "currencyIso": "EGP",
+    "currencyLabel": "Egyptian Pound",
+    "purchasingPowerValue": 0.58,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 14
+    }
+  },
+  {
+    "countryName": "El Salvador",
+    "countryCode": "SV",
+    "dialCode": "+503",
+    "currencySymbol": "$",
+    "currencyIso": "USD",
+    "currencyLabel": "US Dollar",
+    "purchasingPowerValue": 0.012,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 13
+    }
+  },
+  {
+    "countryName": "Equatorial Guinea",
+    "countryCode": "GQ",
+    "dialCode": "+240",
+    "currencySymbol": "Fr",
+    "currencyIso": "XAF",
+    "currencyLabel": "Central African CFA Franc",
+    "purchasingPowerValue": 7.2,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Eritrea",
+    "countryCode": "ER",
+    "dialCode": "+291",
+    "currencySymbol": "Nfk",
+    "currencyIso": "ERN",
+    "currencyLabel": "Eritrean Nakfa",
+    "purchasingPowerValue": 0.18,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 5
+    }
+  },
+  {
+    "countryName": "Estonia",
+    "countryCode": "EE",
+    "dialCode": "+372",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 24
+    }
+  },
+  {
+    "countryName": "Eswatini",
+    "countryCode": "SZ",
+    "dialCode": "+268",
+    "currencySymbol": "L",
+    "currencyIso": "SZL",
+    "currencyLabel": "Swazi Lilangeni",
+    "purchasingPowerValue": 0.22,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Ethiopia",
+    "countryCode": "ET",
+    "dialCode": "+251",
+    "currencySymbol": "Br",
+    "currencyIso": "ETB",
+    "currencyLabel": "Ethiopian Birr",
+    "purchasingPowerValue": 1.5,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Fiji",
+    "countryCode": "FJ",
+    "dialCode": "+679",
+    "currencySymbol": "$",
+    "currencyIso": "FJD",
+    "currencyLabel": "Fijian Dollar",
+    "purchasingPowerValue": 0.027,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 9
+    }
+  },
+  {
+    "countryName": "Finland",
+    "countryCode": "FI",
+    "dialCode": "+358",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 26
+    }
+  },
+  {
+    "countryName": "France",
+    "countryCode": "FR",
+    "dialCode": "+33",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Gabon",
+    "countryCode": "GA",
+    "dialCode": "+241",
+    "currencySymbol": "Fr",
+    "currencyIso": "XAF",
+    "currencyLabel": "Central African CFA Franc",
+    "purchasingPowerValue": 7.2,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Gambia",
+    "countryCode": "GM",
+    "dialCode": "+220",
+    "currencySymbol": "D",
+    "currencyIso": "GMD",
+    "currencyLabel": "Gambian Dalasi",
+    "purchasingPowerValue": 0.85,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Georgia",
+    "countryCode": "GE",
+    "dialCode": "+995",
+    "currencySymbol": "₾",
+    "currencyIso": "GEL",
+    "currencyLabel": "Georgian Lari",
+    "purchasingPowerValue": 0.033,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Germany",
+    "countryCode": "DE",
+    "dialCode": "+49",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "Ghana",
+    "countryCode": "GH",
+    "dialCode": "+233",
+    "currencySymbol": "₵",
+    "currencyIso": "GHS",
+    "currencyLabel": "Ghanaian Cedi",
+    "purchasingPowerValue": 0.18,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Greece",
+    "countryCode": "GR",
+    "dialCode": "+30",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 24
+    }
+  },
+  {
+    "countryName": "Grenada",
+    "countryCode": "GD",
+    "dialCode": "+1",
+    "currencySymbol": "$",
+    "currencyIso": "XCD",
+    "currencyLabel": "East Caribbean Dollar",
+    "purchasingPowerValue": 0.032,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Guatemala",
+    "countryCode": "GT",
+    "dialCode": "+502",
+    "currencySymbol": "Q",
+    "currencyIso": "GTQ",
+    "currencyLabel": "Guatemalan Quetzal",
+    "purchasingPowerValue": 0.093,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 12
+    }
+  },
+  {
+    "countryName": "Guinea",
+    "countryCode": "GN",
+    "dialCode": "+224",
+    "currencySymbol": "Fr",
+    "currencyIso": "GNF",
+    "currencyLabel": "Guinean Franc",
+    "purchasingPowerValue": 103,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Guinea-Bissau",
+    "countryCode": "GW",
+    "dialCode": "+245",
+    "currencySymbol": "Fr",
+    "currencyIso": "XOF",
+    "currencyLabel": "West African CFA Franc",
+    "purchasingPowerValue": 7.2,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Guyana",
+    "countryCode": "GY",
+    "dialCode": "+592",
+    "currencySymbol": "$",
+    "currencyIso": "GYD",
+    "currencyLabel": "Guyanese Dollar",
+    "purchasingPowerValue": 2.5,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 14
+    }
+  },
+  {
+    "countryName": "Haiti",
+    "countryCode": "HT",
+    "dialCode": "+509",
+    "currencySymbol": "G",
+    "currencyIso": "HTG",
+    "currencyLabel": "Haitian Gourde",
+    "purchasingPowerValue": 1.6,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Honduras",
+    "countryCode": "HN",
+    "dialCode": "+504",
+    "currencySymbol": "L",
+    "currencyIso": "HNL",
+    "currencyLabel": "Honduran Lempira",
+    "purchasingPowerValue": 0.3,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Hungary",
+    "countryCode": "HU",
+    "dialCode": "+36",
+    "currencySymbol": "Ft",
+    "currencyIso": "HUF",
+    "currencyLabel": "Hungarian Forint",
+    "purchasingPowerValue": 4.4,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 27
+    }
+  },
+  {
+    "countryName": "Iceland",
+    "countryCode": "IS",
+    "dialCode": "+354",
+    "currencySymbol": "kr",
+    "currencyIso": "ISK",
+    "currencyLabel": "Icelandic Króna",
+    "purchasingPowerValue": 1.65,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 24
+    }
+  },
+  {
+    "countryName": "India",
+    "countryCode": "IN",
+    "dialCode": "+91",
+    "currencySymbol": "₹",
+    "currencyIso": "INR",
+    "currencyLabel": "Indian Rupee",
+    "purchasingPowerValue": 1,
+    "tax": {
+      "label": "GST",
+      "idLabel": "GST Number",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Indonesia",
+    "countryCode": "ID",
+    "dialCode": "+62",
+    "currencySymbol": "Rp",
+    "currencyIso": "IDR",
+    "currencyLabel": "Indonesian Rupiah",
+    "purchasingPowerValue": 190,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 12
+    }
+  },
+  {
+    "countryName": "Iran",
+    "countryCode": "IR",
+    "dialCode": "+98",
+    "currencySymbol": "﷼",
+    "currencyIso": "IRR",
+    "currencyLabel": "Iranian Rial",
+    "purchasingPowerValue": 500,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 9
+    }
+  },
+  {
+    "countryName": "Iraq",
+    "countryCode": "IQ",
+    "dialCode": "+964",
+    "currencySymbol": "ع.د",
+    "currencyIso": "IQD",
+    "currencyLabel": "Iraqi Dinar",
+    "purchasingPowerValue": 15.7,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Ireland",
+    "countryCode": "IE",
+    "dialCode": "+353",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 23
+    }
+  },
+  {
+    "countryName": "Israel",
+    "countryCode": "IL",
+    "dialCode": "+972",
+    "currencySymbol": "₪",
+    "currencyIso": "ILS",
+    "currencyLabel": "Israeli New Shekel",
+    "purchasingPowerValue": 0.044,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Italy",
+    "countryCode": "IT",
+    "dialCode": "+39",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 22
+    }
+  },
+  {
+    "countryName": "Ivory Coast",
+    "countryCode": "CI",
+    "dialCode": "+225",
+    "currencySymbol": "Fr",
+    "currencyIso": "XOF",
+    "currencyLabel": "West African CFA Franc",
+    "purchasingPowerValue": 7.2,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Jamaica",
+    "countryCode": "JM",
+    "dialCode": "+1",
+    "currencySymbol": "$",
+    "currencyIso": "JMD",
+    "currencyLabel": "Jamaican Dollar",
+    "purchasingPowerValue": 1.9,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Japan",
+    "countryCode": "JP",
+    "dialCode": "+81",
+    "currencySymbol": "¥",
+    "currencyIso": "JPY",
+    "currencyLabel": "Japanese Yen",
+    "purchasingPowerValue": 1.8,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Registration Number",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Jordan",
+    "countryCode": "JO",
+    "dialCode": "+962",
+    "currencySymbol": "د.ا",
+    "currencyIso": "JOD",
+    "currencyLabel": "Jordanian Dinar",
+    "purchasingPowerValue": 0.0085,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 16
+    }
+  },
+  {
+    "countryName": "Kazakhstan",
+    "countryCode": "KZ",
+    "dialCode": "+7",
+    "currencySymbol": "₸",
+    "currencyIso": "KZT",
+    "currencyLabel": "Kazakhstani Tenge",
+    "purchasingPowerValue": 5.6,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 12
+    }
+  },
+  {
+    "countryName": "Kenya",
+    "countryCode": "KE",
+    "dialCode": "+254",
+    "currencySymbol": "Sh",
+    "currencyIso": "KES",
+    "currencyLabel": "Kenyan Shilling",
+    "purchasingPowerValue": 1.55,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 16
+    }
+  },
+  {
+    "countryName": "Kiribati",
+    "countryCode": "KI",
+    "dialCode": "+686",
+    "currencySymbol": "$",
+    "currencyIso": "AUD",
+    "currencyLabel": "Australian Dollar",
+    "purchasingPowerValue": 0.018,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Kuwait",
+    "countryCode": "KW",
+    "dialCode": "+965",
+    "currencySymbol": "د.ك",
+    "currencyIso": "KWD",
+    "currencyLabel": "Kuwaiti Dinar",
+    "purchasingPowerValue": 0.0037,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "TRN",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Kyrgyzstan",
+    "countryCode": "KG",
+    "dialCode": "+996",
+    "currencySymbol": "с",
+    "currencyIso": "KGS",
+    "currencyLabel": "Kyrgyzstani Som",
+    "purchasingPowerValue": 1.05,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 12
+    }
+  },
+  {
+    "countryName": "Laos",
+    "countryCode": "LA",
+    "dialCode": "+856",
+    "currencySymbol": "₭",
+    "currencyIso": "LAK",
+    "currencyLabel": "Lao Kip",
+    "purchasingPowerValue": 260,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Latvia",
+    "countryCode": "LV",
+    "dialCode": "+371",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 21
+    }
+  },
+  {
+    "countryName": "Lebanon",
+    "countryCode": "LB",
+    "dialCode": "+961",
+    "currencySymbol": "ل.ل",
+    "currencyIso": "LBP",
+    "currencyLabel": "Lebanese Pound",
+    "purchasingPowerValue": 1070,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 11
+    }
+  },
+  {
+    "countryName": "Lesotho",
+    "countryCode": "LS",
+    "dialCode": "+266",
+    "currencySymbol": "L",
+    "currencyIso": "LSL",
+    "currencyLabel": "Lesotho Loti",
+    "purchasingPowerValue": 0.22,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Liberia",
+    "countryCode": "LR",
+    "dialCode": "+231",
+    "currencySymbol": "$",
+    "currencyIso": "LRD",
+    "currencyLabel": "Liberian Dollar",
+    "purchasingPowerValue": 2.3,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Libya",
+    "countryCode": "LY",
+    "dialCode": "+218",
+    "currencySymbol": "ل.د",
+    "currencyIso": "LYD",
+    "currencyLabel": "Libyan Dinar",
+    "purchasingPowerValue": 0.058,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Liechtenstein",
+    "countryCode": "LI",
+    "dialCode": "+423",
+    "currencySymbol": "Fr",
+    "currencyIso": "CHF",
+    "currencyLabel": "Swiss Franc",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 8
+    }
+  },
+  {
+    "countryName": "Lithuania",
+    "countryCode": "LT",
+    "dialCode": "+370",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 21
+    }
+  },
+  {
+    "countryName": "Luxembourg",
+    "countryCode": "LU",
+    "dialCode": "+352",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 17
+    }
+  },
+  {
+    "countryName": "Madagascar",
+    "countryCode": "MG",
+    "dialCode": "+261",
+    "currencySymbol": "Ar",
+    "currencyIso": "MGA",
+    "currencyLabel": "Malagasy Ariary",
+    "purchasingPowerValue": 55,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Malawi",
+    "countryCode": "MW",
+    "dialCode": "+265",
+    "currencySymbol": "MK",
+    "currencyIso": "MWK",
+    "currencyLabel": "Malawian Kwacha",
+    "purchasingPowerValue": 21,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 17
+    }
+  },
+  {
+    "countryName": "Malaysia",
+    "countryCode": "MY",
+    "dialCode": "+60",
+    "currencySymbol": "RM",
+    "currencyIso": "MYR",
+    "currencyLabel": "Malaysian Ringgit",
+    "purchasingPowerValue": 0.056,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "TIN",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Maldives",
+    "countryCode": "MV",
+    "dialCode": "+960",
+    "currencySymbol": "ރ.",
+    "currencyIso": "MVR",
+    "currencyLabel": "Maldivian Rufiyaa",
+    "purchasingPowerValue": 0.18,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 8
+    }
+  },
+  {
+    "countryName": "Mali",
+    "countryCode": "ML",
+    "dialCode": "+223",
+    "currencySymbol": "Fr",
+    "currencyIso": "XOF",
+    "currencyLabel": "West African CFA Franc",
+    "purchasingPowerValue": 7.2,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Malta",
+    "countryCode": "MT",
+    "dialCode": "+356",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Marshall Islands",
+    "countryCode": "MH",
+    "dialCode": "+692",
+    "currencySymbol": "$",
+    "currencyIso": "USD",
+    "currencyLabel": "US Dollar",
+    "purchasingPowerValue": 0.012,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Mauritania",
+    "countryCode": "MR",
+    "dialCode": "+222",
+    "currencySymbol": "UM",
+    "currencyIso": "MRU",
+    "currencyLabel": "Mauritanian Ouguiya",
+    "purchasingPowerValue": 0.48,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 16
+    }
+  },
+  {
+    "countryName": "Mauritius",
+    "countryCode": "MU",
+    "dialCode": "+230",
+    "currencySymbol": "₨",
+    "currencyIso": "MUR",
+    "currencyLabel": "Mauritian Rupee",
+    "purchasingPowerValue": 0.55,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Mexico",
+    "countryCode": "MX",
+    "dialCode": "+52",
+    "currencySymbol": "$",
+    "currencyIso": "MXN",
+    "currencyLabel": "Mexican Peso",
+    "purchasingPowerValue": 0.22,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 16
+    }
+  },
+  {
+    "countryName": "Micronesia",
+    "countryCode": "FM",
+    "dialCode": "+691",
+    "currencySymbol": "$",
+    "currencyIso": "USD",
+    "currencyLabel": "US Dollar",
+    "purchasingPowerValue": 0.012,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Moldova",
+    "countryCode": "MD",
+    "dialCode": "+373",
+    "currencySymbol": "L",
+    "currencyIso": "MDL",
+    "currencyLabel": "Moldovan Leu",
+    "purchasingPowerValue": 0.21,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Monaco",
+    "countryCode": "MC",
+    "dialCode": "+377",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Mongolia",
+    "countryCode": "MN",
+    "dialCode": "+976",
+    "currencySymbol": "₮",
+    "currencyIso": "MNT",
+    "currencyLabel": "Mongolian Tögrög",
+    "purchasingPowerValue": 41,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Montenegro",
+    "countryCode": "ME",
+    "dialCode": "+382",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 21
+    }
+  },
+  {
+    "countryName": "Morocco",
+    "countryCode": "MA",
+    "dialCode": "+212",
+    "currencySymbol": "د.م.",
+    "currencyIso": "MAD",
+    "currencyLabel": "Moroccan Dirham",
+    "purchasingPowerValue": 0.12,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Mozambique",
+    "countryCode": "MZ",
+    "dialCode": "+258",
+    "currencySymbol": "MT",
+    "currencyIso": "MZN",
+    "currencyLabel": "Mozambican Metical",
+    "purchasingPowerValue": 0.77,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 17
+    }
+  },
+  {
+    "countryName": "Myanmar",
+    "countryCode": "MM",
+    "dialCode": "+95",
+    "currencySymbol": "K",
+    "currencyIso": "MMK",
+    "currencyLabel": "Myanmar Kyat",
+    "purchasingPowerValue": 25,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 5
+    }
+  },
+  {
+    "countryName": "Namibia",
+    "countryCode": "NA",
+    "dialCode": "+264",
+    "currencySymbol": "$",
+    "currencyIso": "NAD",
+    "currencyLabel": "Namibian Dollar",
+    "purchasingPowerValue": 0.22,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Nauru",
+    "countryCode": "NR",
+    "dialCode": "+674",
+    "currencySymbol": "$",
+    "currencyIso": "AUD",
+    "currencyLabel": "Australian Dollar",
+    "purchasingPowerValue": 0.018,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Nepal",
+    "countryCode": "NP",
+    "dialCode": "+977",
+    "currencySymbol": "₨",
+    "currencyIso": "NPR",
+    "currencyLabel": "Nepalese Rupee",
+    "purchasingPowerValue": 1.6,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 13
+    }
+  },
+  {
+    "countryName": "Netherlands",
+    "countryCode": "NL",
+    "dialCode": "+31",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 21
+    }
+  },
+  {
+    "countryName": "New Zealand",
+    "countryCode": "NZ",
+    "dialCode": "+64",
+    "currencySymbol": "$",
+    "currencyIso": "NZD",
+    "currencyLabel": "New Zealand Dollar",
+    "purchasingPowerValue": 0.02,
+    "tax": {
+      "label": "GST",
+      "idLabel": "GST Number",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Nicaragua",
+    "countryCode": "NI",
+    "dialCode": "+505",
+    "currencySymbol": "C$",
+    "currencyIso": "NIO",
+    "currencyLabel": "Nicaraguan Córdoba",
+    "purchasingPowerValue": 0.44,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Niger",
+    "countryCode": "NE",
+    "dialCode": "+227",
+    "currencySymbol": "Fr",
+    "currencyIso": "XOF",
+    "currencyLabel": "West African CFA Franc",
+    "purchasingPowerValue": 7.2,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "Nigeria",
+    "countryCode": "NG",
+    "dialCode": "+234",
+    "currencySymbol": "₦",
+    "currencyIso": "NGN",
+    "currencyLabel": "Nigerian Naira",
+    "purchasingPowerValue": 18,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 8
+    }
+  },
+  {
+    "countryName": "North Korea",
+    "countryCode": "KP",
+    "dialCode": "+850",
+    "currencySymbol": "₩",
+    "currencyIso": "KPW",
+    "currencyLabel": "North Korean Won",
+    "purchasingPowerValue": 10.8,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "North Macedonia",
+    "countryCode": "MK",
+    "dialCode": "+389",
+    "currencySymbol": "ден",
+    "currencyIso": "MKD",
+    "currencyLabel": "Macedonian Denar",
+    "purchasingPowerValue": 0.68,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Norway",
+    "countryCode": "NO",
+    "dialCode": "+47",
+    "currencySymbol": "kr",
+    "currencyIso": "NOK",
+    "currencyLabel": "Norwegian Krone",
+    "purchasingPowerValue": 0.13,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 25
+    }
+  },
+  {
+    "countryName": "Oman",
+    "countryCode": "OM",
+    "dialCode": "+968",
+    "currencySymbol": "ر.ع.",
+    "currencyIso": "OMR",
+    "currencyLabel": "Omani Rial",
+    "purchasingPowerValue": 0.0046,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "TRN",
+      "rate": 5
+    }
+  },
+  {
+    "countryName": "Pakistan",
+    "countryCode": "PK",
+    "dialCode": "+92",
+    "currencySymbol": "₨",
+    "currencyIso": "PKR",
+    "currencyLabel": "Pakistani Rupee",
+    "purchasingPowerValue": 3.3,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Palau",
+    "countryCode": "PW",
+    "dialCode": "+680",
+    "currencySymbol": "$",
+    "currencyIso": "USD",
+    "currencyLabel": "US Dollar",
+    "purchasingPowerValue": 0.012,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Palestine",
+    "countryCode": "PS",
+    "dialCode": "+970",
+    "currencySymbol": "₪",
+    "currencyIso": "ILS",
+    "currencyLabel": "Israeli New Shekel",
+    "purchasingPowerValue": 0.044,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 16
+    }
+  },
+  {
+    "countryName": "Panama",
+    "countryCode": "PA",
+    "dialCode": "+507",
+    "currencySymbol": "B/.",
+    "currencyIso": "PAB",
+    "currencyLabel": "Panamanian Balboa",
+    "purchasingPowerValue": 0.012,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 7
+    }
+  },
+  {
+    "countryName": "Papua New Guinea",
+    "countryCode": "PG",
+    "dialCode": "+675",
+    "currencySymbol": "K",
+    "currencyIso": "PGK",
+    "currencyLabel": "Papua New Guinean Kina",
+    "purchasingPowerValue": 0.048,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Paraguay",
+    "countryCode": "PY",
+    "dialCode": "+595",
+    "currencySymbol": "₲",
+    "currencyIso": "PYG",
+    "currencyLabel": "Paraguayan Guaraní",
+    "purchasingPowerValue": 90,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Peru",
+    "countryCode": "PE",
+    "dialCode": "+51",
+    "currencySymbol": "S/",
+    "currencyIso": "PEN",
+    "currencyLabel": "Peruvian Sol",
+    "purchasingPowerValue": 0.045,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Philippines",
+    "countryCode": "PH",
+    "dialCode": "+63",
+    "currencySymbol": "₱",
+    "currencyIso": "PHP",
+    "currencyLabel": "Philippine Peso",
+    "purchasingPowerValue": 0.67,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 12
+    }
+  },
+  {
+    "countryName": "Poland",
+    "countryCode": "PL",
+    "dialCode": "+48",
+    "currencySymbol": "zł",
+    "currencyIso": "PLN",
+    "currencyLabel": "Polish Złoty",
+    "purchasingPowerValue": 0.048,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 23
+    }
+  },
+  {
+    "countryName": "Portugal",
+    "countryCode": "PT",
+    "dialCode": "+351",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 23
+    }
+  },
+  {
+    "countryName": "Qatar",
+    "countryCode": "QA",
+    "dialCode": "+974",
+    "currencySymbol": "ر.ق",
+    "currencyIso": "QAR",
+    "currencyLabel": "Qatari Riyal",
+    "purchasingPowerValue": 0.044,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "TRN",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Romania",
+    "countryCode": "RO",
+    "dialCode": "+40",
+    "currencySymbol": "lei",
+    "currencyIso": "RON",
+    "currencyLabel": "Romanian Leu",
+    "purchasingPowerValue": 0.055,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "Russia",
+    "countryCode": "RU",
+    "dialCode": "+7",
+    "currencySymbol": "₽",
+    "currencyIso": "RUB",
+    "currencyLabel": "Russian Ruble",
+    "purchasingPowerValue": 1.1,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Rwanda",
+    "countryCode": "RW",
+    "dialCode": "+250",
+    "currencySymbol": "Fr",
+    "currencyIso": "RWF",
+    "currencyLabel": "Rwandan Franc",
+    "purchasingPowerValue": 16,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Saint Kitts and Nevis",
+    "countryCode": "KN",
+    "dialCode": "+1",
+    "currencySymbol": "$",
+    "currencyIso": "XCD",
+    "currencyLabel": "East Caribbean Dollar",
+    "purchasingPowerValue": 0.032,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 17
+    }
+  },
+  {
+    "countryName": "Saint Lucia",
+    "countryCode": "LC",
+    "dialCode": "+1",
+    "currencySymbol": "$",
+    "currencyIso": "XCD",
+    "currencyLabel": "East Caribbean Dollar",
+    "purchasingPowerValue": 0.032,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 13
+    }
+  },
+  {
+    "countryName": "Saint Vincent and the Grenadines",
+    "countryCode": "VC",
+    "dialCode": "+1",
+    "currencySymbol": "$",
+    "currencyIso": "XCD",
+    "currencyLabel": "East Caribbean Dollar",
+    "purchasingPowerValue": 0.032,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 16
+    }
+  },
+  {
+    "countryName": "Samoa",
+    "countryCode": "WS",
+    "dialCode": "+685",
+    "currencySymbol": "T",
+    "currencyIso": "WST",
+    "currencyLabel": "Samoan Tala",
+    "purchasingPowerValue": 0.033,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "San Marino",
+    "countryCode": "SM",
+    "dialCode": "+378",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Sao Tome and Principe",
+    "countryCode": "ST",
+    "dialCode": "+239",
+    "currencySymbol": "Db",
+    "currencyIso": "STN",
+    "currencyLabel": "São Tomé and Príncipe Dobra",
+    "purchasingPowerValue": 0.27,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Saudi Arabia",
+    "countryCode": "SA",
+    "dialCode": "+966",
+    "currencySymbol": "ر.س",
+    "currencyIso": "SAR",
+    "currencyLabel": "Saudi Riyal",
+    "purchasingPowerValue": 0.045,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "TRN",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Senegal",
+    "countryCode": "SN",
+    "dialCode": "+221",
+    "currencySymbol": "Fr",
+    "currencyIso": "XOF",
+    "currencyLabel": "West African CFA Franc",
+    "purchasingPowerValue": 7.2,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Serbia",
+    "countryCode": "RS",
+    "dialCode": "+381",
+    "currencySymbol": "дин.",
+    "currencyIso": "RSD",
+    "currencyLabel": "Serbian Dinar",
+    "purchasingPowerValue": 1.3,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Seychelles",
+    "countryCode": "SC",
+    "dialCode": "+248",
+    "currencySymbol": "₨",
+    "currencyIso": "SCR",
+    "currencyLabel": "Seychellois Rupee",
+    "purchasingPowerValue": 0.16,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Sierra Leone",
+    "countryCode": "SL",
+    "dialCode": "+232",
+    "currencySymbol": "Le",
+    "currencyIso": "SLE",
+    "currencyLabel": "Sierra Leonean Leone",
+    "purchasingPowerValue": 0.27,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Singapore",
+    "countryCode": "SG",
+    "dialCode": "+65",
+    "currencySymbol": "$",
+    "currencyIso": "SGD",
+    "currencyLabel": "Singapore Dollar",
+    "purchasingPowerValue": 0.016,
+    "tax": {
+      "label": "GST",
+      "idLabel": "GST Registration Number",
+      "rate": 9
+    }
+  },
+  {
+    "countryName": "Slovakia",
+    "countryCode": "SK",
+    "dialCode": "+421",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 23
+    }
+  },
+  {
+    "countryName": "Slovenia",
+    "countryCode": "SI",
+    "dialCode": "+386",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 22
+    }
+  },
+  {
+    "countryName": "Solomon Islands",
+    "countryCode": "SB",
+    "dialCode": "+677",
+    "currencySymbol": "$",
+    "currencyIso": "SBD",
+    "currencyLabel": "Solomon Islands Dollar",
+    "purchasingPowerValue": 0.1,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Somalia",
+    "countryCode": "SO",
+    "dialCode": "+252",
+    "currencySymbol": "Sh",
+    "currencyIso": "SOS",
+    "currencyLabel": "Somali Shilling",
+    "purchasingPowerValue": 6.8,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "South Africa",
+    "countryCode": "ZA",
+    "dialCode": "+27",
+    "currencySymbol": "R",
+    "currencyIso": "ZAR",
+    "currencyLabel": "South African Rand",
+    "purchasingPowerValue": 0.22,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "South Korea",
+    "countryCode": "KR",
+    "dialCode": "+82",
+    "currencySymbol": "₩",
+    "currencyIso": "KRW",
+    "currencyLabel": "South Korean Won",
+    "purchasingPowerValue": 16,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "South Sudan",
+    "countryCode": "SS",
+    "dialCode": "+211",
+    "currencySymbol": "£",
+    "currencyIso": "SSP",
+    "currencyLabel": "South Sudanese Pound",
+    "purchasingPowerValue": 15,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Spain",
+    "countryCode": "ES",
+    "dialCode": "+34",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 21
+    }
+  },
+  {
+    "countryName": "Sri Lanka",
+    "countryCode": "LK",
+    "dialCode": "+94",
+    "currencySymbol": "Rs",
+    "currencyIso": "LKR",
+    "currencyLabel": "Sri Lankan Rupee",
+    "purchasingPowerValue": 3.6,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Sudan",
+    "countryCode": "SD",
+    "dialCode": "+249",
+    "currencySymbol": "£",
+    "currencyIso": "SDG",
+    "currencyLabel": "Sudanese Pound",
+    "purchasingPowerValue": 7.2,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 17
+    }
+  },
+  {
+    "countryName": "Suriname",
+    "countryCode": "SR",
+    "dialCode": "+597",
+    "currencySymbol": "$",
+    "currencyIso": "SRD",
+    "currencyLabel": "Surinamese Dollar",
+    "purchasingPowerValue": 0.42,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Sweden",
+    "countryCode": "SE",
+    "dialCode": "+46",
+    "currencySymbol": "SEK",
+    "currencyIso": "SEK",
+    "currencyLabel": "Swedish Krona",
+    "purchasingPowerValue": 0.13,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 25
+    }
+  },
+  {
+    "countryName": "Switzerland",
+    "countryCode": "CH",
+    "dialCode": "+41",
+    "currencySymbol": "Fr",
+    "currencyIso": "CHF",
+    "currencyLabel": "Swiss Franc",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 8
+    }
+  },
+  {
+    "countryName": "Syria",
+    "countryCode": "SY",
+    "dialCode": "+963",
+    "currencySymbol": "£",
+    "currencyIso": "SYP",
+    "currencyLabel": "Syrian Pound",
+    "purchasingPowerValue": 155,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Taiwan",
+    "countryCode": "TW",
+    "dialCode": "+886",
+    "currencySymbol": "$",
+    "currencyIso": "TWD",
+    "currencyLabel": "New Taiwan Dollar",
+    "purchasingPowerValue": 0.38,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 5
+    }
+  },
+  {
+    "countryName": "Tajikistan",
+    "countryCode": "TJ",
+    "dialCode": "+992",
+    "currencySymbol": "ЅМ",
+    "currencyIso": "TJS",
+    "currencyLabel": "Tajikistani Somoni",
+    "purchasingPowerValue": 0.13,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Tanzania",
+    "countryCode": "TZ",
+    "dialCode": "+255",
+    "currencySymbol": "Sh",
+    "currencyIso": "TZS",
+    "currencyLabel": "Tanzanian Shilling",
+    "purchasingPowerValue": 32,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Thailand",
+    "countryCode": "TH",
+    "dialCode": "+66",
+    "currencySymbol": "฿",
+    "currencyIso": "THB",
+    "currencyLabel": "Thai Baht",
+    "purchasingPowerValue": 0.43,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 7
+    }
+  },
+  {
+    "countryName": "Timor-Leste",
+    "countryCode": "TL",
+    "dialCode": "+670",
+    "currencySymbol": "$",
+    "currencyIso": "USD",
+    "currencyLabel": "US Dollar",
+    "purchasingPowerValue": 0.012,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Togo",
+    "countryCode": "TG",
+    "dialCode": "+228",
+    "currencySymbol": "Fr",
+    "currencyIso": "XOF",
+    "currencyLabel": "West African CFA Franc",
+    "purchasingPowerValue": 7.2,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Tonga",
+    "countryCode": "TO",
+    "dialCode": "+676",
+    "currencySymbol": "T$",
+    "currencyIso": "TOP",
+    "currencyLabel": "Tongan Paʻanga",
+    "purchasingPowerValue": 0.028,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Trinidad and Tobago",
+    "countryCode": "TT",
+    "dialCode": "+1",
+    "currencySymbol": "$",
+    "currencyIso": "TTD",
+    "currencyLabel": "Trinidad and Tobago Dollar",
+    "purchasingPowerValue": 0.081,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 13
+    }
+  },
+  {
+    "countryName": "Tunisia",
+    "countryCode": "TN",
+    "dialCode": "+216",
+    "currencySymbol": "د.ت",
+    "currencyIso": "TND",
+    "currencyLabel": "Tunisian Dinar",
+    "purchasingPowerValue": 0.037,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "Turkey",
+    "countryCode": "TR",
+    "dialCode": "+90",
+    "currencySymbol": "₺",
+    "currencyIso": "TRY",
+    "currencyLabel": "Turkish Lira",
+    "purchasingPowerValue": 0.41,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Turkmenistan",
+    "countryCode": "TM",
+    "dialCode": "+993",
+    "currencySymbol": "m",
+    "currencyIso": "TMT",
+    "currencyLabel": "Turkmenistani Manat",
+    "purchasingPowerValue": 0.042,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Tuvalu",
+    "countryCode": "TV",
+    "dialCode": "+688",
+    "currencySymbol": "$",
+    "currencyIso": "AUD",
+    "currencyLabel": "Australian Dollar",
+    "purchasingPowerValue": 0.018,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Uganda",
+    "countryCode": "UG",
+    "dialCode": "+256",
+    "currencySymbol": "Sh",
+    "currencyIso": "UGX",
+    "currencyLabel": "Ugandan Shilling",
+    "purchasingPowerValue": 44,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Ukraine",
+    "countryCode": "UA",
+    "dialCode": "+380",
+    "currencySymbol": "₴",
+    "currencyIso": "UAH",
+    "currencyLabel": "Ukrainian Hryvnia",
+    "purchasingPowerValue": 0.49,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "United Arab Emirates",
+    "countryCode": "AE",
+    "dialCode": "+971",
+    "currencySymbol": "AED",
+    "currencyIso": "AED",
+    "currencyLabel": "UAE Dirham",
+    "purchasingPowerValue": 0.044,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "TRN",
+      "rate": 5
+    }
+  },
+  {
+    "countryName": "United Kingdom",
+    "countryCode": "GB",
+    "dialCode": "+44",
+    "currencySymbol": "£",
+    "currencyIso": "GBP",
+    "currencyLabel": "British Pound",
+    "purchasingPowerValue": 0.0094,
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "United States",
+    "countryCode": "US",
+    "dialCode": "+1",
+    "currencySymbol": "$",
+    "currencyIso": "USD",
+    "currencyLabel": "US Dollar",
+    "purchasingPowerValue": 0.012,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "EIN",
+      "rate": 5
+    }
+  },
+  {
+    "countryName": "Uruguay",
+    "countryCode": "UY",
+    "dialCode": "+598",
+    "currencySymbol": "$",
+    "currencyIso": "UYU",
+    "currencyLabel": "Uruguayan Peso",
+    "purchasingPowerValue": 0.48,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 22
+    }
+  },
+  {
+    "countryName": "Uzbekistan",
+    "countryCode": "UZ",
+    "dialCode": "+998",
+    "currencySymbol": "soʻm",
+    "currencyIso": "UZS",
+    "currencyLabel": "Uzbekistani Som",
+    "purchasingPowerValue": 150,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 12
+    }
+  },
+  {
+    "countryName": "Vanuatu",
+    "countryCode": "VU",
+    "dialCode": "+678",
+    "currencySymbol": "Vt",
+    "currencyIso": "VUV",
+    "currencyLabel": "Vanuatu Vatu",
+    "purchasingPowerValue": 1.4,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Vatican City",
+    "countryCode": "VA",
+    "dialCode": "+379",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "purchasingPowerValue": 0.011,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Venezuela",
+    "countryCode": "VE",
+    "dialCode": "+58",
+    "currencySymbol": "Bs.",
+    "currencyIso": "VES",
+    "currencyLabel": "Venezuelan Bolívar",
+    "purchasingPowerValue": 0.44,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 16
+    }
+  },
+  {
+    "countryName": "Vietnam",
+    "countryCode": "VN",
+    "dialCode": "+84",
+    "currencySymbol": "₫",
+    "currencyIso": "VND",
+    "currencyLabel": "Vietnamese Đồng",
+    "purchasingPowerValue": 300,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Yemen",
+    "countryCode": "YE",
+    "dialCode": "+967",
+    "currencySymbol": "﷼",
+    "currencyIso": "YER",
+    "currencyLabel": "Yemeni Rial",
+    "purchasingPowerValue": 3,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 5
+    }
+  },
+  {
+    "countryName": "Zambia",
+    "countryCode": "ZM",
+    "dialCode": "+260",
+    "currencySymbol": "ZK",
+    "currencyIso": "ZMW",
+    "currencyLabel": "Zambian Kwacha",
+    "purchasingPowerValue": 0.32,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 16
+    }
+  },
+  {
+    "countryName": "Zimbabwe",
+    "countryCode": "ZW",
+    "dialCode": "+263",
+    "currencySymbol": "$",
+    "currencyIso": "ZWG",
+    "currencyLabel": "Zimbabwe Gold",
+    "purchasingPowerValue": 0.32,
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  }
+]

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        .content {
+            padding: 40px 30px;
+        }
+        .otp-container {
+            background-color: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin: 30px 0;
+        }
+        .otp-code {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+            letter-spacing: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .otp-label {
+            font-size: 14px;
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+        .message {
+            font-size: 16px;
+            color: #495057;
+            margin-bottom: 20px;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #856404;
+        }
+        .warning-icon {
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        .footer {
+            background-color: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            border-top: 1px solid #dee2e6;
+        }
+        .footer p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #6c757d;
+        }
+        .company-name {
+            font-weight: 600;
+            color: #667eea;
+        }
+        .expiry-time {
+            color: #dc3545;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .content {
+                padding: 20px 15px;
+            }
+            .otp-code {
+                font-size: 28px;
+                letter-spacing: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 OTP Verification</h1>
+        </div>
+        
+        <div class="content">
+            <div class="message">
+                <p>Hello,</p>
+                <p>You have requested an OTP (One-Time Password) for your Xpress Site account. Please use the following code to complete your verification:</p>
+            </div>
+            
+            <div class="otp-container">
+                <div class="otp-label">Your verification code is:</div>
+                <div class="otp-code"><%= otp %></div>
+            </div>
+            
+            <div class="warning">
+                <span class="warning-icon">⚠️</span>
+                <strong>Important:</strong> This OTP is valid for <span class="expiry-time"><%= expiry %></span> only. Do not share this code with anyone. Xpress Site will never ask for your OTP via phone or email.
+            </div>
+            
+            <div class="message">
+                <p>If you didn't request this OTP, please ignore this email or contact our support team immediately.</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>This email was sent by <span class="company-name">Xpress Site</span></p>
+            <p>For support, contact us at support@xpress.site</p>
+            <p>© 2026 Xpress Site. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

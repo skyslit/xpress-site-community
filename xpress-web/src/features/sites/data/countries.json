@@ -1,0 +1,2746 @@
+[
+  {
+    "countryName": "India",
+    "countryCode": "IN",
+    "dialCode": "+91",
+    "flagEmoji": "🇮🇳",
+    "currencySymbol": "₹",
+    "currencyIso": "INR",
+    "currencyLabel": "Indian Rupee",
+    "tax": {
+      "label": "GST",
+      "idLabel": "GST Number",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "United Arab Emirates",
+    "countryCode": "AE",
+    "dialCode": "+971",
+    "flagEmoji": "🇦🇪",
+    "currencySymbol": "AED",
+    "currencyIso": "AED",
+    "currencyLabel": "UAE Dirham",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "TRN",
+      "rate": 5
+    }
+  },
+  {
+    "countryName": "Afghanistan",
+    "countryCode": "AF",
+    "dialCode": "+93",
+    "flagEmoji": "🇦🇫",
+    "currencySymbol": "؋",
+    "currencyIso": "AFN",
+    "currencyLabel": "Afghan Afghani",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Albania",
+    "countryCode": "AL",
+    "dialCode": "+355",
+    "flagEmoji": "🇦🇱",
+    "currencySymbol": "L",
+    "currencyIso": "ALL",
+    "currencyLabel": "Albanian Lek",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Algeria",
+    "countryCode": "DZ",
+    "dialCode": "+213",
+    "flagEmoji": "🇩🇿",
+    "currencySymbol": "د.ج",
+    "currencyIso": "DZD",
+    "currencyLabel": "Algerian Dinar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "Andorra",
+    "countryCode": "AD",
+    "dialCode": "+376",
+    "flagEmoji": "🇦🇩",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 5
+    }
+  },
+  {
+    "countryName": "Angola",
+    "countryCode": "AO",
+    "dialCode": "+244",
+    "flagEmoji": "🇦🇴",
+    "currencySymbol": "Kz",
+    "currencyIso": "AOA",
+    "currencyLabel": "Angolan Kwanza",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 14
+    }
+  },
+  {
+    "countryName": "Antigua and Barbuda",
+    "countryCode": "AG",
+    "dialCode": "+1",
+    "flagEmoji": "🇦🇬",
+    "currencySymbol": "$",
+    "currencyIso": "XCD",
+    "currencyLabel": "East Caribbean Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 17
+    }
+  },
+  {
+    "countryName": "Argentina",
+    "countryCode": "AR",
+    "dialCode": "+54",
+    "flagEmoji": "🇦🇷",
+    "currencySymbol": "$",
+    "currencyIso": "ARS",
+    "currencyLabel": "Argentine Peso",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 21
+    }
+  },
+  {
+    "countryName": "Armenia",
+    "countryCode": "AM",
+    "dialCode": "+374",
+    "flagEmoji": "🇦🇲",
+    "currencySymbol": "֏",
+    "currencyIso": "AMD",
+    "currencyLabel": "Armenian Dram",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Australia",
+    "countryCode": "AU",
+    "dialCode": "+61",
+    "flagEmoji": "🇦🇺",
+    "currencySymbol": "$",
+    "currencyIso": "AUD",
+    "currencyLabel": "Australian Dollar",
+    "tax": {
+      "label": "GST",
+      "idLabel": "ABN",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Austria",
+    "countryCode": "AT",
+    "dialCode": "+43",
+    "flagEmoji": "🇦🇹",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Azerbaijan",
+    "countryCode": "AZ",
+    "dialCode": "+994",
+    "flagEmoji": "🇦🇿",
+    "currencySymbol": "₼",
+    "currencyIso": "AZN",
+    "currencyLabel": "Azerbaijani Manat",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Bahamas",
+    "countryCode": "BS",
+    "dialCode": "+1",
+    "flagEmoji": "🇧🇸",
+    "currencySymbol": "$",
+    "currencyIso": "BSD",
+    "currencyLabel": "Bahamian Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 12
+    }
+  },
+  {
+    "countryName": "Bahrain",
+    "countryCode": "BH",
+    "dialCode": "+973",
+    "flagEmoji": "🇧🇭",
+    "currencySymbol": ".د.ب",
+    "currencyIso": "BHD",
+    "currencyLabel": "Bahraini Dinar",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "TRN",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Bangladesh",
+    "countryCode": "BD",
+    "dialCode": "+880",
+    "flagEmoji": "🇧🇩",
+    "currencySymbol": "৳",
+    "currencyIso": "BDT",
+    "currencyLabel": "Bangladeshi Taka",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Barbados",
+    "countryCode": "BB",
+    "dialCode": "+1",
+    "flagEmoji": "🇧🇧",
+    "currencySymbol": "$",
+    "currencyIso": "BBD",
+    "currencyLabel": "Barbadian Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Belarus",
+    "countryCode": "BY",
+    "dialCode": "+375",
+    "flagEmoji": "🇧🇾",
+    "currencySymbol": "Br",
+    "currencyIso": "BYN",
+    "currencyLabel": "Belarusian Ruble",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Belgium",
+    "countryCode": "BE",
+    "dialCode": "+32",
+    "flagEmoji": "🇧🇪",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 21
+    }
+  },
+  {
+    "countryName": "Belize",
+    "countryCode": "BZ",
+    "dialCode": "+501",
+    "flagEmoji": "🇧🇿",
+    "currencySymbol": "$",
+    "currencyIso": "BZD",
+    "currencyLabel": "Belize Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 13
+    }
+  },
+  {
+    "countryName": "Benin",
+    "countryCode": "BJ",
+    "dialCode": "+229",
+    "flagEmoji": "🇧🇯",
+    "currencySymbol": "Fr",
+    "currencyIso": "XOF",
+    "currencyLabel": "West African CFA Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Bhutan",
+    "countryCode": "BT",
+    "dialCode": "+975",
+    "flagEmoji": "🇧🇹",
+    "currencySymbol": "Nu.",
+    "currencyIso": "BTN",
+    "currencyLabel": "Bhutanese Ngultrum",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Bolivia",
+    "countryCode": "BO",
+    "dialCode": "+591",
+    "flagEmoji": "🇧🇴",
+    "currencySymbol": "Bs.",
+    "currencyIso": "BOB",
+    "currencyLabel": "Bolivian Boliviano",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 13
+    }
+  },
+  {
+    "countryName": "Bosnia and Herzegovina",
+    "countryCode": "BA",
+    "dialCode": "+387",
+    "flagEmoji": "🇧🇦",
+    "currencySymbol": "KM",
+    "currencyIso": "BAM",
+    "currencyLabel": "Bosnia-Herzegovina Convertible Mark",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 17
+    }
+  },
+  {
+    "countryName": "Botswana",
+    "countryCode": "BW",
+    "dialCode": "+267",
+    "flagEmoji": "🇧🇼",
+    "currencySymbol": "P",
+    "currencyIso": "BWP",
+    "currencyLabel": "Botswana Pula",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 14
+    }
+  },
+  {
+    "countryName": "Brazil",
+    "countryCode": "BR",
+    "dialCode": "+55",
+    "flagEmoji": "🇧🇷",
+    "currencySymbol": "R$",
+    "currencyIso": "BRL",
+    "currencyLabel": "Brazilian Real",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Brunei",
+    "countryCode": "BN",
+    "dialCode": "+673",
+    "flagEmoji": "🇧🇳",
+    "currencySymbol": "$",
+    "currencyIso": "BND",
+    "currencyLabel": "Brunei Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Bulgaria",
+    "countryCode": "BG",
+    "dialCode": "+359",
+    "flagEmoji": "🇧🇬",
+    "currencySymbol": "лв",
+    "currencyIso": "BGN",
+    "currencyLabel": "Bulgarian Lev",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Burkina Faso",
+    "countryCode": "BF",
+    "dialCode": "+226",
+    "flagEmoji": "🇧🇫",
+    "currencySymbol": "Fr",
+    "currencyIso": "XOF",
+    "currencyLabel": "West African CFA Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Burundi",
+    "countryCode": "BI",
+    "dialCode": "+257",
+    "flagEmoji": "🇧🇮",
+    "currencySymbol": "Fr",
+    "currencyIso": "BIF",
+    "currencyLabel": "Burundian Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Cabo Verde",
+    "countryCode": "CV",
+    "dialCode": "+238",
+    "flagEmoji": "🇨🇻",
+    "currencySymbol": "$",
+    "currencyIso": "CVE",
+    "currencyLabel": "Cape Verdean Escudo",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Cambodia",
+    "countryCode": "KH",
+    "dialCode": "+855",
+    "flagEmoji": "🇰🇭",
+    "currencySymbol": "៛",
+    "currencyIso": "KHR",
+    "currencyLabel": "Cambodian Riel",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Cameroon",
+    "countryCode": "CM",
+    "dialCode": "+237",
+    "flagEmoji": "🇨🇲",
+    "currencySymbol": "Fr",
+    "currencyIso": "XAF",
+    "currencyLabel": "Central African CFA Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "Canada",
+    "countryCode": "CA",
+    "dialCode": "+1",
+    "flagEmoji": "🇨🇦",
+    "currencySymbol": "$",
+    "currencyIso": "CAD",
+    "currencyLabel": "Canadian Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Business Number",
+      "rate": 5
+    }
+  },
+  {
+    "countryName": "Central African Republic",
+    "countryCode": "CF",
+    "dialCode": "+236",
+    "flagEmoji": "🇨🇫",
+    "currencySymbol": "Fr",
+    "currencyIso": "XAF",
+    "currencyLabel": "Central African CFA Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "Chad",
+    "countryCode": "TD",
+    "dialCode": "+235",
+    "flagEmoji": "🇹🇩",
+    "currencySymbol": "Fr",
+    "currencyIso": "XAF",
+    "currencyLabel": "Central African CFA Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Chile",
+    "countryCode": "CL",
+    "dialCode": "+56",
+    "flagEmoji": "🇨🇱",
+    "currencySymbol": "$",
+    "currencyIso": "CLP",
+    "currencyLabel": "Chilean Peso",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "China",
+    "countryCode": "CN",
+    "dialCode": "+86",
+    "flagEmoji": "🇨🇳",
+    "currencySymbol": "¥",
+    "currencyIso": "CNY",
+    "currencyLabel": "Chinese Yuan",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 13
+    }
+  },
+  {
+    "countryName": "Colombia",
+    "countryCode": "CO",
+    "dialCode": "+57",
+    "flagEmoji": "🇨🇴",
+    "currencySymbol": "$",
+    "currencyIso": "COP",
+    "currencyLabel": "Colombian Peso",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "Comoros",
+    "countryCode": "KM",
+    "dialCode": "+269",
+    "flagEmoji": "🇰🇲",
+    "currencySymbol": "Fr",
+    "currencyIso": "KMF",
+    "currencyLabel": "Comorian Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Congo",
+    "countryCode": "CG",
+    "dialCode": "+242",
+    "flagEmoji": "🇨🇬",
+    "currencySymbol": "Fr",
+    "currencyIso": "XAF",
+    "currencyLabel": "Central African CFA Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Costa Rica",
+    "countryCode": "CR",
+    "dialCode": "+506",
+    "flagEmoji": "🇨🇷",
+    "currencySymbol": "₡",
+    "currencyIso": "CRC",
+    "currencyLabel": "Costa Rican Colón",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 13
+    }
+  },
+  {
+    "countryName": "Croatia",
+    "countryCode": "HR",
+    "dialCode": "+385",
+    "flagEmoji": "🇭🇷",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 25
+    }
+  },
+  {
+    "countryName": "Cuba",
+    "countryCode": "CU",
+    "dialCode": "+53",
+    "flagEmoji": "🇨🇺",
+    "currencySymbol": "$",
+    "currencyIso": "CUP",
+    "currencyLabel": "Cuban Peso",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Cyprus",
+    "countryCode": "CY",
+    "dialCode": "+357",
+    "flagEmoji": "🇨🇾",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "Czechia",
+    "countryCode": "CZ",
+    "dialCode": "+420",
+    "flagEmoji": "🇨🇿",
+    "currencySymbol": "Kč",
+    "currencyIso": "CZK",
+    "currencyLabel": "Czech Koruna",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 21
+    }
+  },
+  {
+    "countryName": "Democratic Republic of the Congo",
+    "countryCode": "CD",
+    "dialCode": "+243",
+    "flagEmoji": "🇨🇩",
+    "currencySymbol": "Fr",
+    "currencyIso": "CDF",
+    "currencyLabel": "Congolese Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 16
+    }
+  },
+  {
+    "countryName": "Denmark",
+    "countryCode": "DK",
+    "dialCode": "+45",
+    "flagEmoji": "🇩🇰",
+    "currencySymbol": "kr",
+    "currencyIso": "DKK",
+    "currencyLabel": "Danish Krone",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 25
+    }
+  },
+  {
+    "countryName": "Djibouti",
+    "countryCode": "DJ",
+    "dialCode": "+253",
+    "flagEmoji": "🇩🇯",
+    "currencySymbol": "Fr",
+    "currencyIso": "DJF",
+    "currencyLabel": "Djiboutian Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Dominica",
+    "countryCode": "DM",
+    "dialCode": "+1",
+    "flagEmoji": "🇩🇲",
+    "currencySymbol": "$",
+    "currencyIso": "XCD",
+    "currencyLabel": "East Caribbean Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Dominican Republic",
+    "countryCode": "DO",
+    "dialCode": "+1",
+    "flagEmoji": "🇩🇴",
+    "currencySymbol": "$",
+    "currencyIso": "DOP",
+    "currencyLabel": "Dominican Peso",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Ecuador",
+    "countryCode": "EC",
+    "dialCode": "+593",
+    "flagEmoji": "🇪🇨",
+    "currencySymbol": "$",
+    "currencyIso": "USD",
+    "currencyLabel": "US Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Egypt",
+    "countryCode": "EG",
+    "dialCode": "+20",
+    "flagEmoji": "🇪🇬",
+    "currencySymbol": "£",
+    "currencyIso": "EGP",
+    "currencyLabel": "Egyptian Pound",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 14
+    }
+  },
+  {
+    "countryName": "El Salvador",
+    "countryCode": "SV",
+    "dialCode": "+503",
+    "flagEmoji": "🇸🇻",
+    "currencySymbol": "$",
+    "currencyIso": "USD",
+    "currencyLabel": "US Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 13
+    }
+  },
+  {
+    "countryName": "Equatorial Guinea",
+    "countryCode": "GQ",
+    "dialCode": "+240",
+    "flagEmoji": "🇬🇶",
+    "currencySymbol": "Fr",
+    "currencyIso": "XAF",
+    "currencyLabel": "Central African CFA Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Eritrea",
+    "countryCode": "ER",
+    "dialCode": "+291",
+    "flagEmoji": "🇪🇷",
+    "currencySymbol": "Nfk",
+    "currencyIso": "ERN",
+    "currencyLabel": "Eritrean Nakfa",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 5
+    }
+  },
+  {
+    "countryName": "Estonia",
+    "countryCode": "EE",
+    "dialCode": "+372",
+    "flagEmoji": "🇪🇪",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 24
+    }
+  },
+  {
+    "countryName": "Eswatini",
+    "countryCode": "SZ",
+    "dialCode": "+268",
+    "flagEmoji": "🇸🇿",
+    "currencySymbol": "L",
+    "currencyIso": "SZL",
+    "currencyLabel": "Swazi Lilangeni",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Ethiopia",
+    "countryCode": "ET",
+    "dialCode": "+251",
+    "flagEmoji": "🇪🇹",
+    "currencySymbol": "Br",
+    "currencyIso": "ETB",
+    "currencyLabel": "Ethiopian Birr",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Fiji",
+    "countryCode": "FJ",
+    "dialCode": "+679",
+    "flagEmoji": "🇫🇯",
+    "currencySymbol": "$",
+    "currencyIso": "FJD",
+    "currencyLabel": "Fijian Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 9
+    }
+  },
+  {
+    "countryName": "Finland",
+    "countryCode": "FI",
+    "dialCode": "+358",
+    "flagEmoji": "🇫🇮",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 26
+    }
+  },
+  {
+    "countryName": "France",
+    "countryCode": "FR",
+    "dialCode": "+33",
+    "flagEmoji": "🇫🇷",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Gabon",
+    "countryCode": "GA",
+    "dialCode": "+241",
+    "flagEmoji": "🇬🇦",
+    "currencySymbol": "Fr",
+    "currencyIso": "XAF",
+    "currencyLabel": "Central African CFA Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Gambia",
+    "countryCode": "GM",
+    "dialCode": "+220",
+    "flagEmoji": "🇬🇲",
+    "currencySymbol": "D",
+    "currencyIso": "GMD",
+    "currencyLabel": "Gambian Dalasi",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Georgia",
+    "countryCode": "GE",
+    "dialCode": "+995",
+    "flagEmoji": "🇬🇪",
+    "currencySymbol": "₾",
+    "currencyIso": "GEL",
+    "currencyLabel": "Georgian Lari",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Germany",
+    "countryCode": "DE",
+    "dialCode": "+49",
+    "flagEmoji": "🇩🇪",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "Ghana",
+    "countryCode": "GH",
+    "dialCode": "+233",
+    "flagEmoji": "🇬🇭",
+    "currencySymbol": "₵",
+    "currencyIso": "GHS",
+    "currencyLabel": "Ghanaian Cedi",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Greece",
+    "countryCode": "GR",
+    "dialCode": "+30",
+    "flagEmoji": "🇬🇷",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 24
+    }
+  },
+  {
+    "countryName": "Grenada",
+    "countryCode": "GD",
+    "dialCode": "+1",
+    "flagEmoji": "🇬🇩",
+    "currencySymbol": "$",
+    "currencyIso": "XCD",
+    "currencyLabel": "East Caribbean Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Guatemala",
+    "countryCode": "GT",
+    "dialCode": "+502",
+    "flagEmoji": "🇬🇹",
+    "currencySymbol": "Q",
+    "currencyIso": "GTQ",
+    "currencyLabel": "Guatemalan Quetzal",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 12
+    }
+  },
+  {
+    "countryName": "Guinea",
+    "countryCode": "GN",
+    "dialCode": "+224",
+    "flagEmoji": "🇬🇳",
+    "currencySymbol": "Fr",
+    "currencyIso": "GNF",
+    "currencyLabel": "Guinean Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Guinea-Bissau",
+    "countryCode": "GW",
+    "dialCode": "+245",
+    "flagEmoji": "🇬🇼",
+    "currencySymbol": "Fr",
+    "currencyIso": "XOF",
+    "currencyLabel": "West African CFA Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Guyana",
+    "countryCode": "GY",
+    "dialCode": "+592",
+    "flagEmoji": "🇬🇾",
+    "currencySymbol": "$",
+    "currencyIso": "GYD",
+    "currencyLabel": "Guyanese Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 14
+    }
+  },
+  {
+    "countryName": "Haiti",
+    "countryCode": "HT",
+    "dialCode": "+509",
+    "flagEmoji": "🇭🇹",
+    "currencySymbol": "G",
+    "currencyIso": "HTG",
+    "currencyLabel": "Haitian Gourde",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Honduras",
+    "countryCode": "HN",
+    "dialCode": "+504",
+    "flagEmoji": "🇭🇳",
+    "currencySymbol": "L",
+    "currencyIso": "HNL",
+    "currencyLabel": "Honduran Lempira",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Hungary",
+    "countryCode": "HU",
+    "dialCode": "+36",
+    "flagEmoji": "🇭🇺",
+    "currencySymbol": "Ft",
+    "currencyIso": "HUF",
+    "currencyLabel": "Hungarian Forint",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 27
+    }
+  },
+  {
+    "countryName": "Iceland",
+    "countryCode": "IS",
+    "dialCode": "+354",
+    "flagEmoji": "🇮🇸",
+    "currencySymbol": "kr",
+    "currencyIso": "ISK",
+    "currencyLabel": "Icelandic Króna",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 24
+    }
+  },
+  {
+    "countryName": "Indonesia",
+    "countryCode": "ID",
+    "dialCode": "+62",
+    "flagEmoji": "🇮🇩",
+    "currencySymbol": "Rp",
+    "currencyIso": "IDR",
+    "currencyLabel": "Indonesian Rupiah",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 12
+    }
+  },
+  {
+    "countryName": "Iran",
+    "countryCode": "IR",
+    "dialCode": "+98",
+    "flagEmoji": "🇮🇷",
+    "currencySymbol": "﷼",
+    "currencyIso": "IRR",
+    "currencyLabel": "Iranian Rial",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 9
+    }
+  },
+  {
+    "countryName": "Iraq",
+    "countryCode": "IQ",
+    "dialCode": "+964",
+    "flagEmoji": "🇮🇶",
+    "currencySymbol": "ع.د",
+    "currencyIso": "IQD",
+    "currencyLabel": "Iraqi Dinar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Ireland",
+    "countryCode": "IE",
+    "dialCode": "+353",
+    "flagEmoji": "🇮🇪",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 23
+    }
+  },
+  {
+    "countryName": "Israel",
+    "countryCode": "IL",
+    "dialCode": "+972",
+    "flagEmoji": "🇮🇱",
+    "currencySymbol": "₪",
+    "currencyIso": "ILS",
+    "currencyLabel": "Israeli New Shekel",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Italy",
+    "countryCode": "IT",
+    "dialCode": "+39",
+    "flagEmoji": "🇮🇹",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 22
+    }
+  },
+  {
+    "countryName": "Ivory Coast",
+    "countryCode": "CI",
+    "dialCode": "+225",
+    "flagEmoji": "🇨🇮",
+    "currencySymbol": "Fr",
+    "currencyIso": "XOF",
+    "currencyLabel": "West African CFA Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Jamaica",
+    "countryCode": "JM",
+    "dialCode": "+1",
+    "flagEmoji": "🇯🇲",
+    "currencySymbol": "$",
+    "currencyIso": "JMD",
+    "currencyLabel": "Jamaican Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Japan",
+    "countryCode": "JP",
+    "dialCode": "+81",
+    "flagEmoji": "🇯🇵",
+    "currencySymbol": "¥",
+    "currencyIso": "JPY",
+    "currencyLabel": "Japanese Yen",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Registration Number",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Jordan",
+    "countryCode": "JO",
+    "dialCode": "+962",
+    "flagEmoji": "🇯🇴",
+    "currencySymbol": "د.ا",
+    "currencyIso": "JOD",
+    "currencyLabel": "Jordanian Dinar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 16
+    }
+  },
+  {
+    "countryName": "Kazakhstan",
+    "countryCode": "KZ",
+    "dialCode": "+7",
+    "flagEmoji": "🇰🇿",
+    "currencySymbol": "₸",
+    "currencyIso": "KZT",
+    "currencyLabel": "Kazakhstani Tenge",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 12
+    }
+  },
+  {
+    "countryName": "Kenya",
+    "countryCode": "KE",
+    "dialCode": "+254",
+    "flagEmoji": "🇰🇪",
+    "currencySymbol": "Sh",
+    "currencyIso": "KES",
+    "currencyLabel": "Kenyan Shilling",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 16
+    }
+  },
+  {
+    "countryName": "Kiribati",
+    "countryCode": "KI",
+    "dialCode": "+686",
+    "flagEmoji": "🇰🇮",
+    "currencySymbol": "$",
+    "currencyIso": "AUD",
+    "currencyLabel": "Australian Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Kuwait",
+    "countryCode": "KW",
+    "dialCode": "+965",
+    "flagEmoji": "🇰🇼",
+    "currencySymbol": "د.ك",
+    "currencyIso": "KWD",
+    "currencyLabel": "Kuwaiti Dinar",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "TRN",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Kyrgyzstan",
+    "countryCode": "KG",
+    "dialCode": "+996",
+    "flagEmoji": "🇰🇬",
+    "currencySymbol": "с",
+    "currencyIso": "KGS",
+    "currencyLabel": "Kyrgyzstani Som",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 12
+    }
+  },
+  {
+    "countryName": "Laos",
+    "countryCode": "LA",
+    "dialCode": "+856",
+    "flagEmoji": "🇱🇦",
+    "currencySymbol": "₭",
+    "currencyIso": "LAK",
+    "currencyLabel": "Lao Kip",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Latvia",
+    "countryCode": "LV",
+    "dialCode": "+371",
+    "flagEmoji": "🇱🇻",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 21
+    }
+  },
+  {
+    "countryName": "Lebanon",
+    "countryCode": "LB",
+    "dialCode": "+961",
+    "flagEmoji": "🇱🇧",
+    "currencySymbol": "ل.ل",
+    "currencyIso": "LBP",
+    "currencyLabel": "Lebanese Pound",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 11
+    }
+  },
+  {
+    "countryName": "Lesotho",
+    "countryCode": "LS",
+    "dialCode": "+266",
+    "flagEmoji": "🇱🇸",
+    "currencySymbol": "L",
+    "currencyIso": "LSL",
+    "currencyLabel": "Lesotho Loti",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Liberia",
+    "countryCode": "LR",
+    "dialCode": "+231",
+    "flagEmoji": "🇱🇷",
+    "currencySymbol": "$",
+    "currencyIso": "LRD",
+    "currencyLabel": "Liberian Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Libya",
+    "countryCode": "LY",
+    "dialCode": "+218",
+    "flagEmoji": "🇱🇾",
+    "currencySymbol": "ل.د",
+    "currencyIso": "LYD",
+    "currencyLabel": "Libyan Dinar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Liechtenstein",
+    "countryCode": "LI",
+    "dialCode": "+423",
+    "flagEmoji": "🇱🇮",
+    "currencySymbol": "Fr",
+    "currencyIso": "CHF",
+    "currencyLabel": "Swiss Franc",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 8
+    }
+  },
+  {
+    "countryName": "Lithuania",
+    "countryCode": "LT",
+    "dialCode": "+370",
+    "flagEmoji": "🇱🇹",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 21
+    }
+  },
+  {
+    "countryName": "Luxembourg",
+    "countryCode": "LU",
+    "dialCode": "+352",
+    "flagEmoji": "🇱🇺",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 17
+    }
+  },
+  {
+    "countryName": "Madagascar",
+    "countryCode": "MG",
+    "dialCode": "+261",
+    "flagEmoji": "🇲🇬",
+    "currencySymbol": "Ar",
+    "currencyIso": "MGA",
+    "currencyLabel": "Malagasy Ariary",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Malawi",
+    "countryCode": "MW",
+    "dialCode": "+265",
+    "flagEmoji": "🇲🇼",
+    "currencySymbol": "MK",
+    "currencyIso": "MWK",
+    "currencyLabel": "Malawian Kwacha",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 17
+    }
+  },
+  {
+    "countryName": "Malaysia",
+    "countryCode": "MY",
+    "dialCode": "+60",
+    "flagEmoji": "🇲🇾",
+    "currencySymbol": "RM",
+    "currencyIso": "MYR",
+    "currencyLabel": "Malaysian Ringgit",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "TIN",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Maldives",
+    "countryCode": "MV",
+    "dialCode": "+960",
+    "flagEmoji": "🇲🇻",
+    "currencySymbol": "ރ.",
+    "currencyIso": "MVR",
+    "currencyLabel": "Maldivian Rufiyaa",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 8
+    }
+  },
+  {
+    "countryName": "Mali",
+    "countryCode": "ML",
+    "dialCode": "+223",
+    "flagEmoji": "🇲🇱",
+    "currencySymbol": "Fr",
+    "currencyIso": "XOF",
+    "currencyLabel": "West African CFA Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Malta",
+    "countryCode": "MT",
+    "dialCode": "+356",
+    "flagEmoji": "🇲🇹",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Marshall Islands",
+    "countryCode": "MH",
+    "dialCode": "+692",
+    "flagEmoji": "🇲🇭",
+    "currencySymbol": "$",
+    "currencyIso": "USD",
+    "currencyLabel": "US Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Mauritania",
+    "countryCode": "MR",
+    "dialCode": "+222",
+    "flagEmoji": "🇲🇷",
+    "currencySymbol": "UM",
+    "currencyIso": "MRU",
+    "currencyLabel": "Mauritanian Ouguiya",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 16
+    }
+  },
+  {
+    "countryName": "Mauritius",
+    "countryCode": "MU",
+    "dialCode": "+230",
+    "flagEmoji": "🇲🇺",
+    "currencySymbol": "₨",
+    "currencyIso": "MUR",
+    "currencyLabel": "Mauritian Rupee",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Mexico",
+    "countryCode": "MX",
+    "dialCode": "+52",
+    "flagEmoji": "🇲🇽",
+    "currencySymbol": "$",
+    "currencyIso": "MXN",
+    "currencyLabel": "Mexican Peso",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 16
+    }
+  },
+  {
+    "countryName": "Micronesia",
+    "countryCode": "FM",
+    "dialCode": "+691",
+    "flagEmoji": "🇫🇲",
+    "currencySymbol": "$",
+    "currencyIso": "USD",
+    "currencyLabel": "US Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Moldova",
+    "countryCode": "MD",
+    "dialCode": "+373",
+    "flagEmoji": "🇲🇩",
+    "currencySymbol": "L",
+    "currencyIso": "MDL",
+    "currencyLabel": "Moldovan Leu",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Monaco",
+    "countryCode": "MC",
+    "dialCode": "+377",
+    "flagEmoji": "🇲🇨",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Mongolia",
+    "countryCode": "MN",
+    "dialCode": "+976",
+    "flagEmoji": "🇲🇳",
+    "currencySymbol": "₮",
+    "currencyIso": "MNT",
+    "currencyLabel": "Mongolian Tögrög",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Montenegro",
+    "countryCode": "ME",
+    "dialCode": "+382",
+    "flagEmoji": "🇲🇪",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 21
+    }
+  },
+  {
+    "countryName": "Morocco",
+    "countryCode": "MA",
+    "dialCode": "+212",
+    "flagEmoji": "🇲🇦",
+    "currencySymbol": "د.م.",
+    "currencyIso": "MAD",
+    "currencyLabel": "Moroccan Dirham",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Mozambique",
+    "countryCode": "MZ",
+    "dialCode": "+258",
+    "flagEmoji": "🇲🇿",
+    "currencySymbol": "MT",
+    "currencyIso": "MZN",
+    "currencyLabel": "Mozambican Metical",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 17
+    }
+  },
+  {
+    "countryName": "Myanmar",
+    "countryCode": "MM",
+    "dialCode": "+95",
+    "flagEmoji": "🇲🇲",
+    "currencySymbol": "K",
+    "currencyIso": "MMK",
+    "currencyLabel": "Myanmar Kyat",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 5
+    }
+  },
+  {
+    "countryName": "Namibia",
+    "countryCode": "NA",
+    "dialCode": "+264",
+    "flagEmoji": "🇳🇦",
+    "currencySymbol": "$",
+    "currencyIso": "NAD",
+    "currencyLabel": "Namibian Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Nauru",
+    "countryCode": "NR",
+    "dialCode": "+674",
+    "flagEmoji": "🇳🇷",
+    "currencySymbol": "$",
+    "currencyIso": "AUD",
+    "currencyLabel": "Australian Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Nepal",
+    "countryCode": "NP",
+    "dialCode": "+977",
+    "flagEmoji": "🇳🇵",
+    "currencySymbol": "₨",
+    "currencyIso": "NPR",
+    "currencyLabel": "Nepalese Rupee",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 13
+    }
+  },
+  {
+    "countryName": "Netherlands",
+    "countryCode": "NL",
+    "dialCode": "+31",
+    "flagEmoji": "🇳🇱",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 21
+    }
+  },
+  {
+    "countryName": "New Zealand",
+    "countryCode": "NZ",
+    "dialCode": "+64",
+    "flagEmoji": "🇳🇿",
+    "currencySymbol": "$",
+    "currencyIso": "NZD",
+    "currencyLabel": "New Zealand Dollar",
+    "tax": {
+      "label": "GST",
+      "idLabel": "GST Number",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Nicaragua",
+    "countryCode": "NI",
+    "dialCode": "+505",
+    "flagEmoji": "🇳🇮",
+    "currencySymbol": "C$",
+    "currencyIso": "NIO",
+    "currencyLabel": "Nicaraguan Córdoba",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Niger",
+    "countryCode": "NE",
+    "dialCode": "+227",
+    "flagEmoji": "🇳🇪",
+    "currencySymbol": "Fr",
+    "currencyIso": "XOF",
+    "currencyLabel": "West African CFA Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "Nigeria",
+    "countryCode": "NG",
+    "dialCode": "+234",
+    "flagEmoji": "🇳🇬",
+    "currencySymbol": "₦",
+    "currencyIso": "NGN",
+    "currencyLabel": "Nigerian Naira",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 8
+    }
+  },
+  {
+    "countryName": "North Korea",
+    "countryCode": "KP",
+    "dialCode": "+850",
+    "flagEmoji": "🇰🇵",
+    "currencySymbol": "₩",
+    "currencyIso": "KPW",
+    "currencyLabel": "North Korean Won",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "North Macedonia",
+    "countryCode": "MK",
+    "dialCode": "+389",
+    "flagEmoji": "🇲🇰",
+    "currencySymbol": "ден",
+    "currencyIso": "MKD",
+    "currencyLabel": "Macedonian Denar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Norway",
+    "countryCode": "NO",
+    "dialCode": "+47",
+    "flagEmoji": "🇳🇴",
+    "currencySymbol": "kr",
+    "currencyIso": "NOK",
+    "currencyLabel": "Norwegian Krone",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 25
+    }
+  },
+  {
+    "countryName": "Oman",
+    "countryCode": "OM",
+    "dialCode": "+968",
+    "flagEmoji": "🇴🇲",
+    "currencySymbol": "ر.ع.",
+    "currencyIso": "OMR",
+    "currencyLabel": "Omani Rial",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "TRN",
+      "rate": 5
+    }
+  },
+  {
+    "countryName": "Pakistan",
+    "countryCode": "PK",
+    "dialCode": "+92",
+    "flagEmoji": "🇵🇰",
+    "currencySymbol": "₨",
+    "currencyIso": "PKR",
+    "currencyLabel": "Pakistani Rupee",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Palau",
+    "countryCode": "PW",
+    "dialCode": "+680",
+    "flagEmoji": "🇵🇼",
+    "currencySymbol": "$",
+    "currencyIso": "USD",
+    "currencyLabel": "US Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Palestine",
+    "countryCode": "PS",
+    "dialCode": "+970",
+    "flagEmoji": "🇵🇸",
+    "currencySymbol": "₪",
+    "currencyIso": "ILS",
+    "currencyLabel": "Israeli New Shekel",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 16
+    }
+  },
+  {
+    "countryName": "Panama",
+    "countryCode": "PA",
+    "dialCode": "+507",
+    "flagEmoji": "🇵🇦",
+    "currencySymbol": "B/.",
+    "currencyIso": "PAB",
+    "currencyLabel": "Panamanian Balboa",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 7
+    }
+  },
+  {
+    "countryName": "Papua New Guinea",
+    "countryCode": "PG",
+    "dialCode": "+675",
+    "flagEmoji": "🇵🇬",
+    "currencySymbol": "K",
+    "currencyIso": "PGK",
+    "currencyLabel": "Papua New Guinean Kina",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Paraguay",
+    "countryCode": "PY",
+    "dialCode": "+595",
+    "flagEmoji": "🇵🇾",
+    "currencySymbol": "₲",
+    "currencyIso": "PYG",
+    "currencyLabel": "Paraguayan Guaraní",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Peru",
+    "countryCode": "PE",
+    "dialCode": "+51",
+    "flagEmoji": "🇵🇪",
+    "currencySymbol": "S/",
+    "currencyIso": "PEN",
+    "currencyLabel": "Peruvian Sol",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Philippines",
+    "countryCode": "PH",
+    "dialCode": "+63",
+    "flagEmoji": "🇵🇭",
+    "currencySymbol": "₱",
+    "currencyIso": "PHP",
+    "currencyLabel": "Philippine Peso",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 12
+    }
+  },
+  {
+    "countryName": "Poland",
+    "countryCode": "PL",
+    "dialCode": "+48",
+    "flagEmoji": "🇵🇱",
+    "currencySymbol": "zł",
+    "currencyIso": "PLN",
+    "currencyLabel": "Polish Złoty",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 23
+    }
+  },
+  {
+    "countryName": "Portugal",
+    "countryCode": "PT",
+    "dialCode": "+351",
+    "flagEmoji": "🇵🇹",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 23
+    }
+  },
+  {
+    "countryName": "Qatar",
+    "countryCode": "QA",
+    "dialCode": "+974",
+    "flagEmoji": "🇶🇦",
+    "currencySymbol": "ر.ق",
+    "currencyIso": "QAR",
+    "currencyLabel": "Qatari Riyal",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "TRN",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Romania",
+    "countryCode": "RO",
+    "dialCode": "+40",
+    "flagEmoji": "🇷🇴",
+    "currencySymbol": "lei",
+    "currencyIso": "RON",
+    "currencyLabel": "Romanian Leu",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "Russia",
+    "countryCode": "RU",
+    "dialCode": "+7",
+    "flagEmoji": "🇷🇺",
+    "currencySymbol": "₽",
+    "currencyIso": "RUB",
+    "currencyLabel": "Russian Ruble",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Rwanda",
+    "countryCode": "RW",
+    "dialCode": "+250",
+    "flagEmoji": "🇷🇼",
+    "currencySymbol": "Fr",
+    "currencyIso": "RWF",
+    "currencyLabel": "Rwandan Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Saint Kitts and Nevis",
+    "countryCode": "KN",
+    "dialCode": "+1",
+    "flagEmoji": "🇰🇳",
+    "currencySymbol": "$",
+    "currencyIso": "XCD",
+    "currencyLabel": "East Caribbean Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 17
+    }
+  },
+  {
+    "countryName": "Saint Lucia",
+    "countryCode": "LC",
+    "dialCode": "+1",
+    "flagEmoji": "🇱🇨",
+    "currencySymbol": "$",
+    "currencyIso": "XCD",
+    "currencyLabel": "East Caribbean Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 13
+    }
+  },
+  {
+    "countryName": "Saint Vincent and the Grenadines",
+    "countryCode": "VC",
+    "dialCode": "+1",
+    "flagEmoji": "🇻🇨",
+    "currencySymbol": "$",
+    "currencyIso": "XCD",
+    "currencyLabel": "East Caribbean Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 16
+    }
+  },
+  {
+    "countryName": "Samoa",
+    "countryCode": "WS",
+    "dialCode": "+685",
+    "flagEmoji": "🇼🇸",
+    "currencySymbol": "T",
+    "currencyIso": "WST",
+    "currencyLabel": "Samoan Tala",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "San Marino",
+    "countryCode": "SM",
+    "dialCode": "+378",
+    "flagEmoji": "🇸🇲",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Sao Tome and Principe",
+    "countryCode": "ST",
+    "dialCode": "+239",
+    "flagEmoji": "🇸🇹",
+    "currencySymbol": "Db",
+    "currencyIso": "STN",
+    "currencyLabel": "São Tomé and Príncipe Dobra",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Saudi Arabia",
+    "countryCode": "SA",
+    "dialCode": "+966",
+    "flagEmoji": "🇸🇦",
+    "currencySymbol": "ر.س",
+    "currencyIso": "SAR",
+    "currencyLabel": "Saudi Riyal",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "TRN",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Senegal",
+    "countryCode": "SN",
+    "dialCode": "+221",
+    "flagEmoji": "🇸🇳",
+    "currencySymbol": "Fr",
+    "currencyIso": "XOF",
+    "currencyLabel": "West African CFA Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Serbia",
+    "countryCode": "RS",
+    "dialCode": "+381",
+    "flagEmoji": "🇷🇸",
+    "currencySymbol": "дин.",
+    "currencyIso": "RSD",
+    "currencyLabel": "Serbian Dinar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Seychelles",
+    "countryCode": "SC",
+    "dialCode": "+248",
+    "flagEmoji": "🇸🇨",
+    "currencySymbol": "₨",
+    "currencyIso": "SCR",
+    "currencyLabel": "Seychellois Rupee",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Sierra Leone",
+    "countryCode": "SL",
+    "dialCode": "+232",
+    "flagEmoji": "🇸🇱",
+    "currencySymbol": "Le",
+    "currencyIso": "SLE",
+    "currencyLabel": "Sierra Leonean Leone",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Singapore",
+    "countryCode": "SG",
+    "dialCode": "+65",
+    "flagEmoji": "🇸🇬",
+    "currencySymbol": "$",
+    "currencyIso": "SGD",
+    "currencyLabel": "Singapore Dollar",
+    "tax": {
+      "label": "GST",
+      "idLabel": "GST Registration Number",
+      "rate": 9
+    }
+  },
+  {
+    "countryName": "Slovakia",
+    "countryCode": "SK",
+    "dialCode": "+421",
+    "flagEmoji": "🇸🇰",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 23
+    }
+  },
+  {
+    "countryName": "Slovenia",
+    "countryCode": "SI",
+    "dialCode": "+386",
+    "flagEmoji": "🇸🇮",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 22
+    }
+  },
+  {
+    "countryName": "Solomon Islands",
+    "countryCode": "SB",
+    "dialCode": "+677",
+    "flagEmoji": "🇸🇧",
+    "currencySymbol": "$",
+    "currencyIso": "SBD",
+    "currencyLabel": "Solomon Islands Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Somalia",
+    "countryCode": "SO",
+    "dialCode": "+252",
+    "flagEmoji": "🇸🇴",
+    "currencySymbol": "Sh",
+    "currencyIso": "SOS",
+    "currencyLabel": "Somali Shilling",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "South Africa",
+    "countryCode": "ZA",
+    "dialCode": "+27",
+    "flagEmoji": "🇿🇦",
+    "currencySymbol": "R",
+    "currencyIso": "ZAR",
+    "currencyLabel": "South African Rand",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "South Korea",
+    "countryCode": "KR",
+    "dialCode": "+82",
+    "flagEmoji": "🇰🇷",
+    "currencySymbol": "₩",
+    "currencyIso": "KRW",
+    "currencyLabel": "South Korean Won",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "South Sudan",
+    "countryCode": "SS",
+    "dialCode": "+211",
+    "flagEmoji": "🇸🇸",
+    "currencySymbol": "£",
+    "currencyIso": "SSP",
+    "currencyLabel": "South Sudanese Pound",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Spain",
+    "countryCode": "ES",
+    "dialCode": "+34",
+    "flagEmoji": "🇪🇸",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 21
+    }
+  },
+  {
+    "countryName": "Sri Lanka",
+    "countryCode": "LK",
+    "dialCode": "+94",
+    "flagEmoji": "🇱🇰",
+    "currencySymbol": "Rs",
+    "currencyIso": "LKR",
+    "currencyLabel": "Sri Lankan Rupee",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Sudan",
+    "countryCode": "SD",
+    "dialCode": "+249",
+    "flagEmoji": "🇸🇩",
+    "currencySymbol": "£",
+    "currencyIso": "SDG",
+    "currencyLabel": "Sudanese Pound",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 17
+    }
+  },
+  {
+    "countryName": "Suriname",
+    "countryCode": "SR",
+    "dialCode": "+597",
+    "flagEmoji": "🇸🇷",
+    "currencySymbol": "$",
+    "currencyIso": "SRD",
+    "currencyLabel": "Surinamese Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Sweden",
+    "countryCode": "SE",
+    "dialCode": "+46",
+    "flagEmoji": "🇸🇪",
+    "currencySymbol": "SEK",
+    "currencyIso": "SEK",
+    "currencyLabel": "Swedish Krona",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 25
+    }
+  },
+  {
+    "countryName": "Switzerland",
+    "countryCode": "CH",
+    "dialCode": "+41",
+    "flagEmoji": "🇨🇭",
+    "currencySymbol": "Fr",
+    "currencyIso": "CHF",
+    "currencyLabel": "Swiss Franc",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 8
+    }
+  },
+  {
+    "countryName": "Syria",
+    "countryCode": "SY",
+    "dialCode": "+963",
+    "flagEmoji": "🇸🇾",
+    "currencySymbol": "£",
+    "currencyIso": "SYP",
+    "currencyLabel": "Syrian Pound",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Taiwan",
+    "countryCode": "TW",
+    "dialCode": "+886",
+    "flagEmoji": "🇹🇼",
+    "currencySymbol": "$",
+    "currencyIso": "TWD",
+    "currencyLabel": "New Taiwan Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 5
+    }
+  },
+  {
+    "countryName": "Tajikistan",
+    "countryCode": "TJ",
+    "dialCode": "+992",
+    "flagEmoji": "🇹🇯",
+    "currencySymbol": "ЅМ",
+    "currencyIso": "TJS",
+    "currencyLabel": "Tajikistani Somoni",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Tanzania",
+    "countryCode": "TZ",
+    "dialCode": "+255",
+    "flagEmoji": "🇹🇿",
+    "currencySymbol": "Sh",
+    "currencyIso": "TZS",
+    "currencyLabel": "Tanzanian Shilling",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Thailand",
+    "countryCode": "TH",
+    "dialCode": "+66",
+    "flagEmoji": "🇹🇭",
+    "currencySymbol": "฿",
+    "currencyIso": "THB",
+    "currencyLabel": "Thai Baht",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 7
+    }
+  },
+  {
+    "countryName": "Timor-Leste",
+    "countryCode": "TL",
+    "dialCode": "+670",
+    "flagEmoji": "🇹🇱",
+    "currencySymbol": "$",
+    "currencyIso": "USD",
+    "currencyLabel": "US Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Togo",
+    "countryCode": "TG",
+    "dialCode": "+228",
+    "flagEmoji": "🇹🇬",
+    "currencySymbol": "Fr",
+    "currencyIso": "XOF",
+    "currencyLabel": "West African CFA Franc",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Tonga",
+    "countryCode": "TO",
+    "dialCode": "+676",
+    "flagEmoji": "🇹🇴",
+    "currencySymbol": "T$",
+    "currencyIso": "TOP",
+    "currencyLabel": "Tongan Paʻanga",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Trinidad and Tobago",
+    "countryCode": "TT",
+    "dialCode": "+1",
+    "flagEmoji": "🇹🇹",
+    "currencySymbol": "$",
+    "currencyIso": "TTD",
+    "currencyLabel": "Trinidad and Tobago Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 13
+    }
+  },
+  {
+    "countryName": "Tunisia",
+    "countryCode": "TN",
+    "dialCode": "+216",
+    "flagEmoji": "🇹🇳",
+    "currencySymbol": "د.ت",
+    "currencyIso": "TND",
+    "currencyLabel": "Tunisian Dinar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 19
+    }
+  },
+  {
+    "countryName": "Turkey",
+    "countryCode": "TR",
+    "dialCode": "+90",
+    "flagEmoji": "🇹🇷",
+    "currencySymbol": "₺",
+    "currencyIso": "TRY",
+    "currencyLabel": "Turkish Lira",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "Turkmenistan",
+    "countryCode": "TM",
+    "dialCode": "+993",
+    "flagEmoji": "🇹🇲",
+    "currencySymbol": "m",
+    "currencyIso": "TMT",
+    "currencyLabel": "Turkmenistani Manat",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Tuvalu",
+    "countryCode": "TV",
+    "dialCode": "+688",
+    "flagEmoji": "🇹🇻",
+    "currencySymbol": "$",
+    "currencyIso": "AUD",
+    "currencyLabel": "Australian Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Uganda",
+    "countryCode": "UG",
+    "dialCode": "+256",
+    "flagEmoji": "🇺🇬",
+    "currencySymbol": "Sh",
+    "currencyIso": "UGX",
+    "currencyLabel": "Ugandan Shilling",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 18
+    }
+  },
+  {
+    "countryName": "Ukraine",
+    "countryCode": "UA",
+    "dialCode": "+380",
+    "flagEmoji": "🇺🇦",
+    "currencySymbol": "₴",
+    "currencyIso": "UAH",
+    "currencyLabel": "Ukrainian Hryvnia",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "United Kingdom",
+    "countryCode": "GB",
+    "dialCode": "+44",
+    "flagEmoji": "🇬🇧",
+    "currencySymbol": "£",
+    "currencyIso": "GBP",
+    "currencyLabel": "British Pound",
+    "tax": {
+      "label": "VAT",
+      "idLabel": "VAT Number",
+      "rate": 20
+    }
+  },
+  {
+    "countryName": "United States",
+    "countryCode": "US",
+    "dialCode": "+1",
+    "flagEmoji": "🇺🇸",
+    "currencySymbol": "$",
+    "currencyIso": "USD",
+    "currencyLabel": "US Dollar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "EIN",
+      "rate": 5
+    }
+  },
+  {
+    "countryName": "Uruguay",
+    "countryCode": "UY",
+    "dialCode": "+598",
+    "flagEmoji": "🇺🇾",
+    "currencySymbol": "$",
+    "currencyIso": "UYU",
+    "currencyLabel": "Uruguayan Peso",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 22
+    }
+  },
+  {
+    "countryName": "Uzbekistan",
+    "countryCode": "UZ",
+    "dialCode": "+998",
+    "flagEmoji": "🇺🇿",
+    "currencySymbol": "soʻm",
+    "currencyIso": "UZS",
+    "currencyLabel": "Uzbekistani Som",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 12
+    }
+  },
+  {
+    "countryName": "Vanuatu",
+    "countryCode": "VU",
+    "dialCode": "+678",
+    "flagEmoji": "🇻🇺",
+    "currencySymbol": "Vt",
+    "currencyIso": "VUV",
+    "currencyLabel": "Vanuatu Vatu",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  },
+  {
+    "countryName": "Vatican City",
+    "countryCode": "VA",
+    "dialCode": "+379",
+    "flagEmoji": "🇻🇦",
+    "currencySymbol": "€",
+    "currencyIso": "EUR",
+    "currencyLabel": "Euro",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 0
+    }
+  },
+  {
+    "countryName": "Venezuela",
+    "countryCode": "VE",
+    "dialCode": "+58",
+    "flagEmoji": "🇻🇪",
+    "currencySymbol": "Bs.",
+    "currencyIso": "VES",
+    "currencyLabel": "Venezuelan Bolívar",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 16
+    }
+  },
+  {
+    "countryName": "Vietnam",
+    "countryCode": "VN",
+    "dialCode": "+84",
+    "flagEmoji": "🇻🇳",
+    "currencySymbol": "₫",
+    "currencyIso": "VND",
+    "currencyLabel": "Vietnamese Đồng",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 10
+    }
+  },
+  {
+    "countryName": "Yemen",
+    "countryCode": "YE",
+    "dialCode": "+967",
+    "flagEmoji": "🇾🇪",
+    "currencySymbol": "﷼",
+    "currencyIso": "YER",
+    "currencyLabel": "Yemeni Rial",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 5
+    }
+  },
+  {
+    "countryName": "Zambia",
+    "countryCode": "ZM",
+    "dialCode": "+260",
+    "flagEmoji": "🇿🇲",
+    "currencySymbol": "ZK",
+    "currencyIso": "ZMW",
+    "currencyLabel": "Zambian Kwacha",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 16
+    }
+  },
+  {
+    "countryName": "Zimbabwe",
+    "countryCode": "ZW",
+    "dialCode": "+263",
+    "flagEmoji": "🇿🇼",
+    "currencySymbol": "$",
+    "currencyIso": "ZWG",
+    "currencyLabel": "Zimbabwe Gold",
+    "tax": {
+      "label": "Tax",
+      "idLabel": "Tax ID",
+      "rate": 15
+    }
+  }
+]

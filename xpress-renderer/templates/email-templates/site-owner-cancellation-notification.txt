@@ -1,0 +1,30 @@
+{{headline}} - {{companyName}}
+===============================================
+
+{{introMessage}}
+
+Reason: {{cancellationReason}}
+
+ORDER INFORMATION
+-----------------
+Order Number: {{orderNumber}}
+Order Date: {{orderDate}}
+Order Status: {{orderStatus}}
+Payment Status: {{paymentStatus}}
+Total: {{currencySymbol}}{{total}}
+
+CUSTOMER
+--------
+Name: {{customerName}}
+Email: {{customerEmail}}
+Phone: {{customerPhone}}
+
+MANAGE ORDER
+------------
+{{adminOrderUrl}}
+
+===============================================
+Automated cancellation notification for your store.
+
+{{companyName}}
+{{businessAddress}}

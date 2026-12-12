@@ -1,0 +1,288 @@
+<!-- Simple Category Bubbles -->
+<%
+    const title = block.data.title || 'Shop By Category';
+    const subtitle = block.data.subtitle || '';
+    const categories = Array.isArray(block.data.categories) ? block.data.categories : [];
+
+    const titleFontFamily = getTemplatedValue(block.data.title_fontFamily);
+    const titleFontColor = getTemplatedValue(block.data.title_fontColor);
+    let titleDropShadow = getTemplatedValue(block.data.title_dropShadow);
+    const subtitleFontFamily = getTemplatedValue(block.data.subtitle_fontFamily);
+    const subtitleFontColor = getTemplatedValue(block.data.subtitle_fontColor);
+    let subtitleDropShadow = getTemplatedValue(block.data.subtitle_dropShadow);
+
+    if (titleDropShadow === 'on') {
+        titleDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+    }
+    if (subtitleDropShadow === 'on') {
+        subtitleDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+    }
+
+    const titleStyle = {};
+    const subtitleStyle = {};
+
+    if (titleFontFamily) titleStyle.fontFamily = titleFontFamily;
+    if (titleFontColor) titleStyle.color = titleFontColor;
+    if (titleDropShadow) titleStyle['text-shadow'] = titleDropShadow;
+    if (subtitleFontFamily) subtitleStyle.fontFamily = subtitleFontFamily;
+    if (subtitleFontColor) subtitleStyle.color = subtitleFontColor;
+    if (subtitleDropShadow) subtitleStyle['text-shadow'] = subtitleDropShadow;
+
+    const titleStyleString = Object.entries(titleStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+    const subtitleStyleString = Object.entries(subtitleStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+    const titleTitle = (typeof title === 'string' ? title.replace(/"/g, '&quot;') : title);
+    const subtitleTitle = (typeof subtitle === 'string' ? subtitle.replace(/"/g, '&quot;') : subtitle);
+
+    const bubbleColsXs = Math.min(categories.length, 2);
+    const bubbleCols = Math.min(categories.length, 3);
+    const bubbleColsXl = Math.min(categories.length, 6);
+    const categoryCount = categories.length;
+
+    function outlineCornerKeys(index, total, cols) {
+        if (total === 0 || cols <= 0) return '';
+        const row = Math.floor(index / cols);
+        const col = index % cols;
+        const hasCellBelow = (index + cols) < total;
+        const hasCellRight = (index + 1 < total) && (Math.floor((index + 1) / cols) === row);
+        const keys = [];
+        if (row === 0 && col === 0) keys.push('tl');
+        if (row === 0 && !hasCellRight) keys.push('tr');
+        if (!hasCellBelow && col === 0) keys.push('bl');
+        if (!hasCellBelow && !hasCellRight) keys.push('br');
+        return keys.join(' ');
+    }
+
+    function outlineEdgeKeys(index, cols) {
+        if (cols <= 0) return '';
+        const row = Math.floor(index / cols);
+        const col = index % cols;
+        const keys = [];
+        if (row === 0) keys.push('t');
+        if (col === 0) keys.push('l');
+        return keys.join(' ');
+    }
+%>
+<style>
+    .simple-category-bubbles-grid {
+        width: 100%;
+        gap: 0;
+        background-color: #ffffff;
+        grid-template-columns: repeat(var(--bubble-cols-xs, 2), minmax(0, 1fr));
+    }
+    .simple-category-bubbles-cell {
+        border-radius: 0;
+        background-color: #ffffff;
+        border-right: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+    }
+    [data-round-xs~="tl"] { border-top-left-radius: 1rem; }
+    [data-round-xs~="tr"] { border-top-right-radius: 1rem; }
+    [data-round-xs~="bl"] { border-bottom-left-radius: 1rem; }
+    [data-round-xs~="br"] { border-bottom-right-radius: 1rem; }
+    [data-edge-xs~="t"] { border-top: 1px solid var(--border); }
+    [data-edge-xs~="l"] { border-left: 1px solid var(--border); }
+    @media (min-width: 640px) {
+        .simple-category-bubbles-cell {
+            border-radius: 0;
+        }
+        [data-edge-sm~="t"] { border-top: 1px solid var(--border); }
+        [data-edge-sm~="l"] { border-left: 1px solid var(--border); }
+        [data-round-sm~="tl"] { border-top-left-radius: 1rem; }
+        [data-round-sm~="tr"] { border-top-right-radius: 1rem; }
+        [data-round-sm~="bl"] { border-bottom-left-radius: 1rem; }
+        [data-round-sm~="br"] { border-bottom-right-radius: 1rem; }
+    }
+    @media (min-width: 1280px) {
+        .simple-category-bubbles-cell {
+            border-radius: 0;
+        }
+        [data-round-xl~="tl"] { border-top-left-radius: 1rem; }
+        [data-round-xl~="tr"] { border-top-right-radius: 1rem; }
+        [data-round-xl~="bl"] { border-bottom-left-radius: 1rem; }
+        [data-round-xl~="br"] { border-bottom-right-radius: 1rem; }
+        [data-edge-xl~="t"] { border-top: 1px solid var(--border); }
+        [data-edge-xl~="l"] { border-left: 1px solid var(--border); }
+    }
+    .simple-category-bubbles-grid > .simple-category-bubbles-cell:first-child {
+        border-top-left-radius: 1rem !important;
+    }
+    @media (min-width: 640px) {
+        .simple-category-bubbles-grid {
+            grid-template-columns: repeat(var(--bubble-cols, 3), minmax(0, 1fr));
+        }
+    }
+    @media (min-width: 1280px) {
+        .simple-category-bubbles-grid {
+            grid-template-columns: repeat(var(--bubble-cols-xl, 6), minmax(0, 1fr));
+        }
+    }
+    .simple-category-bubbles-label-wrap {
+        position: relative;
+        display: inline-block;
+        max-width: 100%;
+        vertical-align: top;
+    }
+    .simple-category-bubbles-label-wrap::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 1px;
+        background-color: currentColor;
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.35s ease;
+    }
+    .simple-category-bubbles-cell:hover .simple-category-bubbles-label-wrap::after {
+        transform: scaleX(1);
+    }
+    .simple-category-bubbles-label {
+        min-width: 0;
+        max-width: 100%;
+        width: max-content;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        text-align: center;
+    }
+    .simple-category-bubbles-section-title,
+    .simple-category-bubbles-section-subtitle {
+        min-width: 0;
+        width: 100%;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .simple-category-bubbles-section-title {
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+    .simple-category-bubbles-section-subtitle {
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+    .simple-category-bubbles-empty {
+        min-height: 140px;
+        border-width: 2px;
+        border-style: dashed;
+        background-color: #fafafa;
+        border-color: #e8e8e8;
+    }
+    @media (min-width: 768px) {
+        .simple-category-bubbles-empty {
+            min-height: 160px;
+        }
+    }
+    .simple-category-bubbles-empty-icon-bg {
+        fill: #f0f0f0;
+        stroke: #e8e8e8;
+    }
+    .simple-category-bubbles-empty-icon-stroke {
+        stroke: #676767;
+    }
+</style>
+<section class="bg-background">
+    <div class="mx-auto max-w-[1600px] px-[15px] pt-[50px] pb-[70px] md:px-8 md:pt-[90px] md:pb-[100px] lg:px-12 lg:pt-[100px] lg:pb-[115px]">
+        <div class="mx-auto mb-6 w-full min-w-0 max-w-3xl pb-[12px] text-center md:px-[12px] md:mb-[16px] md:pb-[16px] lg:mb-[20px] lg:pb-4">
+            <h2
+                class="simple-category-bubbles-section-title m-0 mx-auto mb-2 line-clamp-3 w-full min-w-0 max-w-xs sm:max-w-sm md:max-w-xl lg:max-w-2xl font-urbanist text-[28px] sm:text-[32px] md:text-[36px] lg:text-[40px] font-medium leading-tight text-foreground"
+                title="<%= titleTitle %>"
+                <% if (titleStyleString) { %>style="<%= titleStyleString %>"<% } %>
+            >
+                <%= title %>
+            </h2>
+            <% if (subtitle) { %>
+                <p
+                    class="simple-category-bubbles-section-subtitle m-0 mx-auto mb-3 mt-5 line-clamp-3 w-full min-w-0 max-w-xs sm:max-w-sm md:max-w-lg text-[14px] font-ibm-plex-sans font-normal leading-relaxed text-muted-foreground md:text-[17px]"
+                    title="<%= subtitleTitle %>"
+                    <% if (subtitleStyleString) { %>style="<%= subtitleStyleString %>"<% } %>
+                >
+                    <%= subtitle %>
+                </p>
+            <% } %>
+        </div>
+
+        <% if (categories.length > 0) { %>
+            <div class="w-full overflow-hidden rounded-tl-2xl">
+                <div
+                    class="simple-category-bubbles-grid grid"
+                    style="--bubble-cols-xs: <%= bubbleColsXs %>; --bubble-cols: <%= bubbleCols %>; --bubble-cols-xl: <%= bubbleColsXl %>;"
+                >
+                    <% categories.forEach((category, index) => { %>
+                        <%
+                            const imageSrcs = category.bubbleImageSrcs || null;
+                            const categorySlug = category.slug || '';
+                            const categoryUrl = categorySlug ? `/products?category=${encodeURIComponent(categorySlug)}` : '#';
+                            const categoryName = category.title || 'Category';
+                            const categoryNameTitle = (typeof categoryName === 'string' ? categoryName.replace(/"/g, '&quot;') : categoryName);
+                            const roundXs = outlineCornerKeys(index, categoryCount, bubbleColsXs);
+                            const roundSm = outlineCornerKeys(index, categoryCount, bubbleCols);
+                            const roundXl = outlineCornerKeys(index, categoryCount, bubbleColsXl);
+                            const edgeXs = outlineEdgeKeys(index, bubbleColsXs);
+                            const edgeSm = outlineEdgeKeys(index, bubbleCols);
+                            const edgeXl = outlineEdgeKeys(index, bubbleColsXl);
+                        %>
+                        <a
+                            href="<%= categoryUrl %>"
+                            class="simple-category-bubbles-cell group flex h-[240px] flex-col items-center justify-center bg-white px-2 py-3 no-underline transition-colors duration-200 hover:bg-gray-50 sm:px-3 sm:py-3 md:h-[280px] md:py-4 lg:py-4"
+                            <% if (roundXs) { %>data-round-xs="<%= roundXs %>"<% } %>
+                            <% if (roundSm) { %>data-round-sm="<%= roundSm %>"<% } %>
+                            <% if (roundXl) { %>data-round-xl="<%= roundXl %>"<% } %>
+                            <% if (edgeXs) { %>data-edge-xs="<%= edgeXs %>"<% } %>
+                            <% if (edgeSm) { %>data-edge-sm="<%= edgeSm %>"<% } %>
+                            <% if (edgeXl) { %>data-edge-xl="<%= edgeXl %>"<% } %>
+                        >
+                            <div class="mb-6 flex shrink-0 items-center justify-center">
+                                <div class="h-[100px] w-[100px] overflow-hidden rounded-full bg-white md:h-[145px] md:w-[145px]">
+                                    <% if (imageSrcs && (imageSrcs.lg || imageSrcs.md || imageSrcs.sm)) { %>
+                                        <%- renderResponsiveImage({
+                                            srcs: imageSrcs,
+                                            alt: categoryName,
+                                            className: 'h-full w-full object-cover transition-transform duration-300 group-hover:scale-105'
+                                        }) %>
+                                    <% } else { %>
+                                        <div class="flex h-full w-full items-center justify-center bg-white">
+                                            <i class="fas fa-image text-xl text-gray-300 md:text-2xl" aria-hidden="true"></i>
+                                        </div>
+                                    <% } %>
+                                </div>
+                            </div>
+                            <div class="flex w-full min-w-0 justify-center px-2">
+                                <span class="simple-category-bubbles-label-wrap">
+                                    <span
+                                        class="simple-category-bubbles-label line-clamp-2 font-urbanist text-[16px] font-medium leading-snug text-foreground md:text-[17px]"
+                                        title="<%= categoryNameTitle %>"
+                                    >
+                                        <%= categoryName %>
+                                    </span>
+                                </span>
+                            </div>
+                        </a>
+                    <% }) %>
+                </div>
+            </div>
+        <% } else { %>
+            <div
+                class="simple-category-bubbles-empty flex w-full flex-col items-center justify-center rounded-2xl px-6 py-10 text-center md:py-12"
+                role="status"
+                aria-label="No categories"
+            >
+                <svg class="simple-category-bubbles-empty-icon mb-3 h-12 w-12 shrink-0" viewBox="0 0 66 66" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle class="simple-category-bubbles-empty-icon-bg" cx="33" cy="33" r="32.5" stroke-width="1"/>
+                    <g transform="translate(17.472 17.789)">
+                        <path class="simple-category-bubbles-empty-icon-stroke" d="M18.508,14.022h3.006q4.508,0,4.508-4.508V6.508Q26.022,2,21.514,2H18.508Q14,2,14,6.508V9.514Q14,14.022,18.508,14.022Z" transform="translate(4.034 -2)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path class="simple-category-bubbles-empty-icon-stroke" d="M6.508,26.022H9.514q4.508,0,4.508-4.508V18.508Q14.022,14,9.514,14H6.508Q2,14,2,18.508v3.006Q2,26.022,6.508,26.022Z" transform="translate(-2 4.034)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path class="simple-category-bubbles-empty-icon-stroke" d="M8.011,14.022A6.011,6.011,0,1,0,2,8.011,6.011,6.011,0,0,0,8.011,14.022Z" transform="translate(-2 -2)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.34"/>
+                        <path class="simple-category-bubbles-empty-icon-stroke" d="M20.011,26.022A6.011,6.011,0,1,0,14,20.011,6.011,6.011,0,0,0,20.011,26.022Z" transform="translate(4.034 4.034)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.34"/>
+                    </g>
+                </svg>
+                <p class="m-0 font-ibm-plex-sans text-[15px] font-normal leading-snug text-gray-600 md:text-[16px]">
+                    Add categories to show up here
+                </p>
+            </div>
+        <% } %>
+    </div>
+</section>

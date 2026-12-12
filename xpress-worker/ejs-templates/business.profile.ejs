@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= businessName %> - Business Profile</title>
+</head>
+<body>
+    <h1>Business Name: <%= businessName %></h1>
+    <h2>Tag Line: <%= tagLine %></h2>
+    
+    <h3>About</h3>
+    <p><%= about %></p>
+    
+    <h3>Services</h3>
+    <ol>
+        <% services.forEach(function(service) { %>
+            <li><%= service %></li>
+        <% }); %>
+    </ol>
+    
+    <h3>Products</h3>
+    <ol>
+        <% products.forEach(function(product) { %>
+            <li><%= product %></li>
+        <% }); %>
+    </ol>
+    
+    <h3>Why Customers Like You</h3>
+    <p><%= whyYourCustomerLikeYou %></p>
+    
+    <h3>Testimonials</h3>
+    <ol>
+        <% fakeTestimonials.forEach(function(testimonial) { %>
+            <li><%= testimonial.customerName %> (<%= testimonial.designation %>): <%= testimonial.review %></li>
+        <% }); %>
+    </ol>
+</body>
+</html>

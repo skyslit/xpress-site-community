@@ -1,0 +1,205 @@
+<meta name="color-scheme" content="dark">
+<script src="/public/js/tailwind.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'IBM-Plex-Sans', 'Segoe UI', sans-serif;
+        color: var(--foreground);
+        background: var(--background);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5, h6, p {
+        font-family: 'Urbanist', 'IBM-Plex-Sans', 'Space Grotesk', 'Inter', sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+    }
+
+    .font-urbanist {
+        font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .font-ibm-plex-sans {
+        font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .font-inter {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .gradient-bg {
+        background: linear-gradient(180deg, var(--background) 0%, var(--surface) 100%);
+    }
+
+    .product-card {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        background: var(--surface);
+        overflow: hidden;
+    }
+
+    .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    .product-card img {
+        transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .product-card:hover img {
+        transform: scale(1.05);
+    }
+
+    .thumbnail {
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .thumbnail.active {
+        border-color: var(--primary) !important;
+    }
+
+    /* Add-to-cart loader (PDP) */
+    [data-add-to-cart] [data-add-to-cart-loading] {
+        display: none;
+    }
+    [data-add-to-cart][data-loading="true"] [data-add-to-cart-default] {
+        display: none;
+    }
+    [data-add-to-cart][data-loading="true"] [data-add-to-cart-loading] {
+        display: inline-flex;
+    }
+
+    .btn-primary {
+        background: var(--primary);
+        color: var(--primary-foreground);
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        font-size: 0.875rem;
+        padding: 0.875rem 2rem;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-primary:hover {
+        opacity: 0.9;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-secondary {
+        background: transparent;
+        color: var(--foreground);
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        font-size: 0.875rem;
+        padding: 0.875rem 2rem;
+        border: 2px solid var(--border-strong);
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+        background: var(--surface-hover);
+        color: var(--foreground);
+    }
+
+    .section-padding {
+        padding: 4rem 0;
+    }
+
+    .text-heading {
+        font-size: 3.5rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+    }
+
+    .text-subheading {
+        font-size: 1.5rem;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        opacity: 0.8;
+    }
+
+    #searchSuggestions, #mobileSearchSuggestions {
+        scrollbar-width: thin;
+        scrollbar-color: var(--border) var(--background);
+    }
+
+    #searchSuggestions::-webkit-scrollbar, #mobileSearchSuggestions::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    #searchSuggestions::-webkit-scrollbar-track, #mobileSearchSuggestions::-webkit-scrollbar-track {
+        background: var(--background);
+    }
+
+    #searchSuggestions::-webkit-scrollbar-thumb, #mobileSearchSuggestions::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 2px;
+    }
+
+    #searchSuggestions::-webkit-scrollbar-thumb:hover, #mobileSearchSuggestions::-webkit-scrollbar-thumb:hover {
+        background: var(--border-strong);
+    }
+
+    @media (max-width: 768px) {
+        .text-heading {
+            font-size: 2.5rem;
+        }
+        
+        .text-subheading {
+            font-size: 1.25rem;
+        }
+    }
+
+    /* Prevent iOS autofocus zoom on input fields */
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="password"],
+    input[type="search"],
+    input[type="url"],
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"],
+    textarea,
+    select {
+        font-size: 16px !important;
+    }
+
+    @media screen and (min-width: 768px) {
+        /* Allow smaller font sizes on desktop */
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="password"],
+        input[type="search"],
+        input[type="url"],
+        input[type="date"],
+        input[type="time"],
+        input[type="datetime-local"],
+        textarea,
+        select {
+            font-size: inherit;
+        }
+    }
+</style>

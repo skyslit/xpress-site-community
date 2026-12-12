@@ -1,0 +1,14 @@
+You're invited to join {{companyName}} on Xpress
+
+Hi {{userName}},
+
+You've been invited to join {{companyName}} as a {{roleLabel}}.
+
+Accept your invitation:
+{{acceptUrl}}
+
+This invitation expires on {{expiresLabel}}.
+
+If you weren't expecting this invite, you can ignore this email.
+
+— Team Xpress

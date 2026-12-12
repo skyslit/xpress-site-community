@@ -1,0 +1,197 @@
+<!-- Side by Side Spotlight -->
+<%
+    const showButton = block.data.showButton !== false;
+    const rawItems = Array.isArray(block.data.items) ? block.data.items : [];
+    const defaultItems = [
+        { headline: 'Timeless classics', subheading: 'Our special wardrobe', buttonText: 'Explore' },
+        { headline: 'Latest Drops', subheading: 'For the new trend setters', buttonText: 'Explore' },
+    ];
+    const items = [0, 1].map((index) => ({
+        ...defaultItems[index],
+        ...(rawItems[index] || {}),
+    }));
+    const spotlightHeight = 'h-[540px] md:h-[630px] lg:h-[720px]';
+%>
+<style>
+    @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+        .side-by-side-spotlight-panel:has(.side-by-side-spotlight-btn) .side-by-side-spotlight-btn-wrap {
+            margin-top: 0;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity 0.3s ease, transform 0.3s ease, max-height 0.3s ease, margin 0.3s ease;
+        }
+        .side-by-side-spotlight-panel:has(.side-by-side-spotlight-btn):hover .side-by-side-spotlight-btn-wrap {
+            margin-top: 0.75rem;
+            max-height: 5rem;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+    }
+</style>
+<section class="w-full bg-background">
+    <div class="grid grid-cols-1 md:grid-cols-2">
+        <% items.forEach((item) => { %>
+            <%
+                const headline = (item.headline || '').trim();
+                const subheading = (item.subheading || '').trim();
+                const buttonText = (item.buttonText || '').trim();
+                const videoRender = item.videoRender || null;
+                const imageSrcs = item.imageSrcs || null;
+                const buttonHref = resolveButtonHref(item.buttonAction);
+                const hasButtonLink = item.buttonAction && item.buttonAction.type && item.buttonAction.type !== 'no-link' && buttonHref && buttonHref !== '#';
+                const openInNewTab = hasButtonLink && (item.buttonAction.type === 'external' || item.buttonAction.type === 'link') && item.buttonAction.openInNewTab !== false;
+                const isItemClickable = hasButtonLink;
+                const headlineTitle = (typeof headline === 'string' ? headline.replace(/"/g, '&quot;') : headline);
+                const subheadingTitle = (typeof subheading === 'string' ? subheading.replace(/"/g, '&quot;') : subheading);
+                const buttonTextTitle = (typeof buttonText === 'string' ? buttonText.replace(/"/g, '&quot;') : buttonText);
+
+                const headlineFontFamily = getTemplatedValue(item.headline_fontFamily);
+                const headlineFontColor = getTemplatedValue(item.headline_fontColor);
+                let headlineDropShadow = getTemplatedValue(item.headline_dropShadow);
+                const subheadingFontFamily = getTemplatedValue(item.subheading_fontFamily);
+                const subheadingFontColor = getTemplatedValue(item.subheading_fontColor);
+                let subheadingDropShadow = getTemplatedValue(item.subheading_dropShadow);
+
+                if (headlineDropShadow === 'on') {
+                    headlineDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+                }
+                if (subheadingDropShadow === 'on') {
+                    subheadingDropShadow = '0 1px 3px rgba(0, 0, 0, 0.3)';
+                }
+
+                const headlineStyle = {};
+                const subheadingStyle = {};
+                if (headlineFontFamily) headlineStyle.fontFamily = headlineFontFamily;
+                if (headlineFontColor) headlineStyle.color = headlineFontColor;
+                if (headlineDropShadow) headlineStyle['text-shadow'] = headlineDropShadow;
+                if (subheadingFontFamily) subheadingStyle.fontFamily = subheadingFontFamily;
+                if (subheadingFontColor) subheadingStyle.color = subheadingFontColor;
+                if (subheadingDropShadow) subheadingStyle['text-shadow'] = subheadingDropShadow;
+
+                const headlineStyleString = Object.entries(headlineStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+                const subheadingStyleString = Object.entries(subheadingStyle).map(([k, v]) => `${k}: ${v} !important`).join(';');
+
+                const buttonShape = getTemplatedValue(item.button_shape);
+                const buttonFontColor = getTemplatedValue(item.button_fontColor);
+                const buttonBorder = getTemplatedValue(item.button_border);
+                const buttonBorderColor = getTemplatedValue(item.button_borderColor);
+
+                let buttonRadiusClass = 'rounded-full';
+                if (buttonShape === 'rectangle') {
+                    buttonRadiusClass = 'rounded-none';
+                } else if (buttonShape === 'rounded') {
+                    buttonRadiusClass = 'rounded-xl';
+                }
+
+                let buttonBorderClass = 'border border-white';
+                if (buttonBorder === 'off') {
+                    buttonBorderClass = 'border-0';
+                } else if (buttonBorderColor) {
+                    buttonBorderClass = 'border';
+                }
+
+                const buttonStyle = {};
+                if (buttonFontColor) buttonStyle.color = buttonFontColor;
+                if (buttonBorderColor && buttonBorder !== 'off') {
+                    buttonStyle['border-color'] = buttonBorderColor;
+                }
+                const buttonStyleString = Object.entries(buttonStyle)
+                    .map(([k, v]) => `${k}: ${v} !important`)
+                    .join(';');
+                const buttonTextColorClass = buttonFontColor ? '' : 'text-white';
+                const buttonClass = [
+                    'side-by-side-spotlight-btn pointer-events-auto inline-flex w-max max-w-full min-w-0 items-center justify-center gap-2 overflow-hidden bg-transparent px-7 py-4 font-ibm-plex-sans text-[14px] md:text-[15px] font-medium leading-none transition-[background-color,border-color,transform,opacity] duration-300 ease-out hover:border-white/90 hover:bg-white/10 active:scale-[0.98]',
+                    buttonRadiusClass,
+                    buttonBorderClass,
+                    buttonTextColorClass,
+                ].filter(Boolean).join(' ');
+            %>
+            <% if (isItemClickable) { %>
+            <a
+                href="<%= buttonHref %>"
+                class="side-by-side-spotlight-panel group relative block <%= spotlightHeight %> cursor-pointer overflow-hidden no-underline text-inherit"
+                aria-label="<%= headline %><% if (buttonText) { %> — <%= buttonText %><% } %>"
+                <% if (openInNewTab) { %>target="_blank" rel="noopener noreferrer"<% } %>
+            >
+            <% } else { %>
+            <div class="side-by-side-spotlight-panel group relative <%= spotlightHeight %> overflow-hidden">
+            <% } %>
+                <% if (videoRender) { %>
+                    <%- renderMutedSiteVideo({
+                        video: videoRender,
+                        className: 'absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105'
+                    }) %>
+                <% } else if (imageSrcs && (imageSrcs.lg || imageSrcs.md || imageSrcs.sm)) { %>
+                    <%- renderResponsiveImage({
+                        srcs: imageSrcs,
+                        alt: '',
+                        className: 'absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105'
+                    }) %>
+                <% } else { %>
+                    <div
+                        class="absolute inset-0 bg-gray-200 flex items-center justify-center"
+                        aria-hidden="true"
+                    >
+                        <i class="fas fa-image text-5xl text-gray-400"></i>
+                    </div>
+                <% } %>
+
+                <% if (headline || subheading || (showButton && buttonText && hasButtonLink)) { %>
+                <div
+                    class="absolute inset-0"
+                    style="background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.2) 100%);"
+                    aria-hidden="true"
+                ></div>
+                <% } %>
+
+                <div class="relative z-10 flex h-full min-h-[inherit] flex-col items-center justify-center px-6 py-12 text-center md:px-8 lg:px-10">
+                    <div class="side-by-side-spotlight-stack flex w-full max-w-full flex-col items-center text-center">
+                        <div class="side-by-side-spotlight-content flex flex-col items-center text-center">
+                            <h2 class="m-0 mb-2 line-clamp-3 w-full max-w-[32rem] font-urbanist text-[32px] md:text-[35px] lg:text-[44px] font-medium leading-tight text-white" title="<%= headlineTitle %>"<% if (headlineStyleString) { %> style="<%= headlineStyleString %>"<% } %>>
+                                <%= headline %>
+                            </h2>
+                            <% if (subheading) { %>
+                                <p class="m-0 mb-3 line-clamp-3 max-w-sm sm:max-w-xs md:max-w-sm font-ibm-plex-sans text-[15px] md:text-[17px] font-normal leading-relaxed text-white/90" title="<%= subheadingTitle %>"<% if (subheadingStyleString) { %> style="<%= subheadingStyleString %>"<% } %>>
+                                    <%= subheading %>
+                                </p>
+                            <% } %>
+                        </div>
+                        <% if (showButton && buttonText && hasButtonLink) { %>
+                            <div class="side-by-side-spotlight-btn-wrap mt-3 flex w-full max-w-full justify-center px-2 box-border">
+                            <span class="<%= buttonClass %>"<% if (buttonStyleString) { %> style="<%= buttonStyleString %>"<% } %>>
+                                <span class="min-w-0 truncate" title="<%= buttonTextTitle %>"><%= buttonText %></span>
+                            <svg
+                                class="shrink-0"
+                                width="10"
+                                height="10"
+                                viewBox="0 0 10.215 10.215"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M7,16.084,16.084,7m0,0H7.908m8.176,0v8.176"
+                                    transform="translate(-6.434 -6.434)"
+                                    stroke="currentColor"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="0.8"
+                                />
+                            </svg>
+                            </span>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            <% if (isItemClickable) { %>
+            </a>
+            <% } else { %>
+            </div>
+            <% } %>
+        <% }) %>
+    </div>
+</section>

@@ -1,0 +1,1155 @@
+<!-- Product Reviews (Dark) -->
+<%
+    const reviewSettings = page?.reviewSettings || {};
+    if (reviewSettings.disableProductReview === true) {
+        return '';
+    }
+
+    const disablePublicReviewSubmissions = reviewSettings.disablePublicReviewSubmissions === true;
+    const hideReviewDate = reviewSettings.hideReviewDate === true;
+    const starPath = 'M12 2.25 14.63 8.79 21.75 9.14 16.19 13.59 17.82 20.61 12 17.02 6.18 20.61 7.81 13.59 2.25 9.14 9.37 8.79 12 2.25Z';
+    const productId = block?.data?.productId || '';
+    const pageLimit = 10;
+
+    const reviewAvg = page?.product?.reviewAvg || block?.data?.product?.reviewAvg || {};
+    const averageRating = reviewAvg.avgRating || 0;
+    const totalReviews = reviewAvg.totalReviews || 0;
+    const starBreakdown = [
+        { stars: 5, count: reviewAvg.five || 0 },
+        { stars: 4, count: reviewAvg.four || 0 },
+        { stars: 3, count: reviewAvg.three || 0 },
+        { stars: 2, count: reviewAvg.two || 0 },
+        { stars: 1, count: reviewAvg.one || 0 },
+    ];
+
+    const filterOptions = [
+        { label: 'All', value: 'all' },
+        { label: '5 stars', value: '5' },
+        { label: '4 stars', value: '4' },
+        { label: '3 stars', value: '3' },
+        { label: '2 stars', value: '2' },
+        { label: '1 star', value: '1' },
+    ];
+
+    function renderStars(rating, extraClass) {
+        const fullStars = Math.min(5, Math.max(0, Math.round(rating)));
+        let html = '';
+        for (let i = 0; i < 5; i++) {
+            const isFilled = i < fullStars;
+            html += '<svg class="product-reviews-star' + (isFilled ? '' : ' product-reviews-star--empty') + (extraClass ? ' ' + extraClass : '') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + starPath + '" /></svg>';
+        }
+        return html;
+    }
+%>
+<style>
+    .product-reviews-star {
+        width: 1rem;
+        height: 1rem;
+        fill: #f5b301;
+        flex-shrink: 0;
+    }
+    .product-reviews-star--empty {
+        fill: #525252;
+    }
+    .product-reviews-star--lg {
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+    .product-reviews-star--xl {
+        width: 1.375rem;
+        height: 1.375rem;
+    }
+    .product-reviews-bar-track {
+        height: 8px;
+        border-radius: 9999px;
+        background-color: #2f2f2f;
+        overflow: hidden;
+    }
+    .product-reviews-bar-fill {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+    .product-reviews-bar-fill-rect {
+        fill: #f5b301;
+    }
+    .product-reviews-filter-btn {
+        border-color: #3a3a3a;
+        color: #fafafa;
+        background-color: #232323;
+    }
+    .product-reviews-filter-btn:hover {
+        border-color: #525252;
+        background-color: #2e2e2e;
+    }
+    .product-reviews-filter-btn.is-active {
+        border-color: #fafafa;
+        background-color: #fafafa;
+        color: #171717;
+    }
+    .product-reviews-submit-btn {
+        border-color: transparent;
+        background-color: var(--color-primary, #fafafa);
+        color: var(--color-primary-foreground, #171717);
+    }
+    .product-reviews-submit-btn:hover {
+        opacity: 0.9;
+    }
+    .product-reviews-manage-link {
+        color: #60a5fa;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+    }
+    .product-reviews-manage-link:hover {
+        text-decoration: underline;
+    }
+    .product-reviews-manage-item + .product-reviews-manage-item {
+        border-top: 1px solid #2f2f2f;
+    }
+    .product-reviews-manage-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .product-reviews-manage-delete-btn {
+        border-color: #7f1d1d;
+        color: #fca5a5;
+        background-color: #232323;
+    }
+    .product-reviews-manage-delete-btn:hover {
+        background-color: #3f1515;
+        border-color: #ef4444;
+    }
+    .product-reviews-load-more-btn {
+        border-color: #fafafa;
+        color: #fafafa;
+        background-color: transparent;
+    }
+    .product-reviews-load-more-btn:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+        border-color: rgba(250, 250, 250, 0.9);
+    }
+    .product-reviews-item + .product-reviews-item {
+        border-top: 1px solid #2f2f2f;
+    }
+    .product-reviews-media-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        cursor: zoom-in;
+    }
+    .product-reviews-submit-modal-star {
+        width: 2rem;
+        height: 2rem;
+        fill: #525252;
+        transition: fill 0.15s ease, transform 0.15s ease;
+    }
+    .product-reviews-submit-modal-star.is-active,
+    .product-reviews-submit-modal-star.is-selected {
+        fill: #f5b301;
+    }
+    .product-reviews-submit-modal-star-btn:hover .product-reviews-submit-modal-star,
+    .product-reviews-submit-modal-star-btn:focus-visible .product-reviews-submit-modal-star {
+        fill: #a3a3a3;
+    }
+    .product-reviews-submit-modal-star-btn.is-selected .product-reviews-submit-modal-star,
+    .product-reviews-submit-modal-star-btn.is-active .product-reviews-submit-modal-star {
+        fill: #f5b301;
+    }
+    .product-reviews-submit-step-dot {
+        width: 0.625rem;
+        height: 0.625rem;
+        border-radius: 9999px;
+        background-color: #3a3a3a;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .product-reviews-submit-step-dot.is-active {
+        background-color: #fafafa;
+        transform: scale(1.15);
+    }
+    .product-reviews-submit-step-dot.is-complete {
+        background-color: #737373;
+    }
+    .product-reviews-submit-otp-input {
+        width: 2.75rem;
+        height: 3.25rem;
+        text-align: center;
+        font-size: 1.25rem;
+        font-weight: 600;
+        background-color: #232323;
+        color: #fafafa;
+    }
+    .product-reviews-submit-field-error {
+        border-color: #ef4444 !important;
+    }
+    .product-reviews-submit-image-upload {
+        border: 1px dashed #3a3a3a;
+        background-color: #1a1a1a;
+        color: #fafafa;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .product-reviews-submit-image-upload:hover {
+        border-color: #525252;
+        background-color: #232323;
+    }
+    .product-reviews-submit-image-upload.is-disabled,
+    .product-reviews-submit-image-upload.is-uploading {
+        opacity: 0.55;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+    .product-reviews-submit-image-preview {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .product-reviews-dark-input {
+        background-color: #232323;
+        color: #fafafa;
+        border-color: #3a3a3a;
+    }
+    .product-reviews-dark-input::placeholder {
+        color: #737373;
+    }
+    .product-reviews-dark-input:focus {
+        outline: none;
+        border-color: #fafafa;
+        box-shadow: 0 0 0 2px rgba(250, 250, 250, 0.2);
+    }
+    .product-reviews-dark-danger-panel {
+        border-color: rgba(127, 29, 29, 0.6);
+        background-color: rgba(69, 10, 10, 0.45);
+    }
+    .product-reviews-dark-danger-title {
+        color: #fecaca;
+    }
+    .product-reviews-dark-danger-text {
+        color: #fca5a5;
+    }
+    .product-reviews-submit-modal {
+        overscroll-behavior: none;
+        height: 100dvh;
+    }
+    .product-reviews-submit-modal-backdrop {
+        touch-action: none;
+    }
+    .product-reviews-submit-modal-content {
+        max-height: 92dvh;
+    }
+    @media (min-width: 640px) {
+        .product-reviews-submit-modal {
+            height: auto;
+        }
+        .product-reviews-submit-modal-content {
+            max-height: 90dvh;
+        }
+    }
+    .product-reviews-submit-modal-body {
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
+        scroll-padding-top: 1rem;
+        scroll-padding-bottom: 1.5rem;
+    }
+    .product-reviews-submit-modal-body input,
+    .product-reviews-submit-modal-body textarea {
+        scroll-margin-top: 1rem;
+        scroll-margin-bottom: 8rem;
+    }
+</style>
+
+<section
+    class="bg-background border-t border-border py-6 pb-16 lg:py-8 lg:pb-20 lg:pt-12"
+    data-product-reviews
+    data-product-id="<%= productId %>"
+    data-product-reviews-limit="<%= pageLimit %>"
+    aria-label="Customer reviews"
+>
+    <div class="max-w-[1600px] xl:max-w-none mx-auto px-5 sm:px-10 md:px-20 lg:px-40 xl:px-0" data-product-details-shell>
+        <div class="flex items-center justify-between mb-8 lg:mb-10">
+            <h2 class="text-[22px] sm:text-[27px] font-ibm-plex-sans font-medium text-foreground">Customer Reviews</h2>
+        </div>
+
+        <div class="flex flex-col gap-10 lg:flex-row lg:gap-12 xl:gap-16">
+            <!-- Left: rating summary (static) -->
+            <aside class="w-full shrink-0 lg:w-[280px] xl:w-[320px]" data-product-reviews-summary>
+                <div class="rounded-lg border border-border bg-surface p-6 lg:p-7">
+                    <div class="flex flex-col items-center text-center">
+                        <p class="font-urbanist text-[48px] font-semibold leading-none text-foreground"><%= averageRating.toFixed(1) %></p>
+                        <div class="mt-3 flex items-center gap-0.5" aria-label="<%= averageRating %> out of 5 stars">
+                            <%- renderStars(averageRating, 'product-reviews-star--xl') %>
+                        </div>
+                        <p class="mt-3 font-ibm-plex-sans text-[14px] text-muted">
+                            Based on <span class="font-medium text-foreground"><%= totalReviews.toLocaleString('en-IN') %></span> reviews
+                        </p>
+                    </div>
+
+                    <div class="mt-8 space-y-3" aria-label="Rating breakdown">
+                        <% starBreakdown.forEach(function(row) {
+                            const percent = totalReviews > 0 ? Math.round((row.count / totalReviews) * 100) : 0;
+                        %>
+                            <div class="flex items-center gap-3">
+                                <span class="w-12 shrink-0 text-right font-ibm-plex-sans text-[13px] font-medium text-foreground"><%= row.stars %> <span style="color: #f5b301;">★</span></span>
+                                <div class="product-reviews-bar-track min-w-0 flex-1">
+                                    <svg class="product-reviews-bar-fill" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+                                        <rect class="product-reviews-bar-fill-rect" x="0" y="0" width="<%= percent %>" height="8" rx="4"></rect>
+                                    </svg>
+                                </div>
+                                <span class="w-8 shrink-0 text-right font-ibm-plex-sans text-[13px] text-muted"><%= row.count %></span>
+                            </div>
+                        <% }) %>
+                    </div>
+
+                    <% if (!disablePublicReviewSubmissions) { %>
+                        <button
+                            type="button"
+                            class="product-reviews-submit-btn mt-8 inline-flex w-full items-center justify-center rounded-full border px-6 py-3.5 font-ibm-plex-sans text-[14px] font-medium transition-[background-color,border-color,transform] duration-200 active:scale-[0.98]"
+                            data-product-reviews-submit
+                        >
+                            Submit your review
+                        </button>
+                    <% } %>
+                    <div class="mt-4 text-center">
+                        <button
+                            type="button"
+                            class="product-reviews-manage-link font-ibm-plex-sans text-[13px] font-medium transition-colors"
+                            data-product-reviews-manage
+                        >
+                            Manage your submissions
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right: filters + review list -->
+            <div class="min-w-0 flex-1" data-product-reviews-content>
+                <div class="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter reviews by rating" data-product-reviews-filters>
+                    <% filterOptions.forEach(function(option, index) { %>
+                        <button
+                            type="button"
+                            class="product-reviews-filter-btn inline-flex items-center justify-center rounded-full border px-4 py-2 font-ibm-plex-sans text-[13px] font-medium transition-[background-color,border-color,color] duration-200 <%= index === 0 ? 'is-active' : '' %>"
+                            data-product-reviews-filter="<%= option.value %>"
+                            aria-pressed="<%= index === 0 ? 'true' : 'false' %>"
+                        >
+                            <%= option.label %>
+                        </button>
+                    <% }) %>
+                </div>
+
+                <div class="rounded-lg border border-border bg-surface min-h-[120px]">
+                    <div data-product-reviews-list></div>
+
+                    <div class="flex items-center justify-center py-10 hidden" data-product-reviews-loading>
+                        <div class="flex items-center gap-2 text-muted text-sm font-ibm-plex-sans">
+                            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                            <span>Loading reviews...</span>
+                        </div>
+                    </div>
+
+                    <div class="py-10 text-center text-muted text-sm font-ibm-plex-sans hidden" data-product-reviews-empty>
+                        No reviews found for this filter.
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-center hidden" data-product-reviews-load-more-wrap>
+                    <button
+                        type="button"
+                        class="product-reviews-load-more-btn inline-flex items-center justify-center rounded-full border px-8 py-3.5 font-ibm-plex-sans text-[14px] font-medium transition-[background-color,border-color,transform] duration-200 active:scale-[0.98]"
+                        data-product-reviews-load-more
+                    >
+                        Load more
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<template id="productReviewItemTemplate">
+    <article class="product-reviews-item px-5 py-6 sm:px-6 sm:py-7" data-product-reviews-item>
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+            <div class="min-w-0 flex-1">
+                <h3 class="font-ibm-plex-sans text-[16px] font-semibold text-foreground leading-snug" data-product-review-title></h3>
+                <p class="mt-1 font-ibm-plex-sans text-[13px] text-muted">
+                    by <span data-product-review-name></span><% if (!hideReviewDate) { %><span data-product-review-date-wrap class="hidden"><span class="mx-1.5" aria-hidden="true">·</span><time data-product-review-date></time></span><% } %>
+                </p>
+            </div>
+            <div class="flex shrink-0 items-center gap-0.5" data-product-review-stars></div>
+        </div>
+        <p class="mt-4 font-ibm-plex-sans text-[14px] leading-relaxed text-foreground/80" data-product-review-body></p>
+        <div class="mt-4 hidden grid grid-cols-3 gap-2 sm:gap-3 max-w-md" data-product-review-media></div>
+    </article>
+</template>
+
+<template id="productReviewMediaItemTemplate">
+    <img
+        class="product-reviews-media-image aspect-square overflow-hidden rounded-lg border border-border bg-surface-hover"
+        data-product-review-media-image
+        alt="Review photo"
+        loading="lazy"
+    >
+</template>
+
+<% if (!disablePublicReviewSubmissions) { %>
+<!-- Submit Review Modal -->
+<div class="product-reviews-submit-modal fixed inset-0 z-[10001] flex items-end sm:items-center justify-center p-0 sm:p-4 hidden" data-product-reviews-submit-modal aria-hidden="true">
+    <div class="product-reviews-submit-modal-backdrop absolute inset-0 bg-black/50 backdrop-blur-sm" data-product-reviews-submit-backdrop></div>
+
+    <div
+        class="product-reviews-submit-modal-content relative z-10 w-full max-w-lg overflow-hidden rounded-t-2xl sm:rounded-lg bg-surface shadow-xl shadow-black/40 border border-border flex flex-col"
+        data-product-reviews-submit-content
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="product-reviews-submit-modal-title"
+    >
+        <div class="flex-shrink-0 bg-surface border-b border-border px-6 py-4 flex items-center justify-between">
+            <div class="min-w-0 pr-4">
+                <p class="text-xs font-ibm-plex-sans font-medium uppercase tracking-wide text-muted mb-1" data-product-reviews-submit-step-label>Step 1 of 3</p>
+                <h2 id="product-reviews-submit-modal-title" class="text-xl font-bold text-foreground font-urbanist truncate" data-product-reviews-submit-modal-title>Write your review</h2>
+            </div>
+            <button
+                type="button"
+                class="p-2 rounded-lg hover:bg-surface-hover transition-colors shrink-0"
+                data-product-reviews-submit-close
+                aria-label="Close review form"
+            >
+                <i class="fas fa-times text-muted" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="flex-shrink-0 px-6 pt-5 pb-2">
+            <div class="flex items-center justify-center gap-2" data-product-reviews-submit-step-indicator aria-hidden="true">
+                <span class="product-reviews-submit-step-dot is-active" data-product-reviews-submit-step-dot="1"></span>
+                <span class="w-8 h-px bg-border"></span>
+                <span class="product-reviews-submit-step-dot" data-product-reviews-submit-step-dot="2"></span>
+                <span class="w-8 h-px bg-border"></span>
+                <span class="product-reviews-submit-step-dot" data-product-reviews-submit-step-dot="3"></span>
+            </div>
+        </div>
+
+        <div class="product-reviews-submit-modal-body overflow-y-auto flex-1 min-h-0 px-6 pt-4 pb-6" data-product-reviews-submit-body>
+            <!-- Step 1: Review details -->
+            <div data-product-reviews-submit-step="1">
+                <p class="text-sm text-muted mb-5 font-ibm-plex-sans">Share your experience with this product.</p>
+
+                <div class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-foreground mb-2 font-ibm-plex-sans" for="product-reviews-submit-name">Your name</label>
+                        <input
+                            id="product-reviews-submit-name"
+                            type="text"
+                            autocomplete="name"
+                            class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-foreground font-ibm-plex-sans product-reviews-dark-input"
+                            placeholder="Enter your full name"
+                            data-product-reviews-submit-name
+                        >
+                        <p class="text-xs text-red-600 mt-2 font-ibm-plex-sans hidden" data-product-reviews-submit-error="name"></p>
+                    </div>
+
+                    <div>
+                        <span class="block text-sm font-semibold text-foreground mb-2 font-ibm-plex-sans">Your rating</span>
+                        <div class="flex items-center gap-1.5" role="radiogroup" aria-label="Select a star rating" data-product-reviews-submit-rating>
+                            <% for (let star = 1; star <= 5; star++) { %>
+                                <button
+                                    type="button"
+                                    class="product-reviews-submit-modal-star-btn p-1 rounded-md transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+                                    data-product-reviews-submit-rating-star="<%= star %>"
+                                    aria-label="<%= star %> star<%= star > 1 ? 's' : '' %>"
+                                    aria-pressed="false"
+                                >
+                                    <svg class="product-reviews-submit-modal-star" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="<%= starPath %>" />
+                                    </svg>
+                                </button>
+                            <% } %>
+                        </div>
+                        <p class="text-xs text-muted mt-2 font-ibm-plex-sans" data-product-reviews-submit-rating-label>Select a rating</p>
+                        <p class="text-xs text-red-600 mt-2 font-ibm-plex-sans hidden" data-product-reviews-submit-error="rating"></p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-foreground mb-2 font-ibm-plex-sans" for="product-reviews-submit-title">Review title</label>
+                        <input
+                            id="product-reviews-submit-title"
+                            type="text"
+                            class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-foreground font-ibm-plex-sans product-reviews-dark-input"
+                            placeholder="Summarize your experience"
+                            data-product-reviews-submit-title
+                        >
+                        <p class="text-xs text-red-600 mt-2 font-ibm-plex-sans hidden" data-product-reviews-submit-error="title"></p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-foreground mb-2 font-ibm-plex-sans" for="product-reviews-submit-review">Your review</label>
+                        <textarea
+                            id="product-reviews-submit-review"
+                            rows="4"
+                            class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-foreground font-ibm-plex-sans product-reviews-dark-input resize-none"
+                            placeholder="Tell others what you liked or disliked"
+                            data-product-reviews-submit-review
+                        ></textarea>
+                        <p class="text-xs text-red-600 mt-2 font-ibm-plex-sans hidden" data-product-reviews-submit-error="review"></p>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-2">
+                            <span class="block text-sm font-semibold text-foreground font-ibm-plex-sans">Photos <span class="font-normal text-muted">(optional)</span></span>
+                            <span class="text-xs text-muted font-ibm-plex-sans" data-product-reviews-submit-image-count>0 / 3</span>
+                        </div>
+                        <p class="text-xs text-muted mb-3 font-ibm-plex-sans">Add up to 3 images to show others what you received.</p>
+
+                        <input
+                            id="product-reviews-submit-images-input"
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp,image/gif"
+                            multiple
+                            class="hidden"
+                            data-product-reviews-submit-image-input
+                        >
+
+                        <button
+                            type="button"
+                            class="product-reviews-submit-image-upload w-full rounded-lg px-4 py-4 text-center"
+                            data-product-reviews-submit-image-upload
+                        >
+                            <span class="inline-flex items-center justify-center gap-2 font-ibm-plex-sans text-sm font-medium text-foreground">
+                                <i class="fas fa-camera text-muted" aria-hidden="true"></i>
+                                Upload images
+                            </span>
+                            <span class="block mt-1 text-xs text-muted font-ibm-plex-sans">JPG, PNG, WEBP or GIF</span>
+                        </button>
+
+                        <div class="mt-3 grid grid-cols-3 gap-3 hidden" data-product-reviews-submit-image-list></div>
+                        <p class="text-xs text-red-600 mt-2 font-ibm-plex-sans hidden" data-product-reviews-submit-error="images"></p>
+                    </div>
+                </div>
+
+                <div class="mt-6 mb-[150px] flex gap-3">
+                    <button
+                        type="button"
+                        class="flex-1 px-4 py-3 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity font-medium font-ibm-plex-sans"
+                        data-product-reviews-submit-next="1"
+                    >
+                        Continue
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Email -->
+            <div class="hidden" data-product-reviews-submit-step="2">
+                <p class="text-sm text-muted mb-5 font-ibm-plex-sans">We will send a one-time verification code to confirm your review.</p>
+
+                <div>
+                    <label class="block text-sm font-semibold text-foreground mb-2 font-ibm-plex-sans" for="product-reviews-submit-email">Email address</label>
+                    <input
+                        id="product-reviews-submit-email"
+                        type="email"
+                        autocomplete="email"
+                        class="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-foreground font-ibm-plex-sans product-reviews-dark-input"
+                        placeholder="you@example.com"
+                        data-product-reviews-submit-email
+                    >
+                    <p class="text-xs text-muted mt-2 font-ibm-plex-sans">Your email will not be shown publicly.</p>
+                    <p class="text-xs text-red-600 mt-2 font-ibm-plex-sans hidden" data-product-reviews-submit-error="email"></p>
+                </div>
+
+                <div class="mt-6 flex gap-3">
+                    <button
+                        type="button"
+                        class="flex-1 px-4 py-3 border border-border rounded-lg hover:bg-surface-hover transition-colors font-medium font-ibm-plex-sans"
+                        data-product-reviews-submit-back="2"
+                    >
+                        Back
+                    </button>
+                    <button
+                        type="button"
+                        class="flex-1 px-4 py-3 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity font-medium font-ibm-plex-sans"
+                        data-product-reviews-submit-next="2"
+                    >
+                        Continue
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: OTP -->
+            <div class="hidden" data-product-reviews-submit-step="3">
+                <p class="text-sm text-muted mb-2 font-ibm-plex-sans">Enter the 6-digit code sent to</p>
+                <p class="text-sm font-semibold text-foreground mb-5 font-ibm-plex-sans break-all" data-product-reviews-submit-email-preview>you@example.com</p>
+
+                <div class="flex items-center justify-center gap-2 sm:gap-3" data-product-reviews-submit-otp>
+                    <% for (let digit = 0; digit < 6; digit++) { %>
+                        <input
+                            type="text"
+                            inputmode="numeric"
+                            maxlength="1"
+                            pattern="[0-9]*"
+                            autocomplete="one-time-code"
+                            class="product-reviews-submit-otp-input border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-foreground font-ibm-plex-sans product-reviews-dark-input"
+                            data-product-reviews-submit-otp-digit="<%= digit %>"
+                            aria-label="Digit <%= digit + 1 %> of verification code"
+                        >
+                    <% } %>
+                </div>
+
+                <p class="text-xs text-red-600 mt-3 text-center font-ibm-plex-sans hidden" data-product-reviews-submit-error="otp"></p>
+
+                <div class="mt-4 text-center">
+                    <button
+                        type="button"
+                        class="text-sm font-ibm-plex-sans font-medium text-[#60a5fa] hover:underline disabled:text-muted disabled:no-underline disabled:cursor-not-allowed"
+                        data-product-reviews-submit-resend-otp
+                    >
+                        Resend code
+                    </button>
+                    <p class="text-xs text-muted mt-2 font-ibm-plex-sans">Didn't receive email? Check JUNK / Spam folders.</p>
+                </div>
+
+                <div class="mt-6 flex gap-3">
+                    <button
+                        type="button"
+                        class="flex-1 px-4 py-3 border border-border rounded-lg hover:bg-surface-hover transition-colors font-medium font-ibm-plex-sans"
+                        data-product-reviews-submit-back="3"
+                    >
+                        Back
+                    </button>
+                    <button
+                        type="button"
+                        class="flex-1 px-4 py-3 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity font-medium font-ibm-plex-sans"
+                        data-product-reviews-submit-final
+                    >
+                        Submit review
+                    </button>
+                </div>
+            </div>
+
+            <!-- Success state -->
+            <div class="hidden text-center py-4" data-product-reviews-submit-step="success">
+                <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-900/40 text-green-400">
+                    <i class="fas fa-check text-xl" aria-hidden="true"></i>
+                </div>
+                <h3 class="text-xl font-bold text-foreground font-urbanist mb-2">Thank you for your review</h3>
+                <p class="text-sm text-muted font-ibm-plex-sans mb-6">Your review has been submitted and will appear after verification.</p>
+                <button
+                    type="button"
+                    class="w-full px-4 py-3 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity font-medium font-ibm-plex-sans"
+                    data-product-reviews-submit-done
+                >
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<% } %>
+
+<!-- Manage submissions modal -->
+<div class="fixed inset-0 z-[10001] flex items-center justify-center p-4 hidden" data-product-reviews-manage-modal aria-hidden="true">
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" data-product-reviews-manage-backdrop></div>
+
+    <div
+        class="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-hidden rounded-2xl bg-surface border border-border shadow-2xl shadow-black/40 flex flex-col"
+        data-product-reviews-manage-content
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="product-reviews-manage-modal-title"
+    >
+        <div class="flex items-start justify-between gap-4 border-b border-border px-5 py-4 sm:px-6">
+            <div class="min-w-0">
+                <p class="text-xs font-ibm-plex-sans font-medium uppercase tracking-wide text-muted mb-1" data-product-reviews-manage-step-label>Step 1 of 2</p>
+                <h2 id="product-reviews-manage-modal-title" class="text-xl font-bold text-foreground font-urbanist truncate" data-product-reviews-manage-modal-title>Verify your email</h2>
+            </div>
+            <button
+                type="button"
+                class="shrink-0 flex h-9 w-9 items-center justify-center rounded-full text-muted hover:bg-surface-hover hover:text-foreground transition-colors"
+                data-product-reviews-manage-close
+                aria-label="Close"
+            >
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="overflow-y-auto px-5 py-5 sm:px-6 sm:py-6">
+            <div data-product-reviews-manage-step="1">
+                <p class="text-sm text-muted mb-5 font-ibm-plex-sans">Enter the email you used when submitting reviews. We will send a verification code.</p>
+
+                <label class="block text-sm font-semibold text-foreground mb-2 font-ibm-plex-sans" for="product-reviews-manage-email">Email address</label>
+                <input
+                    id="product-reviews-manage-email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                    class="w-full rounded-lg border border-border px-4 py-3 font-ibm-plex-sans focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-foreground product-reviews-dark-input"
+                    data-product-reviews-manage-email
+                >
+                <p class="text-xs text-red-600 mt-2 font-ibm-plex-sans hidden" data-product-reviews-manage-error="email"></p>
+
+                <button
+                    type="button"
+                    class="mt-6 w-full px-4 py-3 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity font-medium font-ibm-plex-sans"
+                    data-product-reviews-manage-next="1"
+                >
+                    Continue
+                </button>
+            </div>
+
+            <!-- Step 2: OTP -->
+            <div class="hidden" data-product-reviews-manage-step="2">
+                <p class="text-sm text-muted mb-2 font-ibm-plex-sans">Enter the 6-digit code sent to</p>
+                <p class="text-sm font-semibold text-foreground mb-5 font-ibm-plex-sans break-all" data-product-reviews-manage-email-preview>you@example.com</p>
+
+                <div class="flex items-center justify-center gap-2 sm:gap-3" data-product-reviews-manage-otp>
+                    <% for (let digit = 0; digit < 6; digit++) { %>
+                        <input
+                            type="text"
+                            inputmode="numeric"
+                            maxlength="1"
+                            pattern="[0-9]*"
+                            autocomplete="one-time-code"
+                            class="product-reviews-submit-otp-input border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-foreground font-ibm-plex-sans product-reviews-dark-input"
+                            data-product-reviews-manage-otp-digit="<%= digit %>"
+                            aria-label="Digit <%= digit + 1 %> of verification code"
+                        >
+                    <% } %>
+                </div>
+
+                <p class="text-xs text-red-600 mt-3 text-center font-ibm-plex-sans hidden" data-product-reviews-manage-error="otp"></p>
+
+                <div class="mt-4 text-center">
+                    <button
+                        type="button"
+                        class="text-sm font-ibm-plex-sans font-medium text-[#60a5fa] hover:underline disabled:text-muted disabled:no-underline disabled:cursor-not-allowed"
+                        data-product-reviews-manage-resend-otp
+                    >
+                        Resend code
+                    </button>
+                    <p class="text-xs text-muted mt-2 font-ibm-plex-sans">Didn't receive email? Check JUNK / Spam folders.</p>
+                </div>
+
+                <div class="mt-6 flex gap-3">
+                    <button
+                        type="button"
+                        class="flex-1 px-4 py-3 border border-border rounded-lg hover:bg-surface-hover transition-colors text-xs md:text-base font-medium font-ibm-plex-sans"
+                        data-product-reviews-manage-back="2"
+                    >
+                        Back
+                    </button>
+                    <button
+                        type="button"
+                        class="flex-1 px-4 py-3 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity text-xs md:text-base font-medium font-ibm-plex-sans"
+                        data-product-reviews-manage-verify
+                    >
+                        View submissions
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Submissions list -->
+            <div class="hidden" data-product-reviews-manage-step="3">
+                <div data-product-reviews-manage-list></div>
+
+                <div class="py-8 text-center text-sm text-muted font-ibm-plex-sans hidden" data-product-reviews-manage-empty>
+                    No submissions found for this email yet.
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="absolute inset-0 z-20 hidden items-center justify-center bg-black/40 p-6"
+            data-product-reviews-manage-logout-overlay
+            aria-hidden="true"
+        >
+            <div
+                class="w-full max-w-sm rounded-2xl bg-surface border border-border p-6 shadow-xl shadow-black/40"
+                role="alertdialog"
+                aria-labelledby="product-reviews-manage-logout-title"
+                aria-describedby="product-reviews-manage-logout-description"
+            >
+                <h3 id="product-reviews-manage-logout-title" class="text-lg font-bold text-foreground font-urbanist">Do you want to logout?</h3>
+                <p id="product-reviews-manage-logout-description" class="text-sm text-muted mt-2 font-ibm-plex-sans">
+                    You will need to verify your email again to manage your submissions.
+                </p>
+                <div class="mt-5 flex gap-3">
+                    <button
+                        type="button"
+                        class="flex-1 px-4 py-3 border border-border rounded-lg hover:bg-surface-hover transition-colors font-medium font-ibm-plex-sans"
+                        data-product-reviews-manage-logout-cancel
+                    >
+                        Stay signed in
+                    </button>
+                    <button
+                        type="button"
+                        class="flex-1 px-4 py-3 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity font-medium font-ibm-plex-sans"
+                        data-product-reviews-manage-logout-confirm
+                    >
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<template id="productReviewManageItemTemplate">
+    <article class="product-reviews-manage-item py-6 first:pt-0" data-product-reviews-manage-item>
+        <div data-product-reviews-manage-item-view>
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                <div class="min-w-0">
+                    <h3 class="text-base font-semibold text-foreground font-urbanist" data-product-reviews-manage-product></h3>
+                    <p class="text-xs text-muted font-ibm-plex-sans mt-1">
+                        Submitted <time data-product-reviews-manage-date></time>
+                    </p>
+                </div>
+                <div class="flex shrink-0 items-center gap-2">
+                    <button
+                        type="button"
+                        class="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-medium font-ibm-plex-sans hover:bg-surface-hover transition-colors"
+                        data-product-reviews-manage-edit
+                    >
+                        <i class="fas fa-pen text-[10px]" aria-hidden="true"></i>
+                        Edit
+                    </button>
+                    <button
+                        type="button"
+                        class="product-reviews-manage-delete-btn inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium font-ibm-plex-sans transition-colors"
+                        data-product-reviews-manage-delete
+                    >
+                        <i class="fas fa-trash text-[10px]" aria-hidden="true"></i>
+                        Delete
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-0.5 mb-2" data-product-reviews-manage-stars aria-hidden="true"></div>
+            <p class="text-sm font-semibold text-foreground font-ibm-plex-sans mb-1" data-product-reviews-manage-title></p>
+            <p class="text-sm text-foreground/80 font-ibm-plex-sans mb-2" data-product-reviews-manage-body></p>
+            <p class="text-xs text-muted font-ibm-plex-sans mb-4">— <span data-product-reviews-manage-name></span></p>
+
+            <div data-product-reviews-manage-photos-section>
+                <div class="flex items-center justify-between gap-3 mb-3">
+                    <p class="text-sm font-semibold text-foreground font-ibm-plex-sans">Photos</p>
+                    <span class="text-xs text-muted font-ibm-plex-sans" data-product-reviews-manage-photo-count>0 / 3</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3" data-product-reviews-manage-photo-list></div>
+
+                <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    multiple
+                    class="hidden"
+                    data-product-reviews-manage-photo-input
+                >
+
+                <button
+                    type="button"
+                    class="product-reviews-submit-image-upload mt-3 w-full rounded-lg px-4 py-3 text-center text-sm font-ibm-plex-sans font-medium"
+                    data-product-reviews-manage-add-photo
+                >
+                    <span data-product-reviews-manage-add-photo-idle>
+                        <i class="fas fa-camera mr-2" aria-hidden="true"></i>
+                        Add photo
+                    </span>
+                    <span class="hidden inline-flex items-center justify-center gap-2" data-product-reviews-manage-add-photo-loading>
+                        <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                        Uploading...
+                    </span>
+                </button>
+
+                <p class="text-xs text-red-600 mt-2 font-ibm-plex-sans hidden" data-product-reviews-manage-photo-error></p>
+
+                <div class="hidden mt-3 rounded-lg p-4 product-reviews-dark-danger-panel" data-product-reviews-manage-photo-delete-panel>
+                    <p class="text-sm font-semibold product-reviews-dark-danger-title font-ibm-plex-sans">Remove this photo?</p>
+                    <p class="text-xs product-reviews-dark-danger-text mt-1 font-ibm-plex-sans">This photo will be permanently deleted from your review.</p>
+                    <div class="mt-3 flex gap-3">
+                        <button
+                            type="button"
+                            class="flex-1 px-4 py-2.5 border border-border rounded-lg bg-surface hover:bg-surface-hover transition-colors text-sm font-medium font-ibm-plex-sans"
+                            data-product-reviews-manage-photo-delete-cancel
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="button"
+                            class="flex-1 px-4 py-2.5 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors text-sm font-medium font-ibm-plex-sans"
+                            data-product-reviews-manage-photo-delete-confirm
+                        >
+                            Remove photo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hidden mt-4 rounded-lg p-4 product-reviews-dark-danger-panel" data-product-reviews-manage-delete-panel>
+                <p class="text-sm font-semibold product-reviews-dark-danger-title font-ibm-plex-sans">Delete this review?</p>
+                <p class="text-xs product-reviews-dark-danger-text mt-1 font-ibm-plex-sans">This will permanently remove the review and all its photos.</p>
+                <div class="mt-3 flex gap-3">
+                    <button
+                        type="button"
+                        class="flex-1 px-4 py-2.5 border border-border rounded-lg bg-surface hover:bg-surface-hover transition-colors text-sm font-medium font-ibm-plex-sans"
+                        data-product-reviews-manage-delete-cancel
+                    >
+                        Cancel
+                    </button>
+                    <button
+                        type="button"
+                        class="flex-1 px-4 py-2.5 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors text-sm font-medium font-ibm-plex-sans"
+                        data-product-reviews-manage-delete-confirm
+                    >
+                        Delete review
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hidden rounded-lg border border-border bg-surface-hover p-4" data-product-reviews-manage-item-edit>
+            <p class="text-sm font-semibold text-foreground mb-1 font-ibm-plex-sans">Edit review details</p>
+            <p class="text-xs text-muted mb-4 font-ibm-plex-sans">Photos cannot be changed while editing. Save or cancel to manage photos again.</p>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-foreground mb-2 font-ibm-plex-sans">Your name</label>
+                    <input
+                        type="text"
+                        class="w-full rounded-lg border border-border px-4 py-3 font-ibm-plex-sans focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-foreground product-reviews-dark-input"
+                        data-product-reviews-manage-edit-name
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-foreground mb-2 font-ibm-plex-sans">Rating</label>
+                    <div class="flex items-center gap-1.5" role="radiogroup" aria-label="Select a star rating" data-product-reviews-manage-edit-rating>
+                        <% for (let star = 1; star <= 5; star++) { %>
+                            <button
+                                type="button"
+                                class="product-reviews-submit-modal-star-btn p-1 rounded-md transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+                                data-product-reviews-manage-edit-rating-star="<%= star %>"
+                                aria-label="<%= star %> star<%= star > 1 ? 's' : '' %>"
+                                aria-pressed="false"
+                            >
+                                <svg class="product-reviews-submit-modal-star" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="<%= starPath %>" />
+                                </svg>
+                            </button>
+                        <% } %>
+                    </div>
+                    <p class="text-xs text-muted mt-2 font-ibm-plex-sans" data-product-reviews-manage-edit-rating-label>Select a rating</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-foreground mb-2 font-ibm-plex-sans">Review title</label>
+                    <input
+                        type="text"
+                        class="w-full rounded-lg border border-border px-4 py-3 font-ibm-plex-sans focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-foreground product-reviews-dark-input"
+                        data-product-reviews-manage-edit-title
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-foreground mb-2 font-ibm-plex-sans">Your review</label>
+                    <textarea
+                        rows="4"
+                        class="w-full rounded-lg border border-border px-4 py-3 font-ibm-plex-sans focus:outline-none focus:ring-2 focus:ring-white/20 focus:border-foreground font-ibm-plex-sans product-reviews-dark-input resize-y"
+                        data-product-reviews-manage-edit-review
+                    ></textarea>
+                </div>
+            </div>
+
+            <p class="text-xs text-red-600 mt-3 font-ibm-plex-sans hidden" data-product-reviews-manage-edit-error></p>
+
+            <div class="mt-5 flex gap-3">
+                <button
+                    type="button"
+                    class="flex-1 px-4 py-3 border border-border rounded-lg hover:bg-surface transition-colors font-medium font-ibm-plex-sans"
+                    data-product-reviews-manage-cancel-edit
+                >
+                    Cancel
+                </button>
+                <button
+                    type="button"
+                    class="flex-1 px-4 py-3 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity font-medium font-ibm-plex-sans"
+                    data-product-reviews-manage-save-edit
+                >
+                    Save changes
+                </button>
+            </div>
+        </div>
+    </article>
+</template>
+
+<template id="productReviewManagePhotoTemplate">
+    <div class="relative aspect-square overflow-hidden rounded-lg border border-border bg-surface-hover" data-product-reviews-manage-photo-item>
+        <img
+            class="product-reviews-manage-photo"
+            data-product-reviews-manage-photo-image
+            alt="Review photo"
+        >
+        <button
+            type="button"
+            class="absolute top-1.5 right-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/70 text-white hover:bg-black transition-colors"
+            data-product-reviews-manage-photo-remove
+            aria-label="Remove photo"
+        >
+            <i class="fas fa-times text-xs" aria-hidden="true"></i>
+        </button>
+    </div>
+</template>
+
+<template id="productReviewImagePreviewTemplate">
+    <div class="relative aspect-square overflow-hidden rounded-lg border border-border bg-surface-hover" data-product-reviews-submit-image-item>
+        <img
+            class="product-reviews-submit-image-preview"
+            data-product-reviews-submit-image-preview
+            alt="Review photo preview"
+        >
+        <button
+            type="button"
+            class="absolute top-1.5 right-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/70 text-white hover:bg-black transition-colors"
+            data-product-reviews-submit-image-remove
+            aria-label="Remove image"
+        >
+            <i class="fas fa-times text-xs" aria-hidden="true"></i>
+        </button>
+    </div>
+</template>
+<script>
+(function () {
+    var modals = document.querySelectorAll('[data-product-reviews-submit-modal], [data-product-reviews-manage-modal]');
+    if (!modals.length) {
+        return;
+    }
+
+    var submitModal = document.querySelector('[data-product-reviews-submit-modal]');
+    var submitContent = submitModal && submitModal.querySelector('[data-product-reviews-submit-content]');
+    var savedScrollY = 0;
+    var viewportBound = false;
+
+    function isSubmitOpen() {
+        return submitModal && !submitModal.classList.contains('hidden');
+    }
+
+    function isAnyOpen() {
+        for (var i = 0; i < modals.length; i++) {
+            if (!modals[i].classList.contains('hidden')) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function isMobileSheet() {
+        return window.matchMedia('(max-width: 639px)').matches;
+    }
+
+    function lockPageScroll() {
+        savedScrollY = window.scrollY;
+        document.body.style.position = 'fixed';
+        document.body.style.top = '-' + savedScrollY + 'px';
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+        document.body.style.width = '100%';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function unlockPageScroll() {
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        document.body.style.overflow = '';
+        window.scrollTo(0, savedScrollY);
+    }
+
+    function resetSubmitModalViewport() {
+        if (!submitModal || !submitContent) {
+            return;
+        }
+
+        submitModal.style.height = '';
+        submitModal.style.top = '';
+        submitModal.style.bottom = '';
+        submitModal.style.alignItems = '';
+        submitContent.style.maxHeight = '';
+        submitContent.style.borderRadius = '';
+    }
+
+    function adjustSubmitModalViewport() {
+        if (!submitModal || !submitContent || !isSubmitOpen()) {
+            resetSubmitModalViewport();
+            return;
+        }
+
+        var vv = window.visualViewport;
+        if (!vv || !isMobileSheet()) {
+            resetSubmitModalViewport();
+            return;
+        }
+
+        var keyboardOpen = vv.height < window.innerHeight - 80;
+        if (!keyboardOpen) {
+            resetSubmitModalViewport();
+            return;
+        }
+
+        submitModal.style.height = vv.height + 'px';
+        submitModal.style.top = vv.offsetTop + 'px';
+        submitModal.style.bottom = 'auto';
+        submitModal.style.alignItems = 'flex-start';
+        submitContent.style.maxHeight = vv.height + 'px';
+        submitContent.style.borderRadius = '0';
+    }
+
+    function bindViewportListeners() {
+        if (viewportBound || !window.visualViewport) {
+            return;
+        }
+
+        viewportBound = true;
+        window.visualViewport.addEventListener('resize', adjustSubmitModalViewport);
+        window.visualViewport.addEventListener('scroll', adjustSubmitModalViewport);
+    }
+
+    function unbindViewportListeners() {
+        if (!viewportBound || !window.visualViewport) {
+            return;
+        }
+
+        viewportBound = false;
+        window.visualViewport.removeEventListener('resize', adjustSubmitModalViewport);
+        window.visualViewport.removeEventListener('scroll', adjustSubmitModalViewport);
+    }
+
+    function syncPageScroll() {
+        if (isAnyOpen()) {
+            if (document.body.style.position !== 'fixed') {
+                lockPageScroll();
+            }
+
+            if (isSubmitOpen()) {
+                bindViewportListeners();
+                adjustSubmitModalViewport();
+            } else {
+                unbindViewportListeners();
+                resetSubmitModalViewport();
+            }
+
+            return;
+        }
+
+        unbindViewportListeners();
+        resetSubmitModalViewport();
+
+        if (document.body.style.position === 'fixed') {
+            unlockPageScroll();
+        }
+    }
+
+    modals.forEach(function (modal) {
+        var observer = new MutationObserver(syncPageScroll);
+        observer.observe(modal, { attributes: true, attributeFilter: ['class'] });
+    });
+})();
+</script>
+

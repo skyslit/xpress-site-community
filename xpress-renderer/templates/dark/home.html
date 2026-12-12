@@ -1,0 +1,119 @@
+<% const isSiteEmpty = (page && page.isEmpty === true) || !__content.blocks || (typeof __content.blocks === 'string' && __content.blocks.trim() === ''); %>
+<% if (isSiteEmpty) { %>
+<div class="min-h-screen bg-background flex items-center justify-center">
+    <div class="text-center max-w-md mx-auto px-4">
+        <div class="w-20 h-20 bg-surface rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-shopping-bag text-4xl text-muted"></i>
+        </div>
+        <h2 class="text-2xl font-ibm-plex-sans font-semibold text-foreground mb-3">
+            This page is empty
+        </h2>
+        <p class="text-muted mb-6 leading-relaxed font-ibm-plex-sans font-normal">
+            You can add products and setup categories through Xpress app to get
+            started with your online store.
+        </p>
+        <div class="bg-surface border border-border rounded-lg p-4">
+            <p class="text-sm text-foreground font-ibm-plex-sans font-normal">
+                <strong class="font-medium">Getting started:</strong> Use the
+                Xpress mobile app to create your first products and set up
+                categories
+            </p>
+        </div>
+    </div>
+</div>
+<% } else { %>
+<%- __content.blocks %>
+<% } %>
+
+<!-- Special Offer Banner -->
+<!-- <section class="section-padding bg-primary text-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto">
+            <h2 class="text-5xl lg:text-6xl font-bold mb-6 tracking-tight">Summer Sale</h2>
+            <p class="text-xl mb-8 text-white/80">Up to 50% off selected items. Limited time only.</p>
+            <button class="btn-primary bg-surface text-foreground hover:bg-surface-hover">
+                Shop the Sale
+            </button>
+        </div>
+    </div>
+</section> -->
+
+<!-- Testimonials -->
+<!-- <section class="section-padding bg-background">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <h2 class="text-4xl lg:text-5xl font-bold text-foreground mb-16 text-center tracking-tight">What Our Customers Say</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-surface border border-border p-8 hover:shadow-lg transition-shadow">
+                <div class="flex text-yellow-400 mb-6 text-sm">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="text-foreground mb-6 leading-relaxed">"Amazing quality products and fast shipping! Highly recommend this store."</p>
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-surface-hover rounded-full flex items-center justify-center mr-4">
+                        <i class="fas fa-user text-muted"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-foreground text-sm">Sarah Johnson</p>
+                        <p class="text-xs text-muted uppercase tracking-wide">Verified Customer</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-surface border border-border p-8 hover:shadow-lg transition-shadow">
+                <div class="flex text-yellow-400 mb-6 text-sm">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="text-foreground mb-6 leading-relaxed">"Best shopping experience ever! Great prices and excellent customer service."</p>
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-surface-hover rounded-full flex items-center justify-center mr-4">
+                        <i class="fas fa-user text-muted"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-foreground text-sm">Michael Chen</p>
+                        <p class="text-xs text-muted uppercase tracking-wide">Verified Customer</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-surface border border-border p-8 hover:shadow-lg transition-shadow">
+                <div class="flex text-yellow-400 mb-6 text-sm">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="text-foreground mb-6 leading-relaxed">"Love the variety of products. Found exactly what I was looking for!"</p>
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-surface-hover rounded-full flex items-center justify-center mr-4">
+                        <i class="fas fa-user text-muted"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-foreground text-sm">Emily Davis</p>
+                        <p class="text-xs text-muted uppercase tracking-wide">Verified Customer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section> -->
+
+<!-- Newsletter -->
+<!-- <section class="section-padding bg-primary text-white">
+    <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+        <h2 class="text-4xl lg:text-5xl font-bold mb-4 tracking-tight">Stay in the Loop</h2>
+        <p class="text-white/80 mb-10 text-lg">Get the latest updates on new products and exclusive offers</p>
+        <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+            <input type="email" placeholder="Enter your email" class="flex-1 px-6 py-4 bg-white/10 border border-white/20 rounded-full focus:outline-none focus:ring-2 focus:ring-white focus:bg-white/20 text-white placeholder-white/60 transition-all">
+            <button class="btn-primary bg-surface text-foreground hover:bg-surface-hover whitespace-nowrap">
+                Subscribe
+            </button>
+        </div>
+    </div>
+</section> -->

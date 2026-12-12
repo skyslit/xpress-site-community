@@ -1,0 +1,21 @@
+{{companyName}} - {{headline}}
+
+Dear {{customerName}},
+
+{{introMessage}}
+
+Reason provided: {{cancellationReason}}
+
+ORDER SUMMARY
+=============
+Order Number: {{orderNumber}}
+Order Date: {{orderDate}}
+Payment Status: {{paymentStatus}}
+Order Total: {{currencySymbol}}{{total}}
+
+View your order: {{orderUrl}}
+
+If you have any questions, contact us at {{contactEmail}}
+
+{{companyName}}
+{{businessAddress}}
